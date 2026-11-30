@@ -120,28 +120,18 @@ function OutreachContact({ c }) {
   );
 }
 
-// ---- what Google shows this page for since the task: Search Console totals and the searches it ranks for
-function PageResults({ r }) {
-  const d = (v) => new Date(v).toLocaleDateString('en-GB', { timeZone: 'Asia/Kolkata', day: '2-digit', month: '2-digit', year: 'numeric' });
-  const [all, setAll] = useState(false);
-  const qs = all ? r.queries : (r.queries || []).slice(0, 6);
+// ---- the biggest result for the page this task made or changed: an assistant that now recommends us for its question, else its best Google ranking
+function Win({ results, mine }) {
+  let best = null;
+  for (const x of mine) for (const e of ENGINES) { const c = x.cells?.[e]; if (c && c.n && c.rec / c.n >= 0.5 && (!best || c.rec / c.n > best.share)) best = { share: c.rec / c.n, e, c, x }; }
+  if (best) return (
+    <p className="rd-win"><b>Win:</b> {engineName(best.e)} now {best.e === 'google' ? 'links to us in' : 'recommends us with a link in'} {best.c.rec} of {best.c.n} {best.e === 'google' ? 'AI Overviews' : 'answers'} for “{best.x.text}”.<em>latest AEO run</em></p>
+  );
+  const q = (results?.queries || []).filter((x) => x.position <= 10).sort((a, b) => b.clicks - a.clicks || a.position - b.position || b.impressions - a.impressions)[0];
+  if (!q) return null;
+  const pos = Math.round(q.position);
   return (
-    <section className="rb-sec"><h3>Google results for this page</h3>
-      <div className="rd-res-tiles">
-        <div><b>{r.clicks.toLocaleString('en-IN')}</b><span>clicks</span></div>
-        <div><b>{r.impressions.toLocaleString('en-IN')}</b><span>times shown</span></div>
-        <div><b>{r.page_one}</b><span>searches on page one</span></div>
-        <div><b>{r.top3}</b><span>in the top three</span></div>
-      </div>
-      {qs.length ? (
-        <div className="table-wrap"><table className="rb-table rd-res">
-          <thead><tr><th>Search</th><th className="num">Position</th><th className="num">Shown</th><th className="num">Clicks</th></tr></thead>
-          <tbody>{qs.map((x) => <tr key={x.q}><td>{x.q}</td><td className="num"><b className={x.position <= 3 ? 'rq-cell hit' : undefined}>{x.position.toFixed(1)}</b></td><td className="num">{x.impressions}</td><td className="num">{x.clicks}</td></tr>)}</tbody>
-        </table></div>
-      ) : <p className="rq-names">Google has not shown this page for any search yet.</p>}
-      <p className="rb-foot">Search Console, {d(r.from)} to {d(r.to)}. Google hides searches made by very few people, so the list can be shorter than the totals.
-        {(r.queries || []).length > 6 && !all ? <> <button type="button" className="rd-more" onClick={() => setAll(true)}>Show all {r.queries.length}</button></> : null}</p>
-    </section>
+    <p className="rd-win"><b>Win:</b> Ranks {pos <= 1 ? 'number 1' : `number ${pos}`} on Google for “{q.q}”{q.clicks ? `, with ${q.clicks} ${q.clicks === 1 ? 'click' : 'clicks'}` : ''}. The page is on page one for {results.page_one} {results.page_one === 1 ? 'search' : 'searches'}.<em>Google Search Console, last 28 days</em></p>
   );
 }
 
@@ -167,6 +157,7 @@ function TaskDetail({ t, body, failed, questions, openQ, assign, saving, canPubl
   const cols = ENGINES.filter((e) => t.assistants.includes(e));
   const [all, setAll] = useState(false);
   const shown = all ? mine : mine.slice(0, 5);
+  const acted = t.done || t.state === 'live';
   return (
     <>
       <div className="rb-kicker"><span>Recommendation</span>{t.done ? <><span className="rb-dot">·</span><span>Done</span></> : null}{t.start ? <><span className="rb-dot">·</span><span>Start here</span></> : null}</div>
@@ -193,10 +184,10 @@ function TaskDetail({ t, body, failed, questions, openQ, assign, saving, canPubl
           <section className="rb-sec rb-do"><h3>Task</h3>
             <p className="rd-lead">{body.task?.lead}</p>
             {body.task?.points?.length ? <Bullets items={body.task.points} /> : null}
+            {acted ? <Win results={body.results} mine={mine} /> : null}
           </section>
 
-          {body.results ? <PageResults r={body.results} /> : null}
-          {body.build ? <BuildBrief b={body.build} /> : null}
+          {body.build && !acted ? <BuildBrief b={body.build} /> : null}
           {body.contact?.li_stage ? <OutreachProgress c={body.contact} /> : null}
           {body.contact ? <OutreachContact c={body.contact} /> : null}
 
@@ -257,6 +248,7 @@ function TaskDetail({ t, body, failed, questions, openQ, assign, saving, canPubl
           {body.works?.length ? <section className="rb-sec"><h3>Why this should work</h3><Bullets items={body.works.slice(0, 2)} /></section> : null}
           {body.check?.length ? <section className="rb-sec"><h3>Check before starting</h3><Bullets items={body.check.slice(0, 2)} /></section> : null}
           <section className="rb-sec"><h3>We will know it worked when</h3><Bullets items={(body.done || []).slice(0, 1)} /></section>
+          {body.build && acted ? <details className="rd-brief-min"><summary>Build brief</summary><BuildBrief b={body.build} /></details> : null}
         </>
       )}
     </>
