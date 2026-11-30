@@ -120,6 +120,31 @@ function OutreachContact({ c }) {
   );
 }
 
+// ---- what Google shows this page for since the task: Search Console totals and the searches it ranks for
+function PageResults({ r }) {
+  const d = (v) => new Date(v).toLocaleDateString('en-GB', { timeZone: 'Asia/Kolkata', day: '2-digit', month: '2-digit', year: 'numeric' });
+  const [all, setAll] = useState(false);
+  const qs = all ? r.queries : (r.queries || []).slice(0, 6);
+  return (
+    <section className="rb-sec"><h3>Google results for this page</h3>
+      <div className="rd-res-tiles">
+        <div><b>{r.clicks.toLocaleString('en-IN')}</b><span>clicks</span></div>
+        <div><b>{r.impressions.toLocaleString('en-IN')}</b><span>times shown</span></div>
+        <div><b>{r.page_one}</b><span>searches on page one</span></div>
+        <div><b>{r.top3}</b><span>in the top three</span></div>
+      </div>
+      {qs.length ? (
+        <div className="table-wrap"><table className="rb-table rd-res">
+          <thead><tr><th>Search</th><th className="num">Position</th><th className="num">Shown</th><th className="num">Clicks</th></tr></thead>
+          <tbody>{qs.map((x) => <tr key={x.q}><td>{x.q}</td><td className="num"><b className={x.position <= 3 ? 'rq-cell hit' : undefined}>{x.position.toFixed(1)}</b></td><td className="num">{x.impressions}</td><td className="num">{x.clicks}</td></tr>)}</tbody>
+        </table></div>
+      ) : <p className="rq-names">Google has not shown this page for any search yet.</p>}
+      <p className="rb-foot">Search Console, {d(r.from)} to {d(r.to)}. Google hides searches made by very few people, so the list can be shorter than the totals.
+        {(r.queries || []).length > 6 && !all ? <> <button type="button" className="rd-more" onClick={() => setAll(true)}>Show all {r.queries.length}</button></> : null}</p>
+    </section>
+  );
+}
+
 // ---- what the agent did: section labels and bullets when the note is written that way, a plain paragraph otherwise
 function AgentNote({ text }) {
   const lines = String(text).split('\n').map((l) => l.trim()).filter(Boolean);
@@ -170,6 +195,7 @@ function TaskDetail({ t, body, failed, questions, openQ, assign, saving, canPubl
             {body.task?.points?.length ? <Bullets items={body.task.points} /> : null}
           </section>
 
+          {body.results ? <PageResults r={body.results} /> : null}
           {body.build ? <BuildBrief b={body.build} /> : null}
           {body.contact?.li_stage ? <OutreachProgress c={body.contact} /> : null}
           {body.contact ? <OutreachContact c={body.contact} /> : null}

@@ -1,11 +1,17 @@
 You refresh the Recommendations page of AI Accountant's AEO dashboard after each data run. You run unattended every morning. Do not ask questions; do the work and end with a short report.
 
+## Step 0. Google results for our pages (every day, before anything else)
+```bash
+python3 scripts/recs/page_results.py
+```
+It saves, on every Live or Done website task, the searches its page showed for in the last 28 days (Search Console, through the treg command). It prints "saved N of N". If it fails, note it in the report and carry on with step 1. Do this even on days when step 1 says there is nothing to do.
+
 ## Step 1. Is there anything to do?
 ```bash
 curl -s "https://qmaphtslnvvifkzmbrvh.supabase.co/rest/v1/aeo_runs?select=run_id,status,run_type,completed_at&status=eq.complete&run_type=in.(scheduled,manual)&order=created_at.desc&limit=1" -H "apikey: dummy" -H "Authorization: Bearer dummy"
 curl -s "https://qmaphtslnvvifkzmbrvh.supabase.co/rest/v1/aeo_rec_tasks?select=based_on_run&is_active=eq.true&order=based_on_run.desc&limit=1" -H "apikey: dummy" -H "Authorization: Bearer dummy"
 ```
-The keys are placeholders; the environment adds the real ones. If the two run ids are the same, stop and report "nothing to do". If the calls fail, stop and report the error.
+The keys are placeholders; the environment adds the real ones. If the two run ids are the same, stop and report "nothing to rebuild" (with the result of step 0). If the calls fail, stop and report the error.
 
 ## Step 2. Rebuild
 From the repository root, with a working folder outside it:

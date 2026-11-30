@@ -1042,3 +1042,4 @@ published live. Nothing else was staged on it. Older posts keep their authors. B
 - Recommendations rebuild no longer switches off an outreach task once its LinkedIn outreach is under way (migration recs_keep_outreach_in_progress).
 - 27 Nov 2026 evening: first 10 connection requests sent from Wasif's account (two batches of five, launched by hand at the user's request); recorded on the tasks.
 - 30 Nov 2026: audit of 'best AI tool for tally prime' (0/3 to 2/3 on ChatGPT). Measurement correct. The By-prompt panel was hiding task W-P001 (Live 24 Nov) because a rebuild no longer produced it; the panel now also lists live tasks made for the question.
+- 30 Nov 2026: Google results per task page. New column aeo_rec_tasks.results, filled daily by scripts/recs/page_results.py (step 0 of the recommendations refresh). Shown in the task panel and in a new Overview card; ordinary Google searches, kept apart from the tracked AI Overview keywords.
