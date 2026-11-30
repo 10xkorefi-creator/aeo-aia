@@ -11,7 +11,8 @@ PhantomBuster does the sending; you do not send anything yourself.
 ## Your job each run
 1. Download the Phantom's result file from the address given in your prompt (one row per person, with status and date columns). If the Phantom connector is available in your session, also call `agents_fetch_output` for agent `8719648108517312` to read the latest log, and look at its worker agents (`agents_fetch` with `withSlaves`), in particular the inbox scraper, for the text of replies. Without the connector, work from the result file alone and say so in the report.
 2. For each person in the result, work out the furthest step reached from the status and date columns, and record it:
-   `python3 scripts/outreach/set_stage.py <profileUrl> "<stage>" --at <date> [--reply "<their reply>"]`
+   `python3 scripts/outreach/set_stage.py <profileUrl> "<stage>" --at <date> --tasks "<taskKeys of the row>" [--reply "<their reply>"]`
+   Always pass `--tasks`: LinkedIn rewrites some profile addresses, and the task keys in the row still identify the person. The row's columns include `status`, `connectionStatus`, `invitationDate`, `requestAccepted` and `acceptanceDate`.
    Stages: Request sent, Connected, Message sent, Followed up, Replied, Declined, No response. "Not invited yet" needs no call. The script updates every task that shares the profile, keeps the first date of each step, and never moves a person backwards.
 3. A reply is the important event. Set Replied with the reply text. The dashboard then pins that task to the top of the Recommendations tab and flags it Important. Do not answer replies; a person does.
 4. Once a week (Mondays), for anyone at Message sent or later, read the cited page (`page_url` of the task). If it now names AI Accountant, set Listed.
