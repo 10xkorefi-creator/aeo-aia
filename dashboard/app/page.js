@@ -67,16 +67,6 @@ export default async function Overview({ searchParams }) {
   const linked = (rows) => rows.map((r) => { const k = qKey.get(String(r.text).trim().toLowerCase()); return k ? { ...r, href: `/recommendations?q=${encodeURIComponent(k)}` } : r; });
   const gained = linked(moves('gained')), lost = linked(moves('lost'));
 
-  // Google results for the pages our tasks created or changed (Search Console, saved daily on the task); one row per page
-  const resRows = await q`select distinct on (results->>'url') task_key, title, kind, results from public.aeo_rec_tasks
-    where is_active and results is not null and status in ('Live', 'Done') order by results->>'url', (kind = 'New page') desc, sort`;
-  const pageRes = resRows.map((t) => ({ key: t.task_key, title: t.title, kind: t.kind, ...t.results }));
-  const resTotal = { pages: pageRes.length, clicks: pageRes.reduce((a, r) => a + r.clicks, 0), shown: pageRes.reduce((a, r) => a + r.impressions, 0),
-    pageOne: pageRes.reduce((a, r) => a + r.page_one, 0), from: pageRes[0]?.from, to: pageRes[0]?.to };
-  const newPages = pageRes.filter((r) => r.kind === 'New page');
-  const topSearches = newPages.flatMap((r) => (r.queries || []).filter((x) => x.position <= 10).map((x) => ({ ...x, key: r.key, url: r.url })))
-    .sort((a, b) => b.clicks - a.clicks || b.impressions - a.impressions || a.position - b.position).slice(0, 8);
-
   // Results over the months shown (`months` is latest first)
   const sum = (k) => months.reduce((t, m) => t + Number(m[k] || 0), 0);
   const first = months[months.length - 1], last = months[0];
@@ -115,26 +105,6 @@ export default async function Overview({ searchParams }) {
           <b>Google:</b> the share of buyer searches whose AI Overview links to our site.{' '}
           Do not compare one card with another; read each against its own earlier runs.
         </p>
-        {pageRes.length ? (
-          <div className="card">
-            <h3 className="card-h">Google results for pages from our recommendations</h3>
-            <p className="hint">Search Console, {date(resTotal.from)} to {date(resTotal.to)}, for the {resTotal.pages} pages our tasks created or changed. These are ordinary Google searches, counted apart from the tracked AI Overview keywords above.</p>
-            <div className="rd-res-tiles wide">
-              <div><b>{num(newPages.length)}</b><span>new pages published</span></div>
-              <div><b>{num(newPages.reduce((a, r) => a + r.page_one, 0))}</b><span>searches where a new page is on page one</span></div>
-              <div><b>{num(resTotal.clicks)}</b><span>clicks, all {resTotal.pages} pages</span></div>
-              <div><b>{num(resTotal.shown)}</b><span>times shown, all {resTotal.pages} pages</span></div>
-            </div>
-            {topSearches.length ? (
-              <>
-                <h4 className="res-h">Searches our new pages now rank for</h4>
-                <ul className="movers res-list">
-                  {topSearches.map((x) => <li key={x.key + x.q}><AssistantIcon id="google" size={15} /><Link className="movers-text movers-link" href={`/recommendations?task=${encodeURIComponent(x.key)}`}>{x.q}</Link><span className="res-page">{x.url.replace(/^https?:\/\/(www\.)?aiaccountant\.com/, '')}</span><span className="movers-frac">position {x.position.toFixed(1)} · {x.clicks} {x.clicks === 1 ? 'click' : 'clicks'}</span></li>)}
-                </ul>
-              </>
-            ) : null}
-          </div>
-        ) : null}
         {prevDate ? (
           <div className="card">
             <h3 className="card-h">What moved since {date(prevDate)}<Info tip={O.moved} /></h3>
