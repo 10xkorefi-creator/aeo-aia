@@ -887,3 +887,4 @@ tr.is-imp td { background: rgba(209, 36, 47, 0.06); }
 .rb-tl-count { margin-left: 10px; font-size: 12.5px; font-weight: 400; color: var(--muted-foreground); }
 .rb-tl-when { display: block; margin-top: 2px; font-size: 12px; font-weight: 400; color: var(--muted-foreground); }
 .rb-tasklist li.acted button { border-left: 3px solid var(--up-ink); }
+.rb-tasklist li.acted button { grid-template-columns: minmax(0, 1fr) auto auto auto; }
