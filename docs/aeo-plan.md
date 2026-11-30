@@ -1041,3 +1041,4 @@ published live. Nothing else was staged on it. Older posts keep their authors. B
 - Dashboard: each outreach task shows "LinkedIn outreach progress" (steps with dates, reply text). A task whose person replied is pinned to the top of Recommendations and flagged Important. Progress is written by `scripts/outreach/set_stage.py`, called by the outreach agent (scheduled twice a day).
 - Recommendations rebuild no longer switches off an outreach task once its LinkedIn outreach is under way (migration recs_keep_outreach_in_progress).
 - 27 Nov 2026 evening: first 10 connection requests sent from Wasif's account (two batches of five, launched by hand at the user's request); recorded on the tasks.
+- 30 Nov 2026: audit of 'best AI tool for tally prime' (0/3 to 2/3 on ChatGPT). Measurement correct. The By-prompt panel was hiding task W-P001 (Live 24 Nov) because a rebuild no longer produced it; the panel now also lists live tasks made for the question.

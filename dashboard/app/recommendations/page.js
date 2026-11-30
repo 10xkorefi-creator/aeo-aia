@@ -18,7 +18,7 @@ export default async function Recommendations({ searchParams }) {
   const [tasks, questions, leadRows] = await Promise.all([
     q`select task_key, title, channel, kind, priority, assistants, assignee, start_here, prompt_keys, keyword_ids, based_on_run, status, agent, drafted_at, live_at, draft_url, webflow_collection_id, webflow_item_id, agent_note, page_url, body->'build'->>'url' as build_url, contact->>'li_stage' as li_stage
       from public.aeo_rec_tasks where is_active order by (contact->>'li_stage' = 'Replied') desc nulls last, sort`,
-    q`select q_key, kind, label, text, stage, priority, start_here, volume, organic_rank, based_on_run, jsonb_array_length(body->'tasks') as tasks,
+    q`select q_key, kind, label, text, stage, priority, start_here, volume, organic_rank, based_on_run, (select count(*) from public.aeo_rec_tasks t where t.is_active and (q_key = any(t.prompt_keys) or q_key = any(t.keyword_ids) or (body->'tasks') ? t.task_key)) as tasks,
         (select jsonb_object_agg(c.k, jsonb_build_object('rec', c.v->'rec', 'n', c.v->'n', 'gap', c.v->'gap')) from jsonb_each(body->'cells') as c(k, v)) as cells
       from public.aeo_rec_questions where is_active order by pos`,
     q`select ai_channel, count(*) n from public.aeo_hubspot_ai_contacts_v where not is_internal group by 1`,
