@@ -11,7 +11,7 @@ export async function GET(request) {
   const prompt = searchParams.get('prompt') || '';
   if (!/^[A-Za-z0-9_-]{1,40}$/.test(run) || !/^[A-Za-z0-9_-]{1,20}$/.test(prompt)) return NextResponse.json({ error: 'bad request' }, { status: 400 });
   try {
-    const [head, pages] = await Promise.all([
+    const [head, pages, tasks] = await Promise.all([
       q`select m.engine, max(p.prompt_text) prompt_text, count(*) n, count(*) filter (where m.mentioned and m.cited) rec,
           count(*) filter (where m.mentioned) named, count(*) filter (where m.cited) cited
         from public.aeo_asst_mentions_mv m join public.aeo_runs r on r.run_id = m.run_id
@@ -31,8 +31,10 @@ export async function GET(request) {
         select u.*, x.display_name brand, x.brand_key
         from u left join lateral (select b.display_name, b.brand_key from b where u.url ~* b.pattern order by (b.brand_key = 'aia') desc limit 1) x on true
         order by u.answers desc, u.url`,
+      q`select task_key, title, kind, channel, status, assignee, drafted_at, live_at, updated_at, agent_note, page_url, contact->>'li_stage' li_stage, contact->'li_log' li_log
+        from public.aeo_rec_tasks where is_active and ${prompt} = any(prompt_keys) order by sort`,
     ]);
-    return NextResponse.json({ run, prompt, prompt_text: head[0]?.prompt_text ?? '', assistants: head, pages });
+    return NextResponse.json({ run, prompt, prompt_text: head[0]?.prompt_text ?? '', assistants: head, pages, tasks });
   } catch {
     return NextResponse.json({ error: 'could not load' }, { status: 500 });
   }

@@ -46,6 +46,32 @@ function Links({ rows, showDomain, max = 8 }) {
   );
 }
 
+// What has been done about this question: tasks already live, drafted or done, outreach under way, and how many are still open.
+const day = (v) => (v ? new Date(v).toLocaleDateString('en-GB', { timeZone: 'Asia/Kolkata', day: '2-digit', month: '2-digit', year: 'numeric' }) : '');
+function TaskList({ tasks, recHref }) {
+  const state = (t) => (t.status === 'Live' ? ['Live', 'live', day(t.live_at)] : t.status === 'Done' ? ['Done', 'live', day(t.updated_at)] : t.status === 'Draft' ? ['Draft', 'draft', day(t.drafted_at)]
+    : t.li_stage && !['Message drafted', 'Left out'].includes(t.li_stage) ? [t.li_stage, 'prog', day(t.li_log?.replied_at || t.li_log?.followed_up_at || t.li_log?.messaged_at || t.li_log?.connected_at || t.li_log?.requested_at)] : null);
+  const acted = tasks.filter(state);
+  const open = tasks.length - acted.length;
+  const bullets = (note) => String(note || '').split('\n').map((l) => l.trim()).filter((l) => l.startsWith('- ')).map((l) => l.slice(2));
+  return (
+    <section className="pp-sec pp-tasks">
+      <h3 className="pp-sec-h">What we have done for this<span>{acted.length ? `${acted.length} of ${tasks.length} tasks acted on` : tasks.length ? `none of ${tasks.length} tasks acted on yet` : 'no task for it'}</span></h3>
+      {acted.length ? (
+        <ul className="pp-tasklist">
+          {acted.map((t) => { const [label, cls, when] = state(t); const b = bullets(t.agent_note); return (
+            <li key={t.task_key}>
+              <div className="pp-task-h"><a href={`/recommendations?task=${encodeURIComponent(t.task_key)}`}>{t.title}</a><em className={`pp-st ${cls}`}>{label}{when ? ` ${when}` : ''}</em></div>
+              <p className="pp-task-m">{t.channel} · {t.kind}{t.page_url ? <> · <a href={t.page_url} target="_blank" rel="noopener noreferrer">open the page ↗</a></> : null}</p>
+              {b.length ? <details className="pp-more"><summary>What changed ({b.length})</summary><ul className="pp-task-b">{b.map((x, i) => <li key={i}>{x}</li>)}</ul></details> : null}
+            </li>); })}
+        </ul>
+      ) : <p className="pp-none">{tasks.length ? 'Nothing has been drafted, published or sent for this yet.' : 'No recommendation was produced for it.'}</p>}
+      {open && recHref ? <p className="pp-none">{open} more {open === 1 ? 'task is' : 'tasks are'} still to do. <a href={recHref}>See all tasks for this →</a></p> : null}
+    </section>
+  );
+}
+
 // One assistant: our pages, then every other page it cited (competitors' pages are labelled)
 function AssistantBlock({ engine, a, pages }) {
   const mine = pages.filter((r) => Number(r[engine]) > 0).sort((x, y) => Number(y[engine]) - Number(x[engine]));
@@ -96,6 +122,7 @@ export function PromptPanel({ run, promptKey, text, engines }) {
 
           {failed ? <p className="hint">Could not load this question. Close and try again.</p> : null}
           {!data && !failed ? <p className="hint">Loading…</p> : null}
+          {data ? <TaskList tasks={data.tasks || []} recHref={`/recommendations?q=${encodeURIComponent(promptKey)}`} /> : null}
           {data ? engines.map((e) => <AssistantBlock key={e} engine={e} a={data.assistants.find((x) => x.engine === e)} pages={data.pages || []} />) : null}
         </Dialog.Content>
       </Dialog.Portal>
@@ -138,6 +165,7 @@ export function KeywordPanel({ run, keywordId, text }) {
 
           {failed ? <p className="hint">Could not load this keyword. Close and try again.</p> : null}
           {!data && !failed ? <p className="hint">Loading…</p> : null}
+          {data ? <TaskList tasks={data.tasks || []} recHref={`/recommendations?q=${encodeURIComponent(keywordId)}`} /> : null}
           {data ? (
             <section className="pp-sec">
               <h3 className="pp-sec-h"><img src="/logos/google.svg" alt="" width="18" height="18" />Google AI Overview
