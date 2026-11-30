@@ -61,7 +61,11 @@ export default async function Overview({ searchParams }) {
     ...ENGINES.flatMap((e) => asst[e][k].map((r) => ({ ...r, icon: icon(e) }))),
     ...google[k].slice().sort((a, b) => b.weight - a.weight).map((r) => ({ ...r, icon: icon('google') })),
   ];
-  const gained = moves('gained'), lost = moves('lost');
+  // each row links to the same question on the Recommendations page (By prompt), where its tasks and what was done are listed
+  const recQs = await q`select q_key, text from public.aeo_rec_questions where is_active`;
+  const qKey = new Map(recQs.map((x) => [String(x.text).trim().toLowerCase(), x.q_key]));
+  const linked = (rows) => rows.map((r) => { const k = qKey.get(String(r.text).trim().toLowerCase()); return k ? { ...r, href: `/recommendations?q=${encodeURIComponent(k)}` } : r; });
+  const gained = linked(moves('gained')), lost = linked(moves('lost'));
 
   // Results over the months shown (`months` is latest first)
   const sum = (k) => months.reduce((t, m) => t + Number(m[k] || 0), 0);

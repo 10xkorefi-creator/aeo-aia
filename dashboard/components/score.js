@@ -69,7 +69,7 @@ export function Movers({ gained, lost, max = 6, more }) {
     <div className="movers-col">
       <h4><span className={`mv ${cls}`}>{cls === 'up' ? '▲' : '▼'}</span> {title} <span className="muted">{rows.length}</span></h4>
       {rows.length ? (
-        <ul>{rows.slice(0, max).map((r, i) => <li key={i}>{r.icon}<span className="movers-text">{r.text}</span><span className="movers-frac">{r.before} → {r.now}</span></li>)}</ul>
+        <ul>{rows.slice(0, max).map((r, i) => <li key={i}>{r.icon}{r.href ? <Link className="movers-text movers-link" href={r.href} title="Open this in Recommendations">{r.text}</Link> : <span className="movers-text">{r.text}</span>}<span className="movers-frac">{r.before} → {r.now}</span></li>)}</ul>
       ) : <p className="hint">{empty}</p>}
       {rows.length > max ? <p className="hint">and {rows.length - max} more{more ? <>, on the {more}</> : ''}.</p> : null}
     </div>
