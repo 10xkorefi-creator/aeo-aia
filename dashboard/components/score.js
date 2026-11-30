@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { Ask } from '@/components/ui';
 import { pct, date } from '@/lib/format';
 import { Info } from '@/components/info';
 
@@ -40,7 +41,7 @@ export function Spark({ points, color = 'var(--accent)' }) {
 }
 
 // One tracked surface: the rate now, what it is counted from, and how it moved since the run before.
-export function ScoreTile({ icon, name, rate, sub, note, change, prev, history, color, href, changeInfo }) {
+export function ScoreTile({ icon, name, rate, sub, note, change, prev, history, color, href, changeInfo, ask }) {
   const body = (
     <>
       <div className="score-head">{icon}<span>{name}</span></div>
@@ -53,7 +54,9 @@ export function ScoreTile({ icon, name, rate, sub, note, change, prev, history, 
       {rate === null || rate === undefined ? null : <Change change={change} prev={prev} info={changeInfo} />}
     </>
   );
-  return href ? <Link className="score" href={href}>{body}</Link> : <div className="score">{body}</div>;
+  const tile = href ? <Link className="score" href={href}>{body}</Link> : <div className="score">{body}</div>;
+  // the Ask Claude mark sits over the tile's corner, outside the tile's own link
+  return ask ? <div className="score-wrap">{tile}<span className="score-ask"><Ask href={ask} /></span></div> : tile;
 }
 
 // Small marker beside a table cell: this question or keyword was won or lost since the run before.

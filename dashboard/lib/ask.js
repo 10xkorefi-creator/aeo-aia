@@ -171,6 +171,26 @@ export async function askPrompt(k, run, id) {
         sql: `select keyword_id, sample_no, url, label from aeo_aio_citations_v where run_id = '${R}' and domain = '${esc(id)}' order by 1, 2;` });
     }
   }
+  if (k === 'asst_rec') {
+    const NAMES = { chatgpt: 'ChatGPT', gemini: 'Gemini', perplexity: 'Perplexity' };
+    if (!NAMES[id]) return null;
+    const rows = await q`select m.prompt_key, max(p.prompt_text) prompt_text, count(*) n, count(*) filter (where m.mentioned and m.cited) rec,
+        count(*) filter (where m.mentioned) named, count(*) filter (where m.cited) cited
+      from public.aeo_asst_mentions_mv m join public.aeo_runs r on r.run_id = m.run_id
+      left join public.aeo_prompts p on p.list_version = r.prompt_list_version and p.prompt_key = m.prompt_key
+      where m.run_id = ${run} and m.engine = ${id} and m.brand_key = 'aia' and m.prompt_group = 'unbranded' group by 1 order by 4 desc, 5 desc, 6 desc, 1`;
+    if (!rows.length) return null;
+    const [rd] = await q`select run_date from public.aeo_runs where run_id = ${run}`;
+    const T = (f) => rows.reduce((a, r) => a + Number(r[f]), 0);
+    return build({ metric: `${NAMES[id]}: answers that recommend AI Accountant with a link`, value: pct(T('rec') / T('n')),
+      where: `${NAMES[id]}, India, run ${run} (${date(rd?.run_date)}), ${num(rows.length)} buyer questions, each asked 3 times`,
+      what: 'Share of answers that both name AI Accountant as a product and link to aiaccountant.com. An answer that only names us, or only links to us, does not count.',
+      facts: [`${num(T('rec'))} of ${num(T('n'))} answers recommend us with a link`, `${num(T('named'))} answers name us; ${num(T('cited'))} link to our site`,
+        `${rows.filter((r) => Number(r.rec) * 2 >= Number(r.n)).length} of ${rows.length} questions get the recommendation in at least half their answers`],
+      cols: ['question', 'question text', 'answers', 'recommended with a link', 'named', 'linked'], rows: rows.map((r) => [r.prompt_key, r.prompt_text, r.n, r.rec, r.named, r.cited]),
+      source: 'Supabase view aeo_asst_mentions_mv (one row per answer), questions we win listed first',
+      sql: `select prompt_key, count(*) answers, count(*) filter (where mentioned and cited) recommended from aeo_asst_mentions_mv where run_id = '${R}' and engine = '${esc(id)}' and brand_key = 'aia' and prompt_group = 'unbranded' group by 1 order by 3 desc;` });
+  }
   if (k === 'ga4') {
     const one_ = id && id !== 'all';
     const src = await q`select ai_source, sum(sessions) sessions, sum(engaged_sessions) engaged, sum(key_events) key_events, min(date) d0, max(date) d1, bool_and(counts_as_human_aeo_traffic) human

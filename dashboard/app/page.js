@@ -2,7 +2,8 @@ import Link from 'next/link';
 import { q } from '@/lib/db';
 import { listRuns, pickRun } from '@/lib/data';
 import { num, date, monthLabel } from '@/lib/format';
-import { Table, TestBanner } from '@/components/ui';
+import { Table, TestBanner, Ask } from '@/components/ui';
+import { askHref } from '@/lib/ask';
 import { Minis } from '@/components/minis';
 import { AssistantIcon, assistantName } from '@/components/assistant';
 import { ScoreTile, Movers } from '@/components/score';
@@ -93,12 +94,12 @@ export default async function Overview({ searchParams }) {
             return <ScoreTile key={e} href={`/assistants?engine=${e}`} icon={<AssistantIcon id={e} size={18} />} name={assistantName(e)} color={COLOR[e]}
               rate={c ? Number(c.recommended_rate) : null} history={a.history.map((h) => ({ rate: Number(h.recommended_rate) }))}
               sub={c ? <>{num(c.recommended)} of {num(c.answers)} answers recommend us with a link</> : 'Not collected in this run'}
-              change={a} prev={a.prev} changeInfo={O.change} />;
+              change={a} prev={a.prev} changeInfo={O.change} ask={c ? askHref('asst_rec', runId, e) : null} />;
           })}
           <ScoreTile href="/ai-overviews" icon={<AssistantIcon id="google" size={18} />} name="Google AI Overviews"
             rate={google.cur ? Number(google.cur.rate) : null} history={google.history.map((h) => ({ rate: Number(h.rate) }))}
             sub={google.cur ? <>{num(google.cur.hit)} of {num(google.cur.n)} buyer searches link to our site</> : 'Not collected in this run'}
-            change={google} prev={google.prev} changeInfo={O.change} />
+            change={google} prev={google.prev} changeInfo={O.change} ask={google.cur ? askHref('aio_cited', runId, 'buyer') : null} />
         </div>
         <p className="score-key">
           <b>Assistants:</b> the share of answers that name AI Accountant as a product and link to aiaccountant.com.<Info tip={O.recommended} />{' '}
@@ -119,7 +120,7 @@ export default async function Overview({ searchParams }) {
           <div className="funnel four">
             <div className="fstep"><div className="fstep-label">Visits from AI assistants<Info tip={F.visits(tot)} /></div>
               <div className="fstep-value">{num(tot.visits)}</div><div className="fstep-sub">to the website</div></div>
-            <div className="fstep"><div className="fstep-label">Leads<Info tip={F.leads(tot)} /><HubSpotLink href={HUBSPOT_AI_SEGMENT_URL} tip={F.hubspotLink} label="Open these leads in HubSpot" /></div>
+            <div className="fstep"><div className="fstep-label">Leads<Info tip={F.leads(tot)} /><HubSpotLink href={HUBSPOT_AI_SEGMENT_URL} tip={F.hubspotLink} label="Open these leads in HubSpot" /><Ask href={askHref('hubspot', null, 'broad')} /></div>
               <div className="fstep-value">{num(tot.leads)}</div><div className="fstep-sub">{per(tot.leads, tot.visits, 'per 100 visits')}</div></div>
             <div className="fstep"><div className="fstep-label">Deals<Info tip={F.deals(tot)} /><HubSpotLink href={HUBSPOT_AI_DEALS_URL} tip={F.hubspotDealsLink} label="Open these deals in HubSpot" /></div>
               <div className="fstep-value">{num(tot.deals)}</div><div className="fstep-sub">{per(tot.deals, tot.leads, 'per 100 leads')}</div></div>

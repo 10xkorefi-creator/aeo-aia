@@ -930,3 +930,8 @@ tr.is-imp td { background: rgba(209, 36, 47, 0.06); }
 .rd-brief-min > summary::-webkit-details-marker { display: none; }
 .rd-brief-min[open] > summary { margin-bottom: 8px; }
 .rd-brief-min .rb-sec > h3 { display: none; }
+
+/* Ask Claude on the Overview score tiles */
+.score-wrap { position: relative; display: flex; min-width: 0; }
+.score-wrap > .score { flex: 1 1 auto; min-width: 0; }
+.score-ask { position: absolute; top: 12px; right: 12px; }
