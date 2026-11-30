@@ -9,12 +9,8 @@ UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like 
 def norm(u):
     p = urllib.parse.urlparse(u.split('#')[0]); return (p.netloc.lower().replace('www.', '') + p.path.rstrip('/')).lower()
 def clean(s): return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', s))).strip()
-def gsc(body):
-    for _ in range(3):
-        r = subprocess.run(['treg', 'call', 'google-search-console.performance', '--method', 'POST', '--query', 'siteUrl=' + SITE, '--data', json.dumps(body)], capture_output=True, text=True)
-        try: return json.loads(r.stdout).get('rows', [])
-        except Exception: err = (r.stdout + r.stderr)[:300]
-    raise SystemExit('Search Console pull failed: ' + err)
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from gsc_call import gsc
 end = datetime.date.today() - datetime.timedelta(days=3); start = end - datetime.timedelta(days=89)
 win = {'startDate': str(start), 'endDate': str(end)}
 pages = {}

@@ -6,12 +6,8 @@ SITE = 'sc-domain:aiaccountant.com'
 BASE = 'https://qmaphtslnvvifkzmbrvh.supabase.co/rest/v1/aeo_rec_tasks'; H = ['-H', 'apikey: dummy', '-H', 'Authorization: Bearer dummy']
 def norm(u):
     p = urllib.parse.urlparse(u.split('#')[0]); return (p.netloc.lower().replace('www.', '') + p.path.rstrip('/')).lower()
-def gsc(body):
-    for _ in range(3):
-        r = subprocess.run(['treg', 'call', 'google-search-console.performance', '--method', 'POST', '--query', 'siteUrl=' + SITE, '--data', json.dumps(body)], capture_output=True, text=True)
-        try: return json.loads(r.stdout).get('rows', [])
-        except Exception: err = (r.stdout + r.stderr)[:300]
-    raise SystemExit('Search Console pull failed: ' + err)
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from gsc_call import gsc
 tasks = json.loads(subprocess.run(['curl', '-s', BASE + '?select=task_key,status,page_url,live_at,drafted_at,updated_at,body->build->>url&is_active=eq.true&status=in.(Live,Done)'] + H, capture_output=True).stdout)
 tasks = [t for t in tasks if (t['page_url'] or t['url'] or '').startswith('http')]
 end = datetime.date.today() - datetime.timedelta(days=1); start = end - datetime.timedelta(days=27)
