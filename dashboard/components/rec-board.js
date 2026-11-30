@@ -274,8 +274,11 @@ function QuestionDetail({ x, body, failed, tasks, openTask }) {
           <section className="rb-sec rb-do"><h3>{mine.length ? `What to do: ${mine.length} ${mine.length === 1 ? 'task' : 'tasks'}` : 'Nothing to do'}{mine.length ? <span className="rb-tl-count">{(() => { const n = mine.filter((t) => t.done || t.state === 'draft' || t.state === 'live' || (t.outreach && t.outreach !== 'Left out')).length; return n ? `${n} acted on` : 'none acted on yet'; })()}</span> : null}</h3>
             {mine.length ? (
               <ul className="rb-tasklist">
-                {mine.map((t) => { const acted = t.done || t.state === 'draft' || t.state === 'live' || (t.outreach && t.outreach !== 'Left out'); return (
-                  <li key={t.key} className={acted ? 'acted' : undefined}><button type="button" onClick={() => openTask(t.key)}><span className="rb-tl-title">{t.title}{acted ? <span className="rb-tl-when">{t.state === 'live' ? `Live since ${t.liveAt}` : t.state === 'draft' ? `Drafted ${t.draftedAt}` : t.done ? 'Done' : 'LinkedIn outreach under way'}</span> : null}</span>{acted ? <State t={t} /> : null}<Channel channel={t.channel} /><For list={t.assistants} /></button></li>); })}
+                {mine.map((t) => ({ t, acted: !!(t.done || t.state === 'draft' || t.state === 'live' || (t.outreach && t.outreach !== 'Left out')) })).sort((x, y) => y.acted - x.acted).map(({ t, acted }) => (
+                  <li key={t.key} className={acted ? 'acted' : undefined}><button type="button" onClick={() => openTask(t.key)}>
+                    <span className="rb-tl-check" aria-label={acted ? 'Acted on' : 'Not started'}>{acted ? <svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" /></svg> : null}</span>
+                    <span className="rb-tl-title">{t.title}{acted ? <span className="rb-tl-when">{t.state === 'live' ? `Live since ${t.liveAt}` : t.state === 'draft' ? `Drafted ${t.draftedAt}` : t.done ? 'Done' : 'LinkedIn outreach under way'}</span> : null}</span>
+                    <span className="rb-tl-meta">{acted ? <State t={t} /> : null}<Channel channel={t.channel} /><For list={t.assistants} /></span></button></li>))}
               </ul>
             ) : <p>{body.own_ok ? 'No task was produced for this one.' : 'We are already recommended here in most answers.'}</p>}
             {body.own_ok ? <p className="rq-own">No change is recommended on our own page, <a href={body.own_ok.url} target="_blank" rel="noopener noreferrer">{body.own_ok.title || body.own_ok.url}</a>. It already has what the cited pages have: {body.own_ok.has.slice(0, 4).join(' ')}</p> : null}
