@@ -916,3 +916,7 @@ tr.is-imp td { background: rgba(209, 36, 47, 0.06); }
 .res-list { display: block; list-style: none; margin: 0; padding: 0; }
 .res-page { font-size: 12px; color: var(--muted-foreground); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 260px; }
 @media (max-width: 700px) { .rd-res-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } .res-page { display: none; } }
+
+/* By prompt: the task checklist sits on a very light grey, no border */
+.rb-do.rb-do-q { background: var(--muted); border: 0; }
+:root:not([data-theme="dark"]) .rb-do.rb-do-q { background: #f6f6f7; }

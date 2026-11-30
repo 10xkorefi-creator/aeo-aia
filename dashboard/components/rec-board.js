@@ -297,7 +297,7 @@ function QuestionDetail({ x, body, failed, tasks, openTask }) {
               </section>
             );
           })}
-          <section className="rb-sec rb-do"><h3>{mine.length ? `What to do: ${mine.length} ${mine.length === 1 ? 'task' : 'tasks'}` : 'Nothing to do'}{mine.length ? <span className="rb-tl-count">{(() => { const n = mine.filter((t) => t.done || t.state === 'draft' || t.state === 'live' || (t.outreach && t.outreach !== 'Left out')).length; return n ? `${n} acted on` : 'none acted on yet'; })()}</span> : null}</h3>
+          <section className="rb-sec rb-do rb-do-q"><h3>{mine.length ? `What to do: ${mine.length} ${mine.length === 1 ? 'task' : 'tasks'}` : 'Nothing to do'}{mine.length ? <span className="rb-tl-count">{(() => { const n = mine.filter((t) => t.done || t.state === 'draft' || t.state === 'live' || (t.outreach && t.outreach !== 'Left out')).length; return n ? `${n} acted on` : 'none acted on yet'; })()}</span> : null}</h3>
             {mine.length ? (
               <ul className="rb-tasklist">
                 {mine.map((t) => ({ t, acted: !!(t.done || t.state === 'draft' || t.state === 'live' || (t.outreach && t.outreach !== 'Left out')) })).sort((x, y) => y.acted - x.acted).map(({ t, acted }) => (
@@ -307,7 +307,6 @@ function QuestionDetail({ x, body, failed, tasks, openTask }) {
                     <span className="rb-tl-meta">{acted ? <State t={t} /> : null}<Channel channel={t.channel} /><For list={t.assistants} /></span></button></li>))}
               </ul>
             ) : <p>{body.own_ok ? 'No task was produced for this one.' : 'We are already recommended here in most answers.'}</p>}
-            {body.own_ok ? <p className="rq-own">No change is recommended on our own page, <a href={body.own_ok.url} target="_blank" rel="noopener noreferrer">{body.own_ok.title || body.own_ok.url}</a>. It already has what the cited pages have: {body.own_ok.has.slice(0, 4).join(' ')}</p> : null}
           </section>
         </>
       )}
