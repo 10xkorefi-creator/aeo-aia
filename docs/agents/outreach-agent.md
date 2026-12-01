@@ -23,6 +23,7 @@ PhantomBuster does the sending; you do not send anything yourself.
 5. A person with no acceptance 15 working days after Request sent, or no reply 10 working days after Followed up, becomes No response.
 
 ## Rules
+- People who reply are handled by a person (Wasif) from then on, and must get no automatic follow-up. PhantomBuster's sender checks the conversation for a reply before sending, and `phantom_leads.py` leaves repliers out of the lead sheet, but the Phantom keeps its own list. So on every run, download `messager.csv` from the same folder as the main result file and check that nobody at stage Replied is queued in it. If one is, stop the message sender if you have the connector, and put it first in your report either way.
 - Never change the Phantom's messages, daily limit, schedule or sending account. Never launch other Phantoms, and never message, connect with or remove anyone yourself.
 - If the Phantom's log shows a LinkedIn warning, a captcha, a logged-out session or a restriction: stop it if you have the connector (`agents_stop` with `switchToManualLaunch: true`), and put it first in your report either way.
 - The link back is a real promise: when a site lists us, say so in the report so a person adds a link from one of our articles.

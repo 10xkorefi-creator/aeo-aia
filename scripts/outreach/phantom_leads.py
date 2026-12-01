@@ -1,6 +1,6 @@
 """Build the lead sheet the PhantomBuster "LinkedIn Outreach" Phantom reads: one row per person.
 Columns are filled into the locked message templates (see docs/agents/outreach-agent.md).
-Left out: "Likely" matches and the three poor targets."""
+Left out: "Likely" matches, the three poor targets, and anyone who has replied (a person handles them from there)."""
 import json,subprocess,re,csv,sys,collections
 SKIP_SITES={'trulyinvoice.com','finifi.io','credfloat.in'}
 d=json.loads(subprocess.run(['curl','-s','https://qmaphtslnvvifkzmbrvh.supabase.co/rest/v1/aeo_rec_tasks?select=task_key,sort,contact&kind=eq.Outreach&order=sort','-H','apikey: dummy','-H','Authorization: Bearer dummy'],capture_output=True).stdout)
@@ -11,7 +11,7 @@ for x in d:
 rows=[];skipped=[]
 for url,ts in by.items():
     c=ts[0]['contact']
-    if (c.get('linkedin_confidence') or '').startswith('Likely') or c.get('site') in SKIP_SITES or c.get('li_stage')=='Left out':
+    if (c.get('linkedin_confidence') or '').startswith('Likely') or c.get('site') in SKIP_SITES or c.get('li_stage') in ('Left out','Replied','Listed','Declined'):
         skipped.append((c.get('site'),c.get('linkedin_confidence'))); continue
     lines=c['li_message'].split('\n'); intro=lines[2]
     rows.append(dict(profileUrl=url,greetName=re.match(r'Hi (.+),$',lines[0]).group(1),introLine=intro,
