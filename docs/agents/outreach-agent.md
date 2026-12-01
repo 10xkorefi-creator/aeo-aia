@@ -14,7 +14,11 @@ PhantomBuster does the sending; you do not send anything yourself.
    `python3 scripts/outreach/set_stage.py <profileUrl> "<stage>" --at <date> --tasks "<taskKeys of the row>" [--reply "<their reply>"]`
    Always pass `--tasks`: LinkedIn rewrites some profile addresses, and the task keys in the row still identify the person. The row's columns include `status`, `connectionStatus`, `invitationDate`, `requestAccepted` and `acceptanceDate`.
    Stages: Request sent, Connected, Message sent, Followed up, Replied, Declined, No response. "Not invited yet" needs no call. The script updates every task that shares the profile, keeps the first date of each step, and never moves a person backwards.
-3. A reply is the important event. Set Replied with the reply text. The dashboard then pins that task to the top of the Recommendations tab and flags it Important. Do not answer replies; a person does.
+3. Finding replies. Do not rely on PhantomBuster's own reply count; it misses a reply once our sender has answered it (30 Nov 2026: a real reply was missed this way). Download the inbox reader's result file from the address in your prompt. Each row is one conversation with only its last message. Match rows to our people by the `vmid` column of the main result file (it appears in the row's `linkedInUrls`). For each of our people who is at Message sent or later:
+   - last message is from them: Replied, with that text.
+   - last message is from us and is not one of the two locked messages: a conversation is under way, so they replied. Set Replied and say in `--reply` that their words were not captured and what our last message was.
+   - last message is from us and is one of the locked messages: no reply yet.
+   A reply is the important event. Set Replied with the reply text. The dashboard then pins that task to the top of the Recommendations tab and flags it Important. Do not answer replies; a person does.
 4. Once a week (Mondays), for anyone at Message sent or later, read the cited page (`page_url` of the task). If it now names AI Accountant, set Listed.
 5. A person with no acceptance 15 working days after Request sent, or no reply 10 working days after Followed up, becomes No response.
 
