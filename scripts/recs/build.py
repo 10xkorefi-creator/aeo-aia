@@ -210,7 +210,9 @@ for q, p in prompts.items():
     elif cg and cg['gap'] and buying: pr = 'High'
     elif (cg and cg['gap'] and p['stage'] == 'problem (how-to)') or (p['stage'] in ('decision', 'consideration')): pr = 'Medium'
     else: pr = 'Low'
-    questions[q] = {'key': q, 'kind': 'question', 'text': p['prompt_text'].strip(), 'label': label(q), 'stage': p['stage'], 'topic': p['topic'], 'group': p['prompt_group'], 'cells': cells, 'score': round(score, 4),
+    icp = q.startswith('D')      # customer questions taken from demo calls (accounts teams of 5+): always worked on, right after Start here
+    if icp and pr != 'Done': pr = 'High'
+    questions[q] = {'icp': icp, 'key': q, 'kind': 'question', 'text': p['prompt_text'].strip(), 'label': label(q), 'stage': p['stage'], 'topic': p['topic'], 'group': p['prompt_group'], 'cells': cells, 'score': round(score, 4),
                     'close': close, 'priority': pr, 'volume': None, 'rank': None, 'evidence': p.get('evidence_score') or 0}
 for k, kw in kws.items():
     c = cell('google', k); m = km.get(k) or {}
@@ -221,8 +223,8 @@ for k, kw in kws.items():
                     'close': bool(rank and rank <= 10), 'priority': pr, 'volume': vol, 'rank': rank, 'evidence': 0}
 PR = {'High': 0, 'Medium': 1, 'Low': 2, 'Done': 3}
 # where to start: high-priority questions where ChatGPT already reads or names us, so the step to a recommendation is smallest
-START = [x['key'] for x in sorted((x for x in questions.values() if x['priority'] == 'High'), key=lambda x: (not x['close'], -x['score'], -x['evidence'], x['key']))][:10]
-order = sorted(questions.values(), key=lambda x: (PR[x['priority']], x['key'] not in START, x['kind'] != 'question', not x['close'], -x['score'], -x['evidence'], x['key']))
+START = [x['key'] for x in sorted((x for x in questions.values() if x['priority'] == 'High' and not x.get('icp')), key=lambda x: (not x['close'], -x['score'], -x['evidence'], x['key']))][:10]
+order = sorted(questions.values(), key=lambda x: (PR[x['priority']], x['key'] not in START, not x.get('icp'), x['kind'] != 'question', not x['close'], -x['score'], -x['evidence'], x['key']))
 for i, x in enumerate(order): x['pos'] = i + 1
 
 # ---------- the tasks the sources call for
