@@ -5,14 +5,24 @@ BASE='https://qmaphtslnvvifkzmbrvh.supabase.co/rest/v1/aeo_rec_tasks'
 H=['-H','apikey: dummy','-H','Authorization: Bearer dummy']
 FIRST='''Hi {name},
 
-I came across your "{title}" list while researching our space, and it's one of the more useful roundups out there.
+{intro}
 I'm Wasif from AI Accountant. We automate bookkeeping for businesses on Tally, and we'd love a spot on your list.
 
 I think it works well for both of us: your readers get one of the best AI tools in Indian accounting, already used by 500+ businesses, and you get a link to your site from one of our articles on aiaccountant.com (DR 53). I'll write the entry for you too, so it's a two-minute job.
 
 If someone else handles the blog, I'm happy to reach out to them instead.
 Would you be up for it?'''
-FIRST_ART=FIRST.replace('your "{title}" list while','your article "{title}" while').replace('useful roundups','useful pieces').replace("we'd love a spot on your list","we'd love a mention in it").replace("write the entry","write the paragraph")
+FIRST_ART=FIRST.replace("we'd love a spot on your list","we'd love a mention in it").replace("write the entry","write the paragraph")
+# first line (user, 1 Dec 2026): the page is named by its address path and the site by its name, as plain text, never as a link
+INTRO='I came across your "{path}" blog on {site} website while researching our space, and it\'s one of the more useful {kind} out there.'
+INTRO_OLD='I came across your "{title}" list while researching our space, and it\'s one of the more useful roundups out there.'   # only when the page has no path
+import urllib.parse
+def intro(page,site,title,listy):
+    path=urllib.parse.urlparse(page or '').path.rstrip('/')
+    name=re.sub(r'^www\.','',site or '').split('.')[0]
+    if not path or not name: return INTRO_OLD.format(title=title)
+    return INTRO.format(path=path,site=name,kind='roundups' if listy else 'pieces')
+SENT=('Message sent','Followed up','Replied','Listed','Declined','No response')
 def is_list(title,site):
     if ' vs ' in title.lower() or site=='credfloat.in': return False
     return bool(re.search(r'\b(best|top|compared?|picks|alternatives?|must have|tools)\b|\d+\s',title,re.I))
@@ -35,7 +45,9 @@ n=0; out=[]
 for url,ts in by.items():
     c=ts[0]['contact']; name=firstname(c.get('linkedin_name')) or 'there'
     title=clean(ts[0]['body']['model'][0].get('title')) or 'best tools'
-    msg=(FIRST if is_list(title,c.get('site') or '') else FIRST_ART).format(name=name,title=title); fu=FOLLOW.format(name=name,title=title)
+    listy=is_list(title,c.get('site') or '')
+    msg=(FIRST if listy else FIRST_ART).format(name=name,intro=intro(ts[0]['body']['model'][0].get('url'),c.get('site'),title,listy)); fu=FOLLOW.format(name=name,title=title)
+    if c.get('li_stage') in SENT: out.append(('KEPT',name,title,c.get('site'))); continue   # already messaged: keep the record of what they received
     for t in ts:
         cc=t['contact']; cc.update(li_message=msg,li_followup=fu,li_group=len(ts)); cc.setdefault('li_stage','Message drafted')
         r=subprocess.run(['curl','-s','-o','/dev/null','-w','%{http_code}','-X','PATCH',f"{BASE}?task_key=eq.{t['task_key']}"]+H+['-H','Content-Type: application/json','-d',json.dumps({'contact':cc})],capture_output=True,text=True)
@@ -43,3 +55,4 @@ for url,ts in by.items():
     out.append(('LIST' if is_list(title,c.get('site') or '') else 'ARTICLE',name,title,c.get('site')))
 print('people',len(by),'tasks',n)
 for o in out: print(o)
+print(msg)

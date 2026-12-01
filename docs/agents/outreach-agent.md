@@ -34,7 +34,7 @@ First message, sent when they accept:
 
 > Hi {first name},
 >
-> I came across your "{article title}" list while researching our space, and it's one of the more useful roundups out there.
+> I came across your "{page path}" blog on {site name} website while researching our space, and it's one of the more useful roundups out there.
 > I'm Wasif from AI Accountant. We automate bookkeeping for businesses on Tally, and we'd love a spot on your list.
 >
 > I think it works well for both of us: your readers get one of the best AI tools in Indian accounting, already used by 500+ businesses, and you get a link to your site from one of our articles on aiaccountant.com (DR 53). I'll write the entry for you too, so it's a two-minute job.
@@ -42,7 +42,7 @@ First message, sent when they accept:
 > If someone else handles the blog, I'm happy to reach out to them instead.
 > Would you be up for it?
 
-For the few pages that are not lists it says "your article … one of the more useful pieces … we'd love a mention in it … I'll write the paragraph".
+The first line names the page by its address path and the site by its name, for example "/top-10-ai-tools-for-accountants" blog on techstory website, as plain text and never as a link (user, 1 Dec 2026; applies to everyone not yet messaged). For the few pages that are not lists it says "one of the more useful pieces … we'd love a mention in it … I'll write the paragraph".
 
 Follow-up, once, 5 days later with no reply:
 
