@@ -311,24 +311,40 @@ function Score({ c }) {
   return <b className={`rq-cell ${c.gap ? 'miss' : 'hit'}`}>{c.rec}/{c.n}</b>;
 }
 
+// Has this task been acted on: published, drafted, done, or outreach under way
+const acted = (t) => !!(t.done || t.state === 'draft' || t.state === 'live' || (t.outreach && t.outreach !== 'Left out'));
+
+// The work done for one prompt, in one glance: how many of its tasks are acted on, with drafts and replies called out
+function Work({ w }) {
+  if (!w.total) return <span className="rb-na">–</span>;
+  return (
+    <span className="rq-work" title={`${w.acted} of ${w.total} tasks acted on`}>
+      <span className="rq-bar" aria-hidden="true"><i style={{ width: `${Math.round((w.acted / w.total) * 100)}%` }} /></span>
+      <b>{w.acted}/{w.total}</b>
+      {w.drafts ? <em className="rq-chip draft">{w.drafts} to review</em> : null}
+    </span>
+  );
+}
+
 export function RecBoard({ tasks: initialTasks, questions, baseline, leads, initial, canPublish }) {
   const [tasks, setTasks] = useState(initialTasks);
   const start = initial?.task && initialTasks.some((t) => t.key === initial.task) ? { type: 'task', key: initial.task }
     : initial?.q && questions.some((x) => x.key === initial.q) ? { type: 'q', key: initial.q } : null;
+  // `from` is the prompt a task was opened from: closing the task goes back to that prompt, not out of the panel
   const [open, setOpen] = useState(start);
-  const [view, setView] = useState(start?.type === 'q' ? 'questions' : 'tasks');
-  const [chan, setChan] = useState('');
-  const [eng, setEng] = useState('');
   const [prio, setPrio] = useState('');
-  const [who, setWho] = useState('');
+  const [work, setWork] = useState('');
   const [qkind, setQkind] = useState('');
   const [saving, setSaving] = useState(null);
   const [failed, setFailed] = useState(false);
   const [detail, setDetail] = useState({});
   const [loadFailed, setLoadFailed] = useState(false);
   const asked = useRef(new Set());
+  const panel = useRef(null);
+  const keepScroll = useRef(0);
   const curTask = open?.type === 'task' ? tasks.find((t) => t.key === open.key) : null;
   const curQ = open?.type === 'q' ? questions.find((x) => x.key === open.key) : null;
+  const parentQ = open?.type === 'task' && open.from ? questions.find((x) => x.key === open.from) : null;
   const id = open ? `${open.type}:${open.key}` : null;
 
   useEffect(() => {
@@ -336,6 +352,9 @@ export function RecBoard({ tasks: initialTasks, questions, baseline, leads, init
     url.searchParams.delete('rec'); url.searchParams.delete('task'); url.searchParams.delete('q');
     if (open) url.searchParams.set(open.type, open.key);
     window.history.replaceState(null, '', url);
+    // a task starts at its top; coming back to the prompt returns to where the reader was
+    if (panel.current) panel.current.scrollTop = open?.type === 'q' ? keepScroll.current : 0;
+    if (open?.type === 'q') keepScroll.current = 0;
     if (!open || asked.current.has(id)) return;
     asked.current.add(id); setLoadFailed(false);
     fetch(`/api/rec-item?${open.type}=${encodeURIComponent(open.key)}`).then((r) => (r.ok ? r.json() : Promise.reject())).then((j) => setDetail((d) => ({ ...d, [id]: j.body })))
@@ -371,87 +390,62 @@ export function RecBoard({ tasks: initialTasks, questions, baseline, leads, init
     setSaving(null);
   }
 
-  const byPrio = (p, s, d, st) => !prio || (prio === 'done' ? !!d : prio === 'draft' || prio === 'live' ? st === prio : prio === 'start' ? s && !d : p === prio && !d && (!st || st === 'todo'));
-  const channels = CHANNEL_ORDER.filter((c) => tasks.some((t) => t.channel === c));
-  const rows = tasks.filter((t) => (!chan || t.channel === chan) && (!eng || t.assistants.includes(eng)) && byPrio(t.priority, t.start, t.done, t.state) && (!who || (who === 'none' ? !t.assignee : t.assignee === who)));
-  const qrows = questions.filter((x) => (!qkind || x.kind === qkind) && byPrio(x.priority, x.start));
+  // work per prompt, from the tasks made for it
+  const workOf = {};
+  for (const t of tasks) for (const k of t.targets) {
+    const w = (workOf[k] = workOf[k] || { total: 0, acted: 0, drafts: 0, replied: 0 });
+    w.total += 1; if (acted(t)) w.acted += 1; if (t.state === 'draft') w.drafts += 1; if (t.important) w.replied += 1;
+  }
+  const W = (x) => workOf[x.key] || { total: 0, acted: 0, drafts: 0, replied: 0 };
+  const byWork = (w) => !work || (work === 'drafts' ? w.drafts > 0 : work === 'replied' ? w.replied > 0 : work === 'started' ? w.acted > 0 && w.acted < w.total : work === 'none' ? w.total > 0 && w.acted === 0 : w.total > 0 && w.acted === w.total);
+  const byPrio = (p, s) => !prio || (prio === 'start' ? s : p === prio);
+  // a prompt with a reply waiting is pinned to the top; otherwise the priority order is kept
+  const qrows = questions.filter((x) => (!qkind || x.kind === qkind) && byPrio(x.priority, x.start) && byWork(W(x)))
+    .map((x, i) => ({ x, i })).sort((a, b) => (W(b.x).replied > 0) - (W(a.x).replied > 0) || a.i - b.i).map((r) => r.x);
   const qEngines = ENGINES.filter((e) => qrows.some((x) => x.cells[e]));
-  const openTask = (key) => setOpen({ type: 'task', key });
   const openQ = (key) => setOpen({ type: 'q', key });
+  const openTask = (key) => {
+    if (open?.type === 'q') { keepScroll.current = panel.current?.scrollTop || 0; setOpen({ type: 'task', key, from: open.key }); }
+    else setOpen({ type: 'task', key });
+  };
+  const back = () => setOpen({ type: 'q', key: open.from });
+  const waiting = questions.reduce((a, x) => a + W(x).drafts, 0);
 
   return (
     <div className="rb">
       <div className="rt-bar">
-        <div className="rt-tabs" role="tablist" aria-label="View">
-          <button type="button" role="tab" aria-selected={view === 'tasks'} className={view === 'tasks' ? 'on' : ''} onClick={() => setView('tasks')}>Tasks <span>{tasks.length}</span></button>
-          <button type="button" role="tab" aria-selected={view === 'questions'} className={view === 'questions' ? 'on' : ''} onClick={() => setView('questions')}>By prompt <span>{questions.length}</span></button>
-        </div>
-        <span className="rt-count">{view === 'tasks' ? `${rows.length} of ${tasks.length} tasks` : `${qrows.length} of ${questions.length}`}</span>
-        {view === 'tasks' ? (
-          <>
-            <label>Channel
-              <select value={chan} onChange={(e) => setChan(e.target.value)}><option value="">All</option>{channels.map((c) => <option key={c} value={c}>{c}</option>)}</select>
-            </label>
-            <label>For
-              <select value={eng} onChange={(e) => setEng(e.target.value)}><option value="">All</option>{ENGINES.map((e) => <option key={e} value={e}>{engineName(e)}</option>)}</select>
-            </label>
-          </>
-        ) : (
-          <label>Show
-            <select value={qkind} onChange={(e) => setQkind(e.target.value)}><option value="">All</option><option value="question">Assistant questions</option><option value="keyword">Google searches</option></select>
-          </label>
-        )}
-        <label>Priority
-          <select value={prio} onChange={(e) => setPrio(e.target.value)}><option value="">All</option><option value="start">Start here</option><option value="High">High</option><option value="Medium">Medium</option><option value="Low">Low</option>{view === 'tasks' ? <><option value="draft">Draft</option><option value="live">Live</option><option value="done">Done</option></> : null}</select>
+        <span className="rt-count strong">{qrows.length} of {questions.length} prompts</span>
+        <label>Show
+          <select value={qkind} onChange={(e) => setQkind(e.target.value)}><option value="">All</option><option value="question">Assistant questions</option><option value="keyword">Google searches</option></select>
         </label>
-        {view === 'tasks' ? (
-          <label>Assignee
-            <select value={who} onChange={(e) => setWho(e.target.value)}><option value="">Anyone</option>{PEOPLE.map((p) => <option key={p} value={p}>{p}</option>)}<option value="none">Unassigned</option></select>
-          </label>
-        ) : null}
+        <label>Priority
+          <select value={prio} onChange={(e) => setPrio(e.target.value)}><option value="">All</option><option value="start">Start here</option><option value="High">High</option><option value="Medium">Medium</option><option value="Low">Low</option><option value="Done">No gap</option></select>
+        </label>
+        <label>Work
+          <select value={work} onChange={(e) => setWork(e.target.value)}><option value="">All</option><option value="drafts">Drafts to review</option><option value="replied">Reply waiting</option><option value="started">Started</option><option value="none">Not started</option><option value="all">All tasks acted on</option></select>
+        </label>
+        {waiting && work !== 'drafts' ? <button type="button" className="rt-quick" onClick={() => setWork('drafts')}>{waiting} {waiting === 1 ? 'draft' : 'drafts'} to review</button> : null}
         {failed ? <span className="rt-fail" role="status">Could not save the assignee. Try again.</span> : null}
       </div>
 
-      {view === 'tasks' ? (
-        <div className="rt-wrap">
-          <table className="rt">
-            <thead><tr><th>Task</th><th>Type</th><th>Channel</th><th>For</th><th>Status</th><th>Assignee</th></tr></thead>
-            <tbody>
-              {rows.map((t) => (
-                <tr key={t.key} className={t.done ? 'is-done' : t.important ? 'is-imp' : undefined} onClick={() => openTask(t.key)}>
-                  <td><button type="button" className="rt-title" title={t.title} onClick={(e) => { e.stopPropagation(); openTask(t.key); }} aria-haspopup="dialog">{t.title}</button>{t.important ? <span className="rt-imp">Important: replied</span> : null}</td>
-                  <td><Pill kind={t.kind} /></td>
-                  <td><Channel channel={t.channel} /></td>
-                  <td><For list={t.assistants} /></td>
-                  <td><State t={t} /></td>
-                  <td onClick={(e) => e.stopPropagation()}><Assignee value={t.assignee} onChange={(v) => assign(t.key, v)} saving={saving === t.key} /></td>
-                </tr>
-              ))}
-              {!rows.length ? <tr className="rt-empty"><td colSpan={6}>No tasks match these filters.</td></tr> : null}
-            </tbody>
-          </table>
-        </div>
-      ) : (
-        <div className="rt-wrap">
-          <table className="rt rq">
-            <thead><tr><th>Question or search</th>{qEngines.map((e) => <th key={e}><span className="asst"><AssistantIcon id={e} size={14} />{assistantName(e)}</span></th>)}<th className="num">Tasks</th><th>Priority</th></tr></thead>
-            <tbody>
-              {qrows.map((x) => (
-                <tr key={x.key} onClick={() => openQ(x.key)}>
-                  <td><button type="button" className="rt-title" onClick={(e) => { e.stopPropagation(); openQ(x.key); }} aria-haspopup="dialog">{x.label}</button>{x.start ? <span className="rt-start">Start here</span> : null}</td>
-                  {qEngines.map((e) => <td key={e}><Score c={x.cells[e]} /></td>)}
-                  <td className="num">{x.tasks || '–'}</td>
-                  <td><Prio p={x.priority} /></td>
-                </tr>
-              ))}
-              {!qrows.length ? <tr className="rt-empty"><td colSpan={qEngines.length + 3}>Nothing matches these filters.</td></tr> : null}
-            </tbody>
-          </table>
-        </div>
-      )}
+      <div className="rt-wrap">
+        <table className="rt rq">
+          <thead><tr><th>Prompt or search</th>{qEngines.map((e) => <th key={e}><span className="asst"><AssistantIcon id={e} size={14} />{assistantName(e)}</span></th>)}<th>Tasks acted on</th><th>Priority</th></tr></thead>
+          <tbody>
+            {qrows.map((x) => { const w = W(x); return (
+              <tr key={x.key} className={w.replied ? 'is-imp' : undefined} onClick={() => openQ(x.key)}>
+                <td><button type="button" className="rt-title" onClick={(e) => { e.stopPropagation(); openQ(x.key); }} aria-haspopup="dialog">{x.label}</button>{w.replied ? <span className="rt-imp">Important: replied</span> : null}{x.start ? <span className="rt-start">Start here</span> : null}</td>
+                {qEngines.map((e) => <td key={e}><Score c={x.cells[e]} /></td>)}
+                <td><Work w={w} /></td>
+                <td><Prio p={x.priority} /></td>
+              </tr>); })}
+            {!qrows.length ? <tr className="rt-empty"><td colSpan={qEngines.length + 3}>Nothing matches these filters.</td></tr> : null}
+          </tbody>
+        </table>
+      </div>
 
       <p className="rt-note">
-        {view === 'questions' ? 'Each number is answers that recommend us with a link, out of answers collected. For Google it is AI Overviews that link to us. ' : null}
+        Each number is answers that recommend us with a link, out of answers collected. For Google it is AI Overviews that link to us. Click a prompt to see its tasks; click a task there to open it.{' '}
         Built from the run of {baseline.runDate}.{baseline.stale ? ` A newer run (${baseline.latestDate}) exists; the list has not been rebuilt from it yet.` : ''}
       </p>
       <details className="rt-how">
@@ -460,19 +454,23 @@ export function RecBoard({ tasks: initialTasks, questions, baseline, leads, init
           <li>Every run asks each assistant every tracked question three times, and records which sources it cites.</li>
           <li>Where an assistant does not recommend us in at least half its answers, each source it cited in most of those answers becomes a task.</li>
           <li>The source decides the channel. A list that leaves us out becomes outreach, a review site becomes a listing, a YouTube video becomes a video, and a product page or article becomes a page on our site. A channel that no assistant cited for a question gets no task for it.</li>
-          <li>Priority: High is a buying question where ChatGPT does not recommend us{leads?.total ? `, because ChatGPT sent ${leads.chatgpt} of our ${leads.total} leads from AI` : ''}. Medium is a how-to question, a question about a named competitor, or a Google search where we already rank on page one. The rest is Low.</li>
+          <li>Priority: High is a buying question where ChatGPT does not recommend us{leads?.total ? `, because ChatGPT sent ${leads.chatgpt} of our ${leads.total} leads from AI` : ''}, and every customer question taken from our demo calls. Medium is a how-to question, a question about a named competitor, or a Google search where we already rank on page one. The rest is Low.</li>
           <li>Before any change to one of our pages, we read the page itself. The task lists only what the page lacks next to the cited pages: tools the assistants name, the wording of the question, a comparison table, how our name is written. If the page lacks nothing, no page task is made.</li>
           <li>For a page on our site, we first look for a page we already have, by its title and the Google searches it ranks for. A close page with real Google traffic (100 or more clicks in 90 days) or a product page is only added to. A close blog page with little traffic can be reworked. If our nearest page is about something else, we write a new page and link to it from the old one.</li>
-          <li>“Start here” marks the ten High questions where ChatGPT already links to us or names us, so the step to a full recommendation is smallest.</li>
+          <li>“Start here” marks the ten High questions where ChatGPT already links to us or names us, so the step to a full recommendation is smallest. The customer questions from demo calls come right after them.</li>
         </ol>
       </details>
 
       <Dialog.Root open={!!(curTask || curQ)} onOpenChange={(o) => { if (!o) setOpen(null); }}>
         <Dialog.Portal>
           <Dialog.Overlay className="dlg-overlay" />
-          <Dialog.Content className="pp rec" aria-describedby={undefined}>
-            <div className="dlg-head rb-close"><span />
-              <Dialog.Close asChild><button type="button" className="dlg-x" aria-label="Close">×</button></Dialog.Close>
+          <Dialog.Content ref={panel} className="pp rec" aria-describedby={undefined}
+            onEscapeKeyDown={(e) => { if (parentQ) { e.preventDefault(); back(); } }}>
+            <div className="dlg-head rb-close">
+              {parentQ ? <button type="button" className="rb-back" onClick={back}><span aria-hidden="true">←</span> <b>Back to the prompt</b><i>{parentQ.label}</i></button> : <span />}
+              {parentQ
+                ? <button type="button" className="dlg-x" aria-label="Close the task and go back to the prompt" title="Back to the prompt" onClick={back}>×</button>
+                : <Dialog.Close asChild><button type="button" className="dlg-x" aria-label="Close">×</button></Dialog.Close>}
             </div>
             {curTask ? <TaskDetail t={curTask} body={detail[id]} failed={loadFailed} questions={questions} openQ={openQ} assign={assign} saving={saving} canPublish={canPublish} publish={publish} publishing={publishing} pubError={pubError} />
               : curQ ? <QuestionDetail x={curQ} body={detail[id]} failed={loadFailed} tasks={tasks} openTask={openTask} />

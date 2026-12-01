@@ -935,3 +935,20 @@ tr.is-imp td { background: rgba(209, 36, 47, 0.06); }
 .score-wrap { position: relative; display: flex; min-width: 0; }
 .score-wrap > .score { flex: 1 1 auto; min-width: 0; }
 .score-ask { position: absolute; top: 12px; right: 12px; }
+
+/* Recommendations: prompts only; tasks open inside the prompt's panel and close back to it */
+.rt-count.strong { font-weight: 600; color: var(--foreground); }
+.rt-quick { height: 30px; padding: 0 11px; border-radius: 999px; border: 0; background: rgba(227, 179, 65, 0.2); color: #8a5a00; font-size: 12.5px; font-weight: 600; cursor: pointer; box-shadow: none; }
+:root[data-theme="dark"] .rt-quick { color: #e3b341; }
+.rq-work { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; font-size: 13px; font-variant-numeric: tabular-nums; }
+.rq-work b { font-weight: 600; min-width: 28px; }
+.rq-bar { width: 54px; height: 6px; border-radius: 3px; background: var(--muted); overflow: hidden; display: inline-block; }
+.rq-bar i { display: block; height: 100%; background: var(--up-ink); border-radius: 3px; }
+.rq-chip { font-style: normal; font-size: 11px; font-weight: 600; padding: 1px 7px; border-radius: 999px; }
+.rq-chip.draft { background: rgba(227, 179, 65, 0.2); color: #8a5a00; }
+:root[data-theme="dark"] .rq-chip.draft { color: #e3b341; }
+.rb-back { display: inline-flex; align-items: baseline; gap: 7px; max-width: calc(100% - 56px); height: auto; padding: 6px 10px 6px 8px; border: 1px solid var(--border); border-radius: 8px; background: var(--card); color: var(--foreground); font: inherit; font-size: 13px; cursor: pointer; box-shadow: none; text-align: left; }
+.rb-back:hover { border-color: var(--ring); }
+.rb-back b { font-weight: 600; white-space: nowrap; }
+.rb-back i { font-style: normal; color: var(--muted-foreground); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.rb-close:has(.rb-back) { margin-bottom: 14px; align-items: center; }
