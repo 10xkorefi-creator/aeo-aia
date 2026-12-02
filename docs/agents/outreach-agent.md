@@ -53,3 +53,8 @@ Follow-up, once, 5 days later with no reply:
 
 ## Report
 Requests sent so far, acceptances, first messages, follow-ups, replies (task, person and the first line of the reply), sites that listed us, anything stopped, and PhantomBuster run time used this month.
+
+
+## Sites handled by the owner
+
+- **rankite.com** (since 2 Dec 2026): the owner handles every rankite.com task by hand. Send no request, message or follow-up for it, and do not change its stage. `phantom_leads.py` skips the site.

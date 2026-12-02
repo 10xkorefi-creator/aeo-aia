@@ -2,7 +2,7 @@
 Columns are filled into the locked message templates (see docs/agents/outreach-agent.md).
 Left out: "Likely" matches, the three poor targets, and anyone who has replied (a person handles them from there)."""
 import json,subprocess,re,csv,sys,collections
-SKIP_SITES={'trulyinvoice.com','finifi.io','credfloat.in'}
+SKIP_SITES={'trulyinvoice.com','finifi.io','credfloat.in','rankite.com'}  # rankite.com: owner handles it by hand (2 Dec 2026)
 d=json.loads(subprocess.run(['curl','-s','https://qmaphtslnvvifkzmbrvh.supabase.co/rest/v1/aeo_rec_tasks?select=task_key,sort,contact&kind=eq.Outreach&order=sort','-H','apikey: dummy','-H','Authorization: Bearer dummy'],capture_output=True).stdout)
 by=collections.OrderedDict()
 for x in d:

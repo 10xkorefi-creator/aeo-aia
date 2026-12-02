@@ -1057,3 +1057,8 @@ published live. Nothing else was staged on it. Older posts keep their authors. B
 - 1 Dec 2026: removed the 'CAlculators - The Tax People' paragraph from /blog/how-to-automate-work-in-a-ca-firm at the user's request and republished the item.
 - 1 Dec 2026: acceptances were only being detected twice a day (PhantomBuster's Connections Export at 11:03 and 23:03 IST), so afternoon acceptances got no message until next morning. Now six times a day (09:33 to 17:33 every two hours, and 21:33). Six acceptances of 1 Dec picked up by hand; five first messages sent, one (skillopediagroup.com) refused by LinkedIn: no Send button.
 - 2 Dec 2026: six outreach tasks had been switched off by the 1 Dec rebuild while their people were still at 'Message drafted', then contacted; one had a reply. Reactivated. Rebuilds now keep every task with a LinkedIn message drafted (migration recs_keep_all_queued_outreach), and set_stage.py reactivates a task whenever it records contact. Two new replies recorded (thefuturismtoday.com, startupadvisory.in).
+
+### 2 Dec 2026: rankite.com outreach paused
+- Owner's instruction: "pause all outreach for rankite related tasks, I'll handle them". Shihab Mia (rankite.com) replied with a paid-placement price list; the owner handles the four rankite.com tasks by hand (O-6671ef8d, O-d0b286b9, O-285fa282, O-ba794452).
+- `scripts/outreach/phantom_leads.py` now skips rankite.com; the lead sheet was rebuilt without it. The outreach agent sends nothing and follows up nothing for rankite.com.
+- Also recorded today: Kapil Pathak (finodeal.com) agreed to list us for free; Utsav Shukla (thefuturismtoday.com) offers a paid #1 spot only.
