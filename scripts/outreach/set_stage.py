@@ -23,5 +23,6 @@ for t in hit:
     if ORDER.index(x.stage)>=ORDER.index(cur): c['li_stage']=x.stage
     if x.reply: c['li_reply']=x.reply[:2000]
     c.update(li_log=log,li_sender=x.sender,li_synced=now)
-    r=subprocess.run(['curl','-s','-o','/dev/null','-w','%{http_code}','-X','PATCH',f"{BASE}?task_key=eq.{t['task_key']}"]+H+['-H','Content-Type: application/json','-d',json.dumps({'contact':c})],capture_output=True,text=True)
+    # a person we have contacted always stays on the dashboard, even if a rebuild had switched the task off
+    r=subprocess.run(['curl','-s','-o','/dev/null','-w','%{http_code}','-X','PATCH',f"{BASE}?task_key=eq.{t['task_key']}"]+H+['-H','Content-Type: application/json','-d',json.dumps({'contact':c, **({'is_active': True} if c['li_stage'] not in ('Message drafted','Left out') else {})})],capture_output=True,text=True)
     print(t['task_key'],c['li_stage'],r.stdout)
