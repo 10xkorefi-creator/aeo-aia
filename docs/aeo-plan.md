@@ -1066,3 +1066,9 @@ published live. Nothing else was staged on it. Older posts keep their authors. B
 ### 3 Dec 2026: scheduled run skips after a recent run; run of 3 Dec stalled on treg balance
 - Owner approved: `aeo_ensure_scheduled_run` now creates no scheduled run when any non-test run was started in the previous 3 days (migration `aeo_scheduled_run_skip_if_recent`). Reason: the manual run of 1 Dec was followed by the scheduled run of 3 Dec only 2 days later. Next scheduled run: 7 Dec.
 - Run R20261203-S1 stalled with Gemini 193 of 360: treg balance reached $0.0004 (HTTP 402). Owner topped up $10 on 3 Dec; n8n retries the 167 pending answers by itself.
+
+## 3 Dec 2026: `/case-study` link removed from blogs
+
+- The owner reviewed the list of our-site links the Webflow agent uses and asked for `/case-study` (CAlculators – The Tax People) to be removed.
+- Live posts changed and published: `how-can-ca-use-ai-in-practice` (the CAlculators paragraph at the end of Step 1 removed) and `best-tally-automation-tools-for-cas` (the CAlculators sentence in "Proof from customers" removed). Both checked live: no `/case-study` link, no CAlculators mention.
+- `docs/agents/aiaccountant-context.md`: the CAlculators row is gone from the customer table and a rule now says never to link to `/case-study`.

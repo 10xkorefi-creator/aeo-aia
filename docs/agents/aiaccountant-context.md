@@ -91,9 +91,10 @@ WF rule: "Do not cite CA-firm customer counts." Audit rule: link the specific pa
 | Cook Coffee Club | `/case-studies/founder-live-financial-visibility` | One finance person serving a 7-person team; activated in 15 days. Do not lift its prices. |
 | B-arm Medicals ("multi-branch pharmacy" in LLMS) | `/case-studies/medicals-multi-branch-tally-automation` | Tally automation across pharmacy branches; 9 branch Tally companies on one licence (page). |
 | A 3-city retailer (do not name it) | `/case-studies/how-a-3-city-retailer-cut-1-200-hours-of-ap-work-every-month` | "1,200 hours of accounts-payable work removed per month" (LLMS). Refer to it as "a 3-city retailer", as LLMS does. |
-| CAlculators – The Tax People | `/case-study` | CA firm; no figures given. |
 
 Index pages: `/customer-stories`, `/testimonials`.
+
+**Never link to `/case-study`** and do not cite CAlculators – The Tax People (owner's instruction, 3 Dec 2026). If you find that link in a post you are editing, remove it with its sentence.
 
 ## 9. Competitors
 
