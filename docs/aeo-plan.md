@@ -1091,3 +1091,9 @@ Owner agreed to four changes; applied to the posts the Webflow agent created or 
 - `/book-a-demo`: 4 links now point to `/free-trial`. (16 more exist in older posts the agent never touched; left alone.)
 - Other vendors' sites: each source page linked once per post, in the sources line where there is one, with `rel="nofollow"`. 162 links kept, 83 removed. Tally, government and ICAI links untouched.
 - The same rules are now item 15 of "How to write a post" in `docs/agents/webflow-agent.md`.
+
+### 3 Dec 2026: Google AI answer clicks on the dashboard
+
+- **What:** Loaded the Search Console Generative AI report export (2 Jun to 1 Dec 2026, daily and per page, now with clicks) into `aeo_gsc_ai_daily`. The dashboard now shows visits from Google's AI answers (AI Overviews and AI Mode) in three places: Overview ("What it brought": a sentence, a monthly chart and a table column), Google AI Overviews (28-day visits tile, weekly visits chart, pages table with visits and visits per 100 appearances) and Visits & leads (one line for scale).
+- **Why:** Google started reporting these clicks; they are about 13 times the visits from all AI assistants, and the dashboard only counted the assistants.
+- **Limits:** The report is not available through the Search Console API, so it is uploaded by hand on Runs & raw data. These visitors are recorded as ordinary Google search in Google Analytics and HubSpot, so their leads are not counted; the 50 to 100 deals estimate is not on the dashboard.

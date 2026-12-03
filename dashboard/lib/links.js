@@ -75,7 +75,7 @@ select keyword_id, keyword, segment, topic, volume, aio_shown_rate, aia_cited_sa
 from aeo_aio_keyword_metrics_v where run_id = '${esc(run)}' order by segment, aia_cited_samples desc, volume desc nulls last;`),
   gsc: () => sqlLink(`
 -- Search Console "Generative AI" export: impressions per day (an impression is an appearance, not a visit)
-select date, impressions, period_label, pulled_at from aeo_gsc_ai_daily where source = 'gsc_genai_export_dates' order by date desc;`),
+select date, impressions, clicks, period_label, pulled_at from aeo_gsc_ai_daily where source = 'gsc_genai_export_dates' order by date desc;`),
   run: (run) => sqlLink(`
 -- Run record, counts and log for ${esc(run)}
 select * from aeo_run_progress_v where run_id = '${esc(run)}';

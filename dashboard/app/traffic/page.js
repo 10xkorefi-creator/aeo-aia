@@ -28,6 +28,10 @@ export default async function Traffic() {
   const byAsst = await q`select ai_channel, count(*) leads, count(*) filter (where reached_opportunity) sales, count(*) filter (where lifecycle_stage ilike 'customer%') customers,
       count(*) filter (where attribution_tier = '1_original_source_ai') strict
     from public.aeo_hubspot_ai_contacts_v group by 1 order by 2 desc`;
+  // Google's AI answers over the same days, for scale (Search Console Generative AI report; clicks exist from June 2026)
+  const gAi = await q`with w as (select min(date) d0, max(date) d1 from public.aeo_ga4_ai_traffic_v)
+    select sum(g.clicks) clicks, min(g.date) d0, max(g.date) d1 from public.aeo_gsc_ai_daily g, w
+    where g.source = 'gsc_genai_export_dates' and g.clicks is not null and g.date between w.d0 and w.d1`;
   const contacts = await q`select hubspot_contact_id, created_date, ai_channel, attribution_tier, lifecycle_stage
     from public.aeo_hubspot_ai_contacts_v order by created_date desc`;
 
@@ -51,6 +55,10 @@ export default async function Traffic() {
         <Kpi label="Of those, viewed the free-trial page" info={term.ftViewed} value={jTotal.loaded ? num(jTotal.viewed) : '–'} sub={jTotal.loaded ? `${num(jTotal.submitted)} submitted the form` : ''} />
         <Kpi label="Leads from AI assistants" info={T.broad({ n: leads.n, opp: leads.opp })} value={num(leads.n)} sub={`HubSpot, all time · ${num(leads.opp)} reached a sales stage`} />
       </div>
+      {gAi[0]?.clicks ? (
+        <p className="score-key" style={{ margin: '0 0 18px' }}>For scale: <b>Google&apos;s AI answers</b> (AI Overviews and AI Mode) sent <b>{num(gAi[0].clicks)}</b> visits from {date(gAi[0].d0)} to {date(gAi[0].d1)}, by Search Console.
+          They are not on this page because Google Analytics and HubSpot record them as ordinary Google search, so their leads cannot be counted separately. <a href="/ai-overviews">See the Google page</a>.</p>
+      ) : null}
 
       <Section title="By assistant: visited, signed up, became a lead" info={T.bySource(jTotal)}
         hint={`${period ? `${period}. ` : ''}Each step counts visits, not people. Leads are the HubSpot contacts created in the same days.`}>

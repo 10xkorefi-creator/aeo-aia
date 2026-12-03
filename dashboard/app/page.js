@@ -48,11 +48,12 @@ export default async function Overview({ searchParams }) {
   const [months, extra, brandThrough] = await Promise.all([
     q`select * from public.aeo_funnel_monthly_v order by month desc`,
     // per month, in the same order as the funnel: searches for our name (Search Console)
-    q`select (select sum(impressions) from public.aeo_gsc_brand_daily_v b where b.kind = 'brand' and date_trunc('month', b.date)::date = f.month) brand_searches
+    q`select (select sum(impressions) from public.aeo_gsc_brand_daily_v b where b.kind = 'brand' and date_trunc('month', b.date)::date = f.month) brand_searches,
+        (select sum(clicks) from public.aeo_gsc_ai_daily g where g.source = 'gsc_genai_export_dates' and date_trunc('month', g.date)::date = f.month) google_ai_clicks
       from public.aeo_funnel_monthly_v f order by f.month desc`,
     q`select max(date) d from public.aeo_gsc_brand_daily`,
   ]);
-  months.forEach((m, i) => { m.brand_searches = extra[i]?.brand_searches ?? null; });
+  months.forEach((m, i) => { m.brand_searches = extra[i]?.brand_searches ?? null; m.google_ai_clicks = extra[i]?.google_ai_clicks ?? null; });
   const baselineRuns = runs.filter((r) => r.run_type !== 'test' && r.status === 'complete').length;
   const prevDate = ENGINES.map((e) => asst[e].prev?.run_date).find(Boolean) || google.prev?.run_date;
 
@@ -74,6 +75,11 @@ export default async function Overview({ searchParams }) {
   const tot = { months: months.length, visits: sum('visits'), leads: sum('leads'), leadsStrict: sum('leads_strict'), deals: sum('deals'), won: sum('won'),
     ga4Through: months.find((m) => m.ga4_through)?.ga4_through, hubspotThrough: months.find((m) => m.hubspot_through)?.hubspot_through };
   const per = (x, y, unit) => (y ? `${(100 * x / y).toFixed(1)} ${unit}` : '');
+  // Google's AI answers (AI Overviews and AI Mode): clicks from the Search Console Generative AI report, months that have them
+  const gMonths = months.filter((m) => m.google_ai_clicks !== null);
+  const gAi = { clicks: gMonths.reduce((t, m) => t + Number(m.google_ai_clicks), 0), visits: gMonths.reduce((t, m) => t + Number(m.visits || 0), 0),
+    from: gMonths.length ? monthLabel(gMonths[gMonths.length - 1].month) : null };
+  const gAiTip = { title: "Visits from Google's AI answers", body: "Clicks to our site from Google's AI Overviews and AI Mode, from the Search Console Generative AI report. Google started reporting these clicks from June 2026, and the report is uploaded by hand on the Runs & raw data page, so the figure is only as recent as the last upload. Google Analytics and HubSpot record these visitors as ordinary Google search, so their leads, deals and customers cannot be counted separately and are not in the funnel above." };
   const chrono = months.slice().reverse();
   const series = (k) => chrono.map((m) => ({ label: monthLabel(m.month), value: m[k] === null || m[k] === undefined ? null : Number(m[k]), partial: m.is_current_month }));
   const period = first && last ? `${monthLabel(first.month)} to ${monthLabel(last.month)}` : '';
@@ -127,14 +133,19 @@ export default async function Overview({ searchParams }) {
             <div className="fstep"><div className="fstep-label">Customers<Info tip={F.won(tot)} /><HubSpotLink href={HUBSPOT_AI_WON_URL} tip={F.hubspotWonLink} label="Open these customers in HubSpot" /></div>
               <div className="fstep-value">{num(tot.won)}</div><div className="fstep-sub">{per(tot.won, tot.leads, 'per 100 leads')}</div></div>
           </div>
+          {gAi.from ? (
+            <p className="score-key" style={{ margin: '14px 0 0' }}><b>Google&apos;s AI answers</b> sent <b>{num(gAi.clicks)}</b> visits since {gAi.from}<Info tip={gAiTip} />, against {num(gAi.visits)} from AI assistants in the same months.{' '}
+              Those visitors are recorded as ordinary Google search, so their leads are not in the funnel above. <Link href="/ai-overviews">See which pages they land on</Link>.</p>
+          ) : null}
           <h3 className="card-h">Month by month<Info tip={O.trend} /></h3>
-          <Minis charts={[{ title: 'Visits from AI assistants', points: series('visits') }, { title: 'Searches for our name on Google', points: series('brand_searches') },
+          <Minis charts={[{ title: 'Visits from AI assistants', points: series('visits') }, { title: "Visits from Google's AI answers", points: series('google_ai_clicks') }, { title: 'Searches for our name on Google', points: series('brand_searches') },
             { title: 'Leads', points: series('leads') }, { title: 'Deals', points: series('deals') }]} />
           <details className="tableview">
             <summary>Show every month as a table</summary>
             <Table columns={[
               { key: 'month', label: 'Month', render: (m) => <span className="nowrap">{monthLabel(m.month)}{m.is_current_month ? <span className="muted"> (so far)</span> : null}</span> },
               { key: 'visits', label: 'Visits from AI assistants', num: true, info: F.visits(tot), render: (m) => (m.visits === null ? '–' : num(m.visits)) },
+              { key: 'google_ai_clicks', label: "Visits from Google's AI answers", num: true, info: gAiTip, render: (m) => (m.google_ai_clicks === null ? '–' : num(m.google_ai_clicks)) },
               { key: 'brand_searches', label: 'Searches for our name', num: true, info: O.chainBrand, render: (m) => (m.brand_searches === null ? '–' : num(m.brand_searches)) },
               { key: 'leads', label: 'Leads', num: true, info: F.leads(tot), render: (m) => num(m.leads) },
               { key: 'deals', label: 'Deals', num: true, info: F.deals(tot), render: (m) => num(m.deals) },
