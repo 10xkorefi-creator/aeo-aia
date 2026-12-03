@@ -1062,3 +1062,7 @@ published live. Nothing else was staged on it. Older posts keep their authors. B
 - Owner's instruction: "pause all outreach for rankite related tasks, I'll handle them". Shihab Mia (rankite.com) replied with a paid-placement price list; the owner handles the four rankite.com tasks by hand (O-6671ef8d, O-d0b286b9, O-285fa282, O-ba794452).
 - `scripts/outreach/phantom_leads.py` now skips rankite.com; the lead sheet was rebuilt without it. The outreach agent sends nothing and follows up nothing for rankite.com.
 - Also recorded today: Kapil Pathak (finodeal.com) agreed to list us for free; Utsav Shukla (thefuturismtoday.com) offers a paid #1 spot only.
+
+### 3 Dec 2026: scheduled run skips after a recent run; run of 3 Dec stalled on treg balance
+- Owner approved: `aeo_ensure_scheduled_run` now creates no scheduled run when any non-test run was started in the previous 3 days (migration `aeo_scheduled_run_skip_if_recent`). Reason: the manual run of 1 Dec was followed by the scheduled run of 3 Dec only 2 days later. Next scheduled run: 7 Dec.
+- Run R20261203-S1 stalled with Gemini 193 of 360: treg balance reached $0.0004 (HTTP 402). Owner topped up $10 on 3 Dec; n8n retries the 167 pending answers by itself.
