@@ -1191,6 +1191,41 @@
 }
 },
 {
+"id": "6b0f87ff6ab39e81de4e45c0",
+"lastPublished": null,
+"lastUpdated": "2026-12-02T02:52:47.528Z",
+"createdOn": "2026-12-02T02:52:47.528Z",
+"isArchived": false,
+"isDraft": true,
+"fieldData": {
+"keywords": "AI vs OCR for Tally, invoice OCR for Tally, AI invoice entry in Tally, OCR accuracy for invoices, Docs by Ira, purchase bill entry in TallyPrime",
+"post-summary": "AI vs OCR for entering invoices into Tally: which is more accurate and why, with AI Accountant and Docs by Ira compared on accuracy, review and cost.",
+"main-image": {
+"fileId": "6b0f87fc6ab39e81de4e44e6",
+"url": "https://cdn.prod.website-files.com/67ed19ac5d8a1253defd249a/6b0f87fc6ab39e81de4e44e6_cover-20261202.png",
+"alt": "AI vs OCR for Tally Invoice Entry: Which Is More Accurate?"
+},
+"thumbnail-image": {
+"fileId": "6b0f87fc6ab39e81de4e44e6",
+"url": "https://cdn.prod.website-files.com/67ed19ac5d8a1253defd249a/6b0f87fc6ab39e81de4e44e6_cover-20261202.png",
+"alt": "AI vs OCR for Tally Invoice Entry: Which Is More Accurate?"
+},
+"featured": false,
+"color": null,
+"author": "67ed19ac5d8a1253defd2517",
+"tag-01": null,
+"time-to-read": null,
+"sort": null,
+"blog-category": "6964b6fe22e8b41761e803c5",
+"side-cta-button-text": null,
+"updated-date": null,
+"new-design": true,
+"name": "AI vs OCR for Tally Invoice Entry: Which Is More Accurate?",
+"slug": "ai-vs-ocr-for-entering-invoices-into-tally-which-is-more",
+"_words": 2486
+}
+},
+{
 "id": "693babcc9ff9ea0ad5ec28ae",
 "lastPublished": "2026-06-15T19:02:56.715Z",
 "lastUpdated": "2026-06-15T19:02:56.715Z",
@@ -1405,6 +1440,41 @@
 "name": "AR/AP Aging Charts That Instantly Expose Cash Flow Gaps",
 "slug": "ar-ap-aging-charts-guide",
 "_words": 1635
+}
+},
+{
+"id": "6b0f88324c72aea57e18f800",
+"lastPublished": null,
+"lastUpdated": "2026-12-02T02:53:38.711Z",
+"createdOn": "2026-12-02T02:53:38.711Z",
+"isArchived": false,
+"isDraft": true,
+"fieldData": {
+"keywords": "tally automation without tally password, tally automation tools, tally login password, Tally.NET ID, TallyVault password, AI Accountant, Docs by Ira, Vyapar TaxOne, connect to Tally",
+"post-summary": "Are there Tally automation tools that don't need your Tally login password? Yes. See how AI Accountant, Docs by Ira and Vyapar TaxOne connect to Tally.",
+"main-image": {
+"fileId": "6b0f882f4c72aea57e18f7ef",
+"url": "https://cdn.prod.website-files.com/67ed19ac5d8a1253defd249a/6b0f882f4c72aea57e18f7ef_cover-20261202.png",
+"alt": "Tally Automation Tools That Don't Need Your Tally Password"
+},
+"thumbnail-image": {
+"fileId": "6b0f882f4c72aea57e18f7ef",
+"url": "https://cdn.prod.website-files.com/67ed19ac5d8a1253defd249a/6b0f882f4c72aea57e18f7ef_cover-20261202.png",
+"alt": "Tally Automation Tools That Don't Need Your Tally Password"
+},
+"featured": false,
+"color": null,
+"author": "67ed19ac5d8a1253defd2517",
+"tag-01": null,
+"time-to-read": null,
+"sort": null,
+"blog-category": "6964b6fe22e8b41761e803c5",
+"side-cta-button-text": null,
+"updated-date": null,
+"new-design": true,
+"name": "Tally Automation Tools That Don't Need Your Tally Password",
+"slug": "are-there-tally-automation-tools-that-don-t-need-my-tally",
+"_words": 2213
 }
 },
 {
@@ -2386,7 +2456,7 @@
 },
 {
 "id": "6b08f08467752816a05bd158",
-"lastPublished": "2026-11-27T08:39:02.692Z",
+"lastPublished": "2026-11-27T08:47:33.553Z",
 "lastUpdated": "2026-11-27T08:39:02.692Z",
 "createdOn": "2026-11-27T02:52:52.435Z",
 "isArchived": false,
@@ -2456,8 +2526,8 @@
 },
 {
 "id": "69450844aeffec2c3c49bebf",
-"lastPublished": "2026-11-26T10:04:00.912Z",
-"lastUpdated": "2026-11-26T03:00:43.522Z",
+"lastPublished": "2026-12-03T06:57:56.664Z",
+"lastUpdated": "2026-12-03T06:57:56.664Z",
 "createdOn": "2025-12-19T08:09:40.126Z",
 "isArchived": false,
 "isDraft": false,
@@ -2482,7 +2552,7 @@
 "new-design": null,
 "name": "Best Tally Add-on Tools for Accountants (2026): Compared",
 "slug": "best-tally-automation-tools-for-cas",
-"_words": 2210
+"_words": 2191
 }
 },
 {
@@ -3231,6 +3301,76 @@
 "name": "Can CA firms survive in the age of AI?",
 "slug": "can-ca-firms-survive-in-the-age-of-ai",
 "_words": 974
+}
+},
+{
+"id": "6b0f87a8e26077bceee93dd3",
+"lastPublished": "2026-12-03T07:00:24.173Z",
+"lastUpdated": "2026-12-03T07:00:24.173Z",
+"createdOn": "2026-12-02T02:51:20.527Z",
+"isArchived": false,
+"isDraft": false,
+"fieldData": {
+"keywords": "automate Tally on cloud server, Tally on AWS automation, Tally RDP automation, Tally on cloud, TallyPrime integration port 9000, Excel2Tally, AI Accountant",
+"post-summary": "Can I automate Tally if it runs on a cloud server, AWS or RDP? Yes. See what the Tally machine needs and how AI Accountant connects to hosted Tally.",
+"main-image": {
+"fileId": "6b0f87a5e26077bceee93dc6",
+"url": "https://cdn.prod.website-files.com/67ed19ac5d8a1253defd249a/6b0f87a5e26077bceee93dc6_cover-20261202.png",
+"alt": "Can I Automate Tally on a Cloud Server, AWS or RDP?"
+},
+"thumbnail-image": {
+"fileId": "6b0f87a5e26077bceee93dc6",
+"url": "https://cdn.prod.website-files.com/67ed19ac5d8a1253defd249a/6b0f87a5e26077bceee93dc6_cover-20261202.png",
+"alt": "Can I Automate Tally on a Cloud Server, AWS or RDP?"
+},
+"featured": false,
+"color": null,
+"author": "67ed19ac5d8a1253defd2517",
+"tag-01": null,
+"time-to-read": null,
+"sort": null,
+"blog-category": "6964b6fe22e8b41761e803c5",
+"side-cta-button-text": null,
+"updated-date": null,
+"new-design": true,
+"name": "Can I Automate Tally on a Cloud Server, AWS or RDP?",
+"slug": "can-i-automate-tally-if-it-runs-on-a-cloud-server-aws-or",
+"_words": 926
+}
+},
+{
+"id": "6b0f876f4f696b72be7538ef",
+"lastPublished": "2026-12-03T07:00:24.167Z",
+"lastUpdated": "2026-12-03T07:00:24.167Z",
+"createdOn": "2026-12-02T02:50:23.425Z",
+"isArchived": false,
+"isDraft": false,
+"fieldData": {
+"keywords": "TDS on purchase bills in Tally, automatic TDS calculation Tally, TDS on purchase TallyPrime, TDS purchase voucher, AI Accountant TDS",
+"post-summary": "Yes. TDS can be calculated automatically on purchase bills while posting them to Tally. See how AI Accountant and TallyPrime do it and what to set up.",
+"main-image": {
+"fileId": "6b0f876c4f696b72be7537c3",
+"url": "https://cdn.prod.website-files.com/67ed19ac5d8a1253defd249a/6b0f876c4f696b72be7537c3_cover-20261202.png",
+"alt": "Can TDS Be Calculated Automatically on Tally Purchase Bills?"
+},
+"thumbnail-image": {
+"fileId": "6b0f876c4f696b72be7537c3",
+"url": "https://cdn.prod.website-files.com/67ed19ac5d8a1253defd249a/6b0f876c4f696b72be7537c3_cover-20261202.png",
+"alt": "Can TDS Be Calculated Automatically on Tally Purchase Bills?"
+},
+"featured": false,
+"color": null,
+"author": "67ed19ac5d8a1253defd2517",
+"tag-01": null,
+"time-to-read": null,
+"sort": null,
+"blog-category": "6964b6fe22e8b41761e803c5",
+"side-cta-button-text": null,
+"updated-date": null,
+"new-design": true,
+"name": "Can TDS Be Calculated Automatically on Tally Purchase Bills?",
+"slug": "can-tds-be-calculated-automatically-on-purchase-bills",
+"_words": 784
 }
 },
 {
@@ -4494,6 +4634,41 @@
 "name": "Distribution Management Software India: The 2026 Buyer's Guide",
 "slug": "distribution-management-software-india",
 "_words": 2710
+}
+},
+{
+"id": "6b0ce4e2d6678f090b2a14f1",
+"lastPublished": "2026-11-30T13:18:30.373Z",
+"lastUpdated": "2026-11-30T13:18:30.373Z",
+"createdOn": "2026-11-30T02:52:18.474Z",
+"isArchived": false,
+"isDraft": false,
+"fieldData": {
+"keywords": "docs by ira alternatives, docs by ira alternative for tally prime, tallyira alternative, vyapar taxone, suvit, excel2tally, tally automation",
+"post-summary": "Docs by Ira alternatives for Tally Prime: AI Accountant, Vyapar TaxOne (Suvit), Vyapar and Excel2Tally compared on what they automate, price and limits.",
+"main-image": {
+"fileId": "6b0ce4dfd6678f090b2a14e2",
+"url": "https://cdn.prod.website-files.com/67ed19ac5d8a1253defd249a/6b0ce4dfd6678f090b2a14e2_cover-20261130.png",
+"alt": "Docs by Ira Alternatives for Tally Prime (2026): 4 Options Compared"
+},
+"thumbnail-image": {
+"fileId": "6b0ce4dfd6678f090b2a14e2",
+"url": "https://cdn.prod.website-files.com/67ed19ac5d8a1253defd249a/6b0ce4dfd6678f090b2a14e2_cover-20261130.png",
+"alt": "Docs by Ira Alternatives for Tally Prime (2026): 4 Options Compared"
+},
+"featured": false,
+"color": null,
+"author": "67ed19ac5d8a1253defd2517",
+"tag-01": "6964d622eb30cc152ad4a92f",
+"time-to-read": null,
+"sort": null,
+"blog-category": "6964b6fe22e8b41761e803c5",
+"side-cta-button-text": null,
+"updated-date": null,
+"new-design": true,
+"name": "Docs by Ira Alternatives for Tally Prime (2026): 4 Options",
+"slug": "docs-by-ira-alternatives-for-tally-prime",
+"_words": 1166
 }
 },
 {
@@ -6167,6 +6342,251 @@
 }
 },
 {
+"id": "6b0e3656f825ead8124507e5",
+"lastPublished": "2026-12-03T06:57:56.674Z",
+"lastUpdated": "2026-12-03T06:57:56.674Z",
+"createdOn": "2026-12-01T02:52:06.779Z",
+"isArchived": false,
+"isDraft": false,
+"fieldData": {
+"keywords": "how can CA use AI in practice, AI for chartered accountants, AI in CA practice, AI for CA firms India, Tally automation for CA firms",
+"post-summary": "How can a CA use AI in practice: the manual steps for bank entries, bills and GSTR-2B, and how AI Accountant does the same work on Tally. December 2026.",
+"main-image": {
+"fileId": "6b0e3653f825ead8124506b8",
+"url": "https://cdn.prod.website-files.com/67ed19ac5d8a1253defd249a/6b0e3653f825ead8124506b8_cover-20261201.png",
+"alt": "How Can a CA Use AI in Practice? A Step-by-Step Guide"
+},
+"thumbnail-image": {
+"fileId": "6b0e3653f825ead8124506b8",
+"url": "https://cdn.prod.website-files.com/67ed19ac5d8a1253defd249a/6b0e3653f825ead8124506b8_cover-20261201.png",
+"alt": "How Can a CA Use AI in Practice? A Step-by-Step Guide"
+},
+"featured": false,
+"color": null,
+"author": "67ed19ac5d8a1253defd2517",
+"tag-01": "6964d622eb30cc152ad4a92f",
+"time-to-read": null,
+"sort": null,
+"blog-category": "6964b6fe22e8b41761e803c5",
+"side-cta-button-text": null,
+"updated-date": null,
+"new-design": true,
+"name": "How Can a CA Use AI in Practice? A Step-by-Step Guide",
+"slug": "how-can-ca-use-ai-in-practice",
+"_words": 1718
+}
+},
+{
+"id": "6b10d941ef4e665a45442e8b",
+"lastPublished": null,
+"lastUpdated": "2026-12-03T02:51:45.055Z",
+"createdOn": "2026-12-03T02:51:45.055Z",
+"isArchived": false,
+"isDraft": true,
+"fieldData": {
+"keywords": "automate purchase bill entry in TallyPrime, multiple companies Tally, purchase voucher import Tally, Excel2Tally, TallyPrime Excel import, Docs by Ira, bulk purchase entry Tally",
+"post-summary": "How to automate purchase bill entry in TallyPrime for multiple companies: manual steps, Excel import, and how AI Accountant does it for every company.",
+"main-image": {
+"fileId": "6b10d93eef4e665a45442e79",
+"url": "https://cdn.prod.website-files.com/67ed19ac5d8a1253defd249a/6b10d93eef4e665a45442e79_cover-20261203.png",
+"alt": "Automate Purchase Bills in TallyPrime for Multiple Companies"
+},
+"thumbnail-image": {
+"fileId": "6b10d93eef4e665a45442e79",
+"url": "https://cdn.prod.website-files.com/67ed19ac5d8a1253defd249a/6b10d93eef4e665a45442e79_cover-20261203.png",
+"alt": "Automate Purchase Bills in TallyPrime for Multiple Companies"
+},
+"featured": false,
+"color": null,
+"author": "67ed19ac5d8a1253defd2517",
+"tag-01": "6964d622eb30cc152ad4a92f",
+"time-to-read": null,
+"sort": null,
+"blog-category": "6964b6fe22e8b41761e803c5",
+"side-cta-button-text": null,
+"updated-date": null,
+"new-design": true,
+"name": "Automate Purchase Bills in TallyPrime for Multiple Companies",
+"slug": "how-can-i-automate-purchase-bill-entry-in-tally-prime-for",
+"_words": 1540
+}
+},
+{
+"id": "6b10d90fa84a57a7e74419f0",
+"lastPublished": null,
+"lastUpdated": "2026-12-03T02:50:55.620Z",
+"createdOn": "2026-12-03T02:50:55.620Z",
+"isArchived": false,
+"isDraft": true,
+"fieldData": {
+"keywords": "reduce manual data entry, accounts team automation, AI for Tally data entry, purchase bill entry automation, bank statement entry in Tally, Docs by Ira, Zoho Books",
+"post-summary": "How to reduce manual data entry for a 10-person accounts team on Tally using AI: the manual steps, what AI Accountant automates, and the tools compared.",
+"main-image": {
+"fileId": "6b10d90ca84a57a7e7441955",
+"url": "https://cdn.prod.website-files.com/67ed19ac5d8a1253defd249a/6b10d90ca84a57a7e7441955_cover-20261203.png",
+"alt": "Cut Manual Data Entry for a 10-Person Accounts Team Using AI"
+},
+"thumbnail-image": {
+"fileId": "6b10d90ca84a57a7e7441955",
+"url": "https://cdn.prod.website-files.com/67ed19ac5d8a1253defd249a/6b10d90ca84a57a7e7441955_cover-20261203.png",
+"alt": "Cut Manual Data Entry for a 10-Person Accounts Team Using AI"
+},
+"featured": false,
+"color": null,
+"author": "67ed19ac5d8a1253defd2517",
+"tag-01": null,
+"time-to-read": null,
+"sort": null,
+"blog-category": "6964b6fe22e8b41761e803c5",
+"side-cta-button-text": null,
+"updated-date": null,
+"new-design": true,
+"name": "Cut Manual Data Entry for a 10-Person Accounts Team Using AI",
+"slug": "how-can-i-reduce-manual-data-entry-for-a-10-person",
+"_words": 1383
+}
+},
+{
+"id": "6b10d8e6f4decfda1f65fbcf",
+"lastPublished": "2026-12-03T07:00:24.160Z",
+"lastUpdated": "2026-12-03T07:00:24.160Z",
+"createdOn": "2026-12-03T02:50:14.987Z",
+"isArchived": false,
+"isDraft": false,
+"fieldData": {
+"keywords": "automate bank statement entries in TallyPrime, import bank statement in TallyPrime, auto-create vouchers from bank statement, PDF bank statement to Tally, bank entries in Tally, Docs by Ira bank statement",
+"post-summary": "How do I automate bank statement entries in TallyPrime: Tally's import and voucher steps, then how AI Accountant does the same job automatically.",
+"main-image": {
+"fileId": "6b10d8e3f4decfda1f65fb47",
+"url": "https://cdn.prod.website-files.com/67ed19ac5d8a1253defd249a/6b10d8e3f4decfda1f65fb47_cover-20261203.png",
+"alt": "How Do I Automate Bank Statement Entries in TallyPrime?"
+},
+"thumbnail-image": {
+"fileId": "6b10d8e3f4decfda1f65fb47",
+"url": "https://cdn.prod.website-files.com/67ed19ac5d8a1253defd249a/6b10d8e3f4decfda1f65fb47_cover-20261203.png",
+"alt": "How Do I Automate Bank Statement Entries in TallyPrime?"
+},
+"featured": false,
+"color": null,
+"author": "67f7b2b6cdac720418af3a07",
+"tag-01": "6964d622eb30cc152ad4a92f",
+"time-to-read": null,
+"sort": null,
+"blog-category": "6964b6fe22e8b41761e803c5",
+"side-cta-button-text": null,
+"updated-date": null,
+"new-design": true,
+"name": "How Do I Automate Bank Statement Entries in TallyPrime?",
+"slug": "how-do-i-automate-bank-statement-entries-in-tally-prime",
+"_words": 1059
+}
+},
+{
+"id": "6b10d98da996c19c9e3aaa1e",
+"lastPublished": null,
+"lastUpdated": "2026-12-03T02:53:01.094Z",
+"createdOn": "2026-12-03T02:53:01.094Z",
+"isArchived": false,
+"isDraft": true,
+"fieldData": {
+"keywords": "match UPI receipts in Tally, UPI receipt no reference, bank reconciliation TallyPrime, receipt voucher against reference, identify customer from UPI narration, bank statement to Tally",
+"post-summary": "How to match UPI receipts with no reference to the right customer in Tally: manual steps in TallyPrime, and how AI Accountant does it automatically.",
+"main-image": {
+"fileId": "6b10d989a996c19c9e3aa96b",
+"url": "https://cdn.prod.website-files.com/67ed19ac5d8a1253defd249a/6b10d989a996c19c9e3aa96b_cover-20261203.png",
+"alt": "Match UPI Receipts With No Reference to Customers in Tally"
+},
+"thumbnail-image": {
+"fileId": "6b10d989a996c19c9e3aa96b",
+"url": "https://cdn.prod.website-files.com/67ed19ac5d8a1253defd249a/6b10d989a996c19c9e3aa96b_cover-20261203.png",
+"alt": "Match UPI Receipts With No Reference to Customers in Tally"
+},
+"featured": false,
+"color": null,
+"author": "67f7b2b6cdac720418af3a07",
+"tag-01": "6964d622eb30cc152ad4a92f",
+"time-to-read": null,
+"sort": null,
+"blog-category": "6964b6fe22e8b41761e803c5",
+"side-cta-button-text": null,
+"updated-date": null,
+"new-design": true,
+"name": "Match UPI Receipts With No Reference to Customers in Tally",
+"slug": "how-do-i-match-upi-receipts-with-no-reference-to-the-right",
+"_words": 2361
+}
+},
+{
+"id": "6b10d8db66c2f728190921b6",
+"lastPublished": "2026-12-03T07:00:24.155Z",
+"lastUpdated": "2026-12-03T07:00:24.155Z",
+"createdOn": "2026-12-03T02:50:03.149Z",
+"isArchived": false,
+"isDraft": false,
+"fieldData": {
+"keywords": "maker-checker in Tally, purchase bill approval in TallyPrime, TallyPrime user roles, approval workflow TDL, review before posting to Tally, Docs by Ira",
+"post-summary": "How to set up maker-checker approval for purchase bills before they post in Tally: TallyPrime user roles, an approval TDL, and AI Accountant's review step.",
+"main-image": {
+"fileId": "6b10d8d766c2f72819092069",
+"url": "https://cdn.prod.website-files.com/67ed19ac5d8a1253defd249a/6b10d8d766c2f72819092069_cover-20261203.png",
+"alt": "How to Set Up Maker-Checker for Purchase Bills in Tally"
+},
+"thumbnail-image": {
+"fileId": "6b10d8d766c2f72819092069",
+"url": "https://cdn.prod.website-files.com/67ed19ac5d8a1253defd249a/6b10d8d766c2f72819092069_cover-20261203.png",
+"alt": "How to Set Up Maker-Checker for Purchase Bills in Tally"
+},
+"featured": false,
+"color": null,
+"author": "67ed19ac5d8a1253defd2517",
+"tag-01": "6964d622eb30cc152ad4a92f",
+"time-to-read": null,
+"sort": null,
+"blog-category": "6964b6fe22e8b41761e803c5",
+"side-cta-button-text": null,
+"updated-date": null,
+"new-design": true,
+"name": "How to Set Up Maker-Checker for Purchase Bills in Tally",
+"slug": "how-do-i-set-up-maker-checker-approval-for-purchase-bills",
+"_words": 953
+}
+},
+{
+"id": "6b10d904b254795fe408df4f",
+"lastPublished": "2026-12-03T07:00:24.164Z",
+"lastUpdated": "2026-12-03T07:00:24.164Z",
+"createdOn": "2026-12-03T02:50:43.877Z",
+"isArchived": false,
+"isDraft": false,
+"fieldData": {
+"keywords": "duplicate purchase bills in Tally, duplicate supplier invoice number TallyPrime, prevent duplicate voucher numbers, duplicate document number GSTR-3B, purchase bill entry Tally, AI Accountant",
+"post-summary": "How to stop duplicate purchase bills being entered in Tally: five manual checks in TallyPrime, and how AI Accountant flags repeats before they post.",
+"main-image": {
+"fileId": "6b10d900b254795fe408deaa",
+"url": "https://cdn.prod.website-files.com/67ed19ac5d8a1253defd249a/6b10d900b254795fe408deaa_cover-20261203.png",
+"alt": "How to Stop Duplicate Purchase Bills Being Entered in Tally"
+},
+"thumbnail-image": {
+"fileId": "6b10d900b254795fe408deaa",
+"url": "https://cdn.prod.website-files.com/67ed19ac5d8a1253defd249a/6b10d900b254795fe408deaa_cover-20261203.png",
+"alt": "How to Stop Duplicate Purchase Bills Being Entered in Tally"
+},
+"featured": false,
+"color": null,
+"author": "67ed19ac5d8a1253defd2517",
+"tag-01": "6964d622eb30cc152ad4a92f",
+"time-to-read": null,
+"sort": null,
+"blog-category": "6964b6fe22e8b41761e803c5",
+"side-cta-button-text": null,
+"updated-date": null,
+"new-design": true,
+"name": "How to Stop Duplicate Purchase Bills Being Entered in Tally",
+"slug": "how-do-i-stop-duplicate-purchase-bills-from-being-entered",
+"_words": 1142
+}
+},
+{
 "id": "680a46f0b74e3dde1e983e11",
 "lastPublished": "2026-05-26T11:23:24.465Z",
 "lastUpdated": "2026-05-26T09:59:40.392Z",
@@ -6202,6 +6622,76 @@
 }
 },
 {
+"id": "6b0f87ee41f036df12fc41e7",
+"lastPublished": null,
+"lastUpdated": "2026-12-02T02:52:30.453Z",
+"createdOn": "2026-12-02T02:52:30.453Z",
+"isArchived": false,
+"isDraft": true,
+"fieldData": {
+"keywords": "tally automation software cost per month, tally automation pricing, multiple Tally companies, TrulyInvoice pricing, Vyapar TaxOne price, Docs by Ira price, AI Accountant pricing",
+"post-summary": "How much Tally automation software costs per month for a company with multiple Tally companies: ₹ prices, how each tool charges and what to check.",
+"main-image": {
+"fileId": "6b0f87eb41f036df12fc4169",
+"url": "https://cdn.prod.website-files.com/67ed19ac5d8a1253defd249a/6b0f87eb41f036df12fc4169_cover-20261202.png",
+"alt": "Tally Automation Software Cost per Month: Multiple Companies"
+},
+"thumbnail-image": {
+"fileId": "6b0f87eb41f036df12fc4169",
+"url": "https://cdn.prod.website-files.com/67ed19ac5d8a1253defd249a/6b0f87eb41f036df12fc4169_cover-20261202.png",
+"alt": "Tally Automation Software Cost per Month: Multiple Companies"
+},
+"featured": false,
+"color": null,
+"author": "67ed19ac5d8a1253defd2517",
+"tag-01": null,
+"time-to-read": null,
+"sort": null,
+"blog-category": "6964b6fe22e8b41761e803c5",
+"side-cta-button-text": null,
+"updated-date": null,
+"new-design": true,
+"name": "Tally Automation Software Cost per Month: Multiple Companies",
+"slug": "how-much-does-tally-automation-software-cost-per-month-for",
+"_words": 1508
+}
+},
+{
+"id": "6b0e362f23187443132194a4",
+"lastPublished": "2026-12-01T12:40:48.950Z",
+"lastUpdated": "2026-12-01T12:40:48.950Z",
+"createdOn": "2026-12-01T02:51:27.700Z",
+"isArchived": false,
+"isDraft": false,
+"fieldData": {
+"keywords": "how to automate bank reconciliation in tally prime, auto bank reconciliation tallyprime, import bank statement in tally prime, bank reconciliation automation tally",
+"post-summary": "How to automate bank reconciliation in Tally Prime: the setup, the built-in steps, and how AI Accountant prepares the entries. Updated December 2026.",
+"main-image": {
+"fileId": "6b0e362b231874431321940e",
+"url": "https://cdn.prod.website-files.com/67ed19ac5d8a1253defd249a/6b0e362b231874431321940e_cover-20261201.png",
+"alt": "How to Automate Bank Reconciliation in Tally Prime: Steps"
+},
+"thumbnail-image": {
+"fileId": "6b0e362b231874431321940e",
+"url": "https://cdn.prod.website-files.com/67ed19ac5d8a1253defd249a/6b0e362b231874431321940e_cover-20261201.png",
+"alt": "How to Automate Bank Reconciliation in Tally Prime: Steps"
+},
+"featured": false,
+"color": null,
+"author": "67ed19ac5d8a1253defd2517",
+"tag-01": "6964d6341d0de5a3cc2919cb",
+"time-to-read": null,
+"sort": null,
+"blog-category": "6964b6fe22e8b41761e803c5",
+"side-cta-button-text": null,
+"updated-date": null,
+"new-design": true,
+"name": "How to Automate Bank Reconciliation in Tally Prime: Steps",
+"slug": "how-to-automate-bank-reconciliation-in-tally-prime",
+"_words": 1402
+}
+},
+{
 "id": "6a570efa418883bd64ccf15a",
 "lastPublished": "2026-09-02T08:31:15.728Z",
 "lastUpdated": "2026-08-31T12:36:54.074Z",
@@ -6233,6 +6723,76 @@
 }
 },
 {
+"id": "6b0e3674ecfbf74d6f9f91b8",
+"lastPublished": "2026-12-02T12:44:54.402Z",
+"lastUpdated": "2026-12-01T13:19:23.314Z",
+"createdOn": "2026-12-01T02:52:36.410Z",
+"isArchived": false,
+"isDraft": false,
+"fieldData": {
+"keywords": "how to automate work in a CA firm, CA firm automation, Tally automation for CA firms, GSTR-2B reconciliation, bank statement to Tally",
+"post-summary": "How to automate work in a CA firm: which recurring jobs to automate first, the steps for each, and the tools Indian CA firms compare. Updated December 2026.",
+"main-image": {
+"fileId": "6b0e3671ecfbf74d6f9f90fb",
+"url": "https://cdn.prod.website-files.com/67ed19ac5d8a1253defd249a/6b0e3671ecfbf74d6f9f90fb_cover-20261201.png",
+"alt": "How to Automate Work in a CA Firm: Step by Step"
+},
+"thumbnail-image": {
+"fileId": "6b0e3671ecfbf74d6f9f90fb",
+"url": "https://cdn.prod.website-files.com/67ed19ac5d8a1253defd249a/6b0e3671ecfbf74d6f9f90fb_cover-20261201.png",
+"alt": "How to Automate Work in a CA Firm: Step by Step"
+},
+"featured": false,
+"color": null,
+"author": "67f7b2b6cdac720418af3a07",
+"tag-01": "6964d646fbd8321f4c49c512",
+"time-to-read": null,
+"sort": null,
+"blog-category": "6964b6fe22e8b41761e803c5",
+"side-cta-button-text": null,
+"updated-date": null,
+"new-design": true,
+"name": "How to Automate Work in a CA Firm: Step by Step",
+"slug": "how-to-automate-work-in-a-ca-firm",
+"_words": 2276
+}
+},
+{
+"id": "6b0ce4fcf8eb0f99b46e3f41",
+"lastPublished": "2026-11-30T13:18:32.920Z",
+"lastUpdated": "2026-11-30T13:18:32.920Z",
+"createdOn": "2026-11-30T02:52:44.066Z",
+"isArchived": false,
+"isDraft": false,
+"fieldData": {
+"keywords": "how to convert bank statement to tally, bank statement to tally, import bank statement in tallyprime, bank statement to tally vouchers, PDF bank statement to tally, Docs by Ira, Vyapar TaxOne",
+"post-summary": "How to convert bank statement to Tally: the steps, what you need first, and how to do the same job automatically. Updated November 2026.",
+"main-image": {
+"fileId": "6b0ce4f9f8eb0f99b46e3f30",
+"url": "https://cdn.prod.website-files.com/67ed19ac5d8a1253defd249a/6b0ce4f9f8eb0f99b46e3f30_cover-20261130.png",
+"alt": "How to Convert Bank Statement to Tally: Step by Step"
+},
+"thumbnail-image": {
+"fileId": "6b0ce4f9f8eb0f99b46e3f30",
+"url": "https://cdn.prod.website-files.com/67ed19ac5d8a1253defd249a/6b0ce4f9f8eb0f99b46e3f30_cover-20261130.png",
+"alt": "How to Convert Bank Statement to Tally: Step by Step"
+},
+"featured": false,
+"color": null,
+"author": "67ed19ac5d8a1253defd2517",
+"tag-01": "6964d6341d0de5a3cc2919cb",
+"time-to-read": null,
+"sort": null,
+"blog-category": "6964b6fe22e8b41761e803c5",
+"side-cta-button-text": null,
+"updated-date": null,
+"new-design": true,
+"name": "How to Convert Bank Statement to Tally: Step by Step",
+"slug": "how-to-convert-bank-statement-to-tally",
+"_words": 1559
+}
+},
+{
 "id": "6a35542b76635169ba173629",
 "lastPublished": "2026-08-18T09:25:50.964Z",
 "lastUpdated": "2026-08-18T09:19:39.751Z",
@@ -6261,6 +6821,41 @@
 "name": "How To Delete a Company, Ledger, or Stock Item in Tally Prime",
 "slug": "how-to-delete-company-in-tally-prime",
 "_words": 2474
+}
+},
+{
+"id": "6b0e36d26b53d43a670c7911",
+"lastPublished": "2026-12-01T12:40:53.671Z",
+"lastUpdated": "2026-12-01T12:40:53.671Z",
+"createdOn": "2026-12-01T02:54:10.180Z",
+"isArchived": false,
+"isDraft": false,
+"fieldData": {
+"keywords": "how to do gst reconciliation for small business, gst reconciliation steps, gstr-2b reconciliation, purchase register vs gstr-2b, gstr-3b table 4, gst reconciliation in tally",
+"post-summary": "How to do GST reconciliation for small business: the monthly steps, what you need first, and how AI Accountant matches GSTR-2B to your books in Tally.",
+"main-image": {
+"fileId": "6b0e36cf6b53d43a670c7813",
+"url": "https://cdn.prod.website-files.com/67ed19ac5d8a1253defd249a/6b0e36cf6b53d43a670c7813_cover-20261201.png",
+"alt": "How to Do GST Reconciliation for Small Business: 9 Steps"
+},
+"thumbnail-image": {
+"fileId": "6b0e36cf6b53d43a670c7813",
+"url": "https://cdn.prod.website-files.com/67ed19ac5d8a1253defd249a/6b0e36cf6b53d43a670c7813_cover-20261201.png",
+"alt": "How to Do GST Reconciliation for Small Business: 9 Steps"
+},
+"featured": false,
+"color": null,
+"author": "67ed19ac5d8a1253defd2517",
+"tag-01": "6964d6674b9ccaf5201833a7",
+"time-to-read": null,
+"sort": null,
+"blog-category": "6964b6fe22e8b41761e803c5",
+"side-cta-button-text": null,
+"updated-date": null,
+"new-design": true,
+"name": "How to Do GST Reconciliation for Small Business: 9 Steps",
+"slug": "how-to-do-gst-reconciliation-for-small-business",
+"_words": 3150
 }
 },
 {
@@ -6416,6 +7011,111 @@
 "name": "How To Fill GST Return: 2026 Zero-Error CEO Playbook",
 "slug": "how-to-fill-gst-return",
 "_words": 2753
+}
+},
+{
+"id": "6b0e365164b4924c363a925b",
+"lastPublished": "2026-12-01T12:40:50.261Z",
+"lastUpdated": "2026-12-01T12:40:50.261Z",
+"createdOn": "2026-12-01T02:52:01.572Z",
+"isArchived": false,
+"isDraft": false,
+"fieldData": {
+"keywords": "how to import credit card statement in tally prime, credit card statement to tally, credit card statement pdf tally prime, credit card ledger tally",
+"post-summary": "How to import credit card statement in Tally Prime: what TallyPrime's import covers, the manual steps, and how AI Accountant does it from the bank's PDF.",
+"main-image": {
+"fileId": "6b0e364e64b4924c363a924a",
+"url": "https://cdn.prod.website-files.com/67ed19ac5d8a1253defd249a/6b0e364e64b4924c363a924a_cover-20261201.png",
+"alt": "How to Import Credit Card Statement in Tally Prime"
+},
+"thumbnail-image": {
+"fileId": "6b0e364e64b4924c363a924a",
+"url": "https://cdn.prod.website-files.com/67ed19ac5d8a1253defd249a/6b0e364e64b4924c363a924a_cover-20261201.png",
+"alt": "How to Import Credit Card Statement in Tally Prime"
+},
+"featured": false,
+"color": null,
+"author": "67ed19ac5d8a1253defd2517",
+"tag-01": null,
+"time-to-read": null,
+"sort": null,
+"blog-category": "6964b6fe22e8b41761e803c5",
+"side-cta-button-text": null,
+"updated-date": null,
+"new-design": true,
+"name": "How to Import Credit Card Statement in Tally Prime",
+"slug": "how-to-import-credit-card-statement-in-tally-prime",
+"_words": 1514
+}
+},
+{
+"id": "6b0ce4e4063bdfac33108549",
+"lastPublished": "2026-11-30T13:18:31.370Z",
+"lastUpdated": "2026-11-30T13:18:31.370Z",
+"createdOn": "2026-11-30T02:52:20.096Z",
+"isArchived": false,
+"isDraft": false,
+"fieldData": {
+"keywords": "how to import PDF bank statement in tally prime, PDF bank statement import TallyPrime, Docs by Ira bank statement, import bank statement in TallyPrime, AI Accountant",
+"post-summary": "How to import PDF bank statement in Tally Prime: the steps, what you need first, and how to do the same job automatically. Updated November 2026.",
+"main-image": {
+"fileId": "6b0ce4de063bdfac33108403",
+"url": "https://cdn.prod.website-files.com/67ed19ac5d8a1253defd249a/6b0ce4de063bdfac33108403_cover-20261130.png",
+"alt": "How to Import PDF Bank Statement in Tally Prime: Step by Step"
+},
+"thumbnail-image": {
+"fileId": "6b0ce4de063bdfac33108403",
+"url": "https://cdn.prod.website-files.com/67ed19ac5d8a1253defd249a/6b0ce4de063bdfac33108403_cover-20261130.png",
+"alt": "How to Import PDF Bank Statement in Tally Prime: Step by Step"
+},
+"featured": false,
+"color": null,
+"author": "67ed19ac5d8a1253defd2517",
+"tag-01": "6964d6341d0de5a3cc2919cb",
+"time-to-read": null,
+"sort": null,
+"blog-category": "6964b6fe22e8b41761e803c5",
+"side-cta-button-text": null,
+"updated-date": null,
+"new-design": true,
+"name": "How to Import PDF Bank Statement in Tally Prime: Step by Step",
+"slug": "how-to-import-pdf-bank-statement-in-tally-prime",
+"_words": 1511
+}
+},
+{
+"id": "6b0e368466f460d9cd83ccfe",
+"lastPublished": "2026-12-01T12:40:52.581Z",
+"lastUpdated": "2026-12-01T12:40:52.581Z",
+"createdOn": "2026-12-01T02:52:52.458Z",
+"isArchived": false,
+"isDraft": false,
+"fieldData": {
+"keywords": "how to reconcile GSTR 2B with books, GSTR-2B reconciliation, GSTR-2B vs purchase register, ITC reconciliation, GSTR-2B reconciliation in Tally",
+"post-summary": "How to reconcile GSTR-2B with books: what you need first, the manual steps in Excel, and how AI Accountant does the same matching on top of Tally.",
+"main-image": {
+"fileId": "6b0e368166f460d9cd83cced",
+"url": "https://cdn.prod.website-files.com/67ed19ac5d8a1253defd249a/6b0e368166f460d9cd83cced_cover-20261201.png",
+"alt": "How to Reconcile GSTR-2B with Books: Step by Step"
+},
+"thumbnail-image": {
+"fileId": "6b0e368166f460d9cd83cced",
+"url": "https://cdn.prod.website-files.com/67ed19ac5d8a1253defd249a/6b0e368166f460d9cd83cced_cover-20261201.png",
+"alt": "How to Reconcile GSTR-2B with Books: Step by Step"
+},
+"featured": false,
+"color": null,
+"author": "67ed19ac5d8a1253defd2517",
+"tag-01": "6964d6674b9ccaf5201833a7",
+"time-to-read": null,
+"sort": null,
+"blog-category": "6964b6fe22e8b41761e803c5",
+"side-cta-button-text": null,
+"updated-date": null,
+"new-design": true,
+"name": "How to Reconcile GSTR-2B with Books: Step by Step",
+"slug": "how-to-reconcile-gstr-2b-with-books",
+"_words": 2208
 }
 },
 {
@@ -7222,6 +7922,146 @@
 "name": "Invoice vs Bill vs Receipt: Stop Losing ITC under GST",
 "slug": "invoice-vs-bill-vs-receipt",
 "_words": 2055
+}
+},
+{
+"id": "6b10d98cf3d44796b7547f9b",
+"lastPublished": null,
+"lastUpdated": "2026-12-03T02:53:00.843Z",
+"createdOn": "2026-12-03T02:53:00.843Z",
+"isArchived": false,
+"isDraft": true,
+"fieldData": {
+"keywords": "Tally data security, cloud AI for Tally, DPDP Act 2023, DPDP Rules 2025, data processor contract, Rule 6 security safeguards, AI Accountant security",
+"post-summary": "Is it safe to connect Tally data to a cloud AI tool? What the DPDP Act and Rules require, who is responsible, and what to check before you connect.",
+"main-image": {
+"fileId": "6b10d989f3d44796b7547f1d",
+"url": "https://cdn.prod.website-files.com/67ed19ac5d8a1253defd249a/6b10d989f3d44796b7547f1d_cover-20261203.png",
+"alt": "Is It Safe to Connect Tally to Cloud AI? What DPDP Requires"
+},
+"thumbnail-image": {
+"fileId": "6b10d989f3d44796b7547f1d",
+"url": "https://cdn.prod.website-files.com/67ed19ac5d8a1253defd249a/6b10d989f3d44796b7547f1d_cover-20261203.png",
+"alt": "Is It Safe to Connect Tally to Cloud AI? What DPDP Requires"
+},
+"featured": false,
+"color": null,
+"author": "67ed19ac5d8a1253defd2517",
+"tag-01": "6964d622eb30cc152ad4a92f",
+"time-to-read": null,
+"sort": null,
+"blog-category": "6964b6fe22e8b41761e803c5",
+"side-cta-button-text": null,
+"updated-date": null,
+"new-design": true,
+"name": "Is It Safe to Connect Tally to Cloud AI? What DPDP Requires",
+"slug": "is-it-safe-to-connect-tally-data-to-a-cloud-ai-tool-and",
+"_words": 2206
+}
+},
+{
+"id": "6b0ce4ab16382a6567aa8e0a",
+"lastPublished": "2026-11-30T13:18:29.288Z",
+"lastUpdated": "2026-11-30T13:18:29.288Z",
+"createdOn": "2026-11-30T02:51:23.884Z",
+"isArchived": false,
+"isDraft": false,
+"fieldData": {
+"keywords": "is suvit good for tally automation, suvit tally automation, vyapar taxone tally, suvit review, tally automation software",
+"post-summary": "Is Suvit good for Tally automation? A direct answer on Vyapar TaxOne, how AI Accountant compares, prices and what to do next. Updated November 2026.",
+"main-image": {
+"fileId": "6b0ce4a816382a6567aa8d38",
+"url": "https://cdn.prod.website-files.com/67ed19ac5d8a1253defd249a/6b0ce4a816382a6567aa8d38_cover-20261130.png",
+"alt": "Is Suvit Good for Tally Automation: A Straight Answer"
+},
+"thumbnail-image": {
+"fileId": "6b0ce4a816382a6567aa8d38",
+"url": "https://cdn.prod.website-files.com/67ed19ac5d8a1253defd249a/6b0ce4a816382a6567aa8d38_cover-20261130.png",
+"alt": "Is Suvit Good for Tally Automation: A Straight Answer"
+},
+"featured": false,
+"color": null,
+"author": "67ed19ac5d8a1253defd2517",
+"tag-01": "6964d622eb30cc152ad4a92f",
+"time-to-read": null,
+"sort": null,
+"blog-category": "6964b6fe22e8b41761e803c5",
+"side-cta-button-text": null,
+"updated-date": null,
+"new-design": true,
+"name": "Is Suvit Good for Tally Automation: A Straight Answer",
+"slug": "is-suvit-good-for-tally-automation",
+"_words": 1326
+}
+},
+{
+"id": "6b10d9016f3f8ea12eefe0a5",
+"lastPublished": "2026-12-03T07:00:24.162Z",
+"lastUpdated": "2026-12-03T07:00:24.162Z",
+"createdOn": "2026-12-03T02:50:41.223Z",
+"isArchived": false,
+"isDraft": false,
+"fieldData": {
+"keywords": "reconcile multiple bank accounts with Tally, bank reconciliation in TallyPrime, auto bank reconciliation Tally, Tally connected banking, bank statement to Tally, Zoho Books bank reconciliation",
+"post-summary": "Yes. AI Accountant reconciles 10+ bank and card accounts with your Tally books: statements read, matched to open bills, reviewed, then synced.",
+"main-image": {
+"fileId": "6b10d8fe6f3f8ea12eefdff0",
+"url": "https://cdn.prod.website-files.com/67ed19ac5d8a1253defd249a/6b10d8fe6f3f8ea12eefdff0_cover-20261203.png",
+"alt": "Is There a Tool to Reconcile 10+ Bank Accounts with Tally?"
+},
+"thumbnail-image": {
+"fileId": "6b10d8fe6f3f8ea12eefdff0",
+"url": "https://cdn.prod.website-files.com/67ed19ac5d8a1253defd249a/6b10d8fe6f3f8ea12eefdff0_cover-20261203.png",
+"alt": "Is There a Tool to Reconcile 10+ Bank Accounts with Tally?"
+},
+"featured": false,
+"color": null,
+"author": "67f7b2b6cdac720418af3a07",
+"tag-01": "6964d622eb30cc152ad4a92f",
+"time-to-read": null,
+"sort": null,
+"blog-category": "6964b6fe22e8b41761e803c5",
+"side-cta-button-text": null,
+"updated-date": null,
+"new-design": true,
+"name": "Is There a Tool to Reconcile 10+ Bank Accounts with Tally?",
+"slug": "is-there-a-tool-to-reconcile-10-bank-accounts-with-our",
+"_words": 892
+}
+},
+{
+"id": "6b0f87babbe8c61438b33c4a",
+"lastPublished": null,
+"lastUpdated": "2026-12-02T02:51:38.533Z",
+"createdOn": "2026-12-02T02:51:38.533Z",
+"isArchived": false,
+"isDraft": true,
+"fieldData": {
+"keywords": "AI tool that reads handwritten purchase bills, handwritten bills into Tally, handwritten bill to Tally, handwritten invoice OCR Tally, Docs by Ira handwritten, TrulyInvoice, AccuRaik",
+"post-summary": "Yes. AI Accountant reads handwritten purchase bills and posts them into Tally after review. See how it works and how Docs by Ira and TrulyInvoice compare.",
+"main-image": {
+"fileId": "6b0f87b7bbe8c61438b33b87",
+"url": "https://cdn.prod.website-files.com/67ed19ac5d8a1253defd249a/6b0f87b7bbe8c61438b33b87_cover-20261202.png",
+"alt": "Is There an AI Tool That Reads Handwritten Bills Into Tally?"
+},
+"thumbnail-image": {
+"fileId": "6b0f87b7bbe8c61438b33b87",
+"url": "https://cdn.prod.website-files.com/67ed19ac5d8a1253defd249a/6b0f87b7bbe8c61438b33b87_cover-20261202.png",
+"alt": "Is There an AI Tool That Reads Handwritten Bills Into Tally?"
+},
+"featured": false,
+"color": null,
+"author": "67ed19ac5d8a1253defd2517",
+"tag-01": null,
+"time-to-read": null,
+"sort": null,
+"blog-category": "6964b6fe22e8b41761e803c5",
+"side-cta-button-text": null,
+"updated-date": null,
+"new-design": true,
+"name": "Is There an AI Tool That Reads Handwritten Bills Into Tally?",
+"slug": "is-there-an-ai-tool-that-reads-handwritten-purchase-bills",
+"_words": 1586
 }
 },
 {
@@ -8307,14 +9147,14 @@
 },
 {
 "id": "69e58438dc11ed80fb7feb22",
-"lastPublished": "2026-04-20T01:41:12.476Z",
-"lastUpdated": "2026-04-20T01:41:12.476Z",
+"lastPublished": "2026-12-01T12:40:55.678Z",
+"lastUpdated": "2026-12-01T12:40:55.678Z",
 "createdOn": "2026-04-20T01:41:12.476Z",
 "isArchived": false,
 "isDraft": false,
 "fieldData": {
 "keywords": null,
-"post-summary": "PDF to Tally Vendor Bill Automation — Complete Workflow Guide for CAs in India. Convert PDF invoice to Tally, reduce errors, and speed GST compliance.",
+"post-summary": "How to import a purchase invoice from PDF in Tally Prime: steps with AI Accountant, Docs by Ira and TallyConnects, compared. Updated December 2026.",
 "main-image": {
 "fileId": "69e58438dc11ed80fb7feb19",
 "url": "https://cdn.prod.website-files.com/67ed19ac5d8a1253defd249a/69e58438dc11ed80fb7feb19_pdf-tally-vendor-bill-automation.png",
@@ -8331,9 +9171,9 @@
 "side-cta-button-text": "Same Accounting Team, 3X the Output",
 "updated-date": null,
 "new-design": null,
-"name": "PDF to Tally Vendor Bill Automation — Complete Workflow Guide",
+"name": "How to Import Purchase Invoice from PDF in Tally Prime",
 "slug": "pdf-tally-vendor-bill-automation",
-"_words": 2348
+"_words": 1116
 }
 },
 {
@@ -9516,16 +10356,24 @@
 },
 {
 "id": "69a6b4dc222a11483450dcc9",
-"lastPublished": "2026-07-14T04:57:58.427Z",
-"lastUpdated": "2026-07-14T04:58:54.084Z",
+"lastPublished": "2026-11-30T13:18:35.819Z",
+"lastUpdated": "2026-11-30T13:18:35.819Z",
 "createdOn": "2026-03-03T10:15:56.825Z",
 "isArchived": false,
-"isDraft": true,
+"isDraft": false,
 "fieldData": {
-"keywords": null,
-"post-summary": "Compare Vyapar TaxOne Suvit vs AI Accountant – pricing, features, reviews and key differences to find the best accounting software for you.",
-"main-image": null,
-"thumbnail-image": null,
+"keywords": "suvit alternatives, best suvit alternatives, vyapar taxone alternatives, suvit vs ai accountant, vyapar taxone tally",
+"post-summary": "Best Suvit and Vyapar TaxOne alternatives: AI Accountant, TallyPrime, Zoho Books, ClearTax, Giddh and Vyapar compared on Tally, price and limits.",
+"main-image": {
+"fileId": "6b0ce545a5554345d0b964a3",
+"url": "https://cdn.prod.website-files.com/67ed19ac5d8a1253defd249a/6b0ce545a5554345d0b964a3_cover-20261130.png",
+"alt": "Best Suvit and Vyapar TaxOne Alternatives (2026) Compared"
+},
+"thumbnail-image": {
+"fileId": "6b0ce545a5554345d0b964a3",
+"url": "https://cdn.prod.website-files.com/67ed19ac5d8a1253defd249a/6b0ce545a5554345d0b964a3_cover-20261130.png",
+"alt": "Best Suvit and Vyapar TaxOne Alternatives (2026) Compared"
+},
 "featured": false,
 "color": null,
 "author": "67ed19ac5d8a1253defd2517",
@@ -9536,9 +10384,44 @@
 "side-cta-button-text": null,
 "updated-date": null,
 "new-design": null,
-"name": "Vyapar TaxOne (Suvit) vs AI Accountant: Feature Comparison and Use Cases",
+"name": "Best Suvit and Vyapar TaxOne Alternatives (2026) Compared",
 "slug": "suvit-alternative",
-"_words": 1916
+"_words": 2220
+}
+},
+{
+"id": "6b0ce4a116382a6567aa8aca",
+"lastPublished": "2026-11-30T13:18:28.323Z",
+"lastUpdated": "2026-11-30T13:18:28.323Z",
+"createdOn": "2026-11-30T02:51:13.561Z",
+"isArchived": false,
+"isDraft": false,
+"fieldData": {
+"keywords": "suvit pricing, suvit price, vyapar taxone pricing, suvit cost, suvit plan, suvit free trial",
+"post-summary": "Suvit pricing: Suvit is now Vyapar TaxOne, at ₹7,000 a year plus GST. What the plan covers and how AI Accountant compares. Checked November 2026.",
+"main-image": {
+"fileId": "6b0ce49e16382a6567aa899a",
+"url": "https://cdn.prod.website-files.com/67ed19ac5d8a1253defd249a/6b0ce49e16382a6567aa899a_cover-20261130.png",
+"alt": "Suvit Pricing in 2026 (Now Vyapar TaxOne): A Plain Breakdown"
+},
+"thumbnail-image": {
+"fileId": "6b0ce49e16382a6567aa899a",
+"url": "https://cdn.prod.website-files.com/67ed19ac5d8a1253defd249a/6b0ce49e16382a6567aa899a_cover-20261130.png",
+"alt": "Suvit Pricing in 2026 (Now Vyapar TaxOne): A Plain Breakdown"
+},
+"featured": false,
+"color": null,
+"author": "67ed19ac5d8a1253defd2517",
+"tag-01": "6964d622eb30cc152ad4a92f",
+"time-to-read": null,
+"sort": null,
+"blog-category": "6964b6fe22e8b41761e803c5",
+"side-cta-button-text": null,
+"updated-date": null,
+"new-design": true,
+"name": "Suvit Pricing in 2026 (Now Vyapar TaxOne): A Plain Breakdown",
+"slug": "suvit-pricing",
+"_words": 1091
 }
 },
 {
@@ -9694,6 +10577,41 @@
 "name": "Tally Cloud Pricing in India: What It Costs and How to Cut It",
 "slug": "tally-cloud-pricing-in-india",
 "_words": 2803
+}
+},
+{
+"id": "6b0ce553655eb0933ed0307b",
+"lastPublished": "2026-11-30T13:18:33.805Z",
+"lastUpdated": "2026-11-30T13:18:33.805Z",
+"createdOn": "2026-11-30T02:54:11.531Z",
+"isArchived": false,
+"isDraft": false,
+"fieldData": {
+"keywords": "tally docs by ira free or paid, docs by ira price, docs by ira pricing, tallyira pages pack, docs by ira free pages, docs by ira tss, ai accountant",
+"post-summary": "Tally Docs by Ira free or paid: the prices, how they are charged and what to check before you pay. Checked November 2026.",
+"main-image": {
+"fileId": "6b0ce550655eb0933ed03069",
+"url": "https://cdn.prod.website-files.com/67ed19ac5d8a1253defd249a/6b0ce550655eb0933ed03069_cover-20261130.png",
+"alt": "Tally Docs by Ira Free or Paid: What It Costs in 2026"
+},
+"thumbnail-image": {
+"fileId": "6b0ce550655eb0933ed03069",
+"url": "https://cdn.prod.website-files.com/67ed19ac5d8a1253defd249a/6b0ce550655eb0933ed03069_cover-20261130.png",
+"alt": "Tally Docs by Ira Free or Paid: What It Costs in 2026"
+},
+"featured": false,
+"color": null,
+"author": "67ed19ac5d8a1253defd2517",
+"tag-01": null,
+"time-to-read": null,
+"sort": null,
+"blog-category": "6964b6fe22e8b41761e803c5",
+"side-cta-button-text": null,
+"updated-date": null,
+"new-design": true,
+"name": "Tally Docs by Ira Free or Paid: What It Costs in 2026",
+"slug": "tally-docs-by-ira-free-or-paid",
+"_words": 3220
 }
 },
 {
@@ -10872,14 +11790,14 @@
 },
 {
 "id": "693baa380c9fa20a1ca57791",
-"lastPublished": "2026-11-24T13:35:57.977Z",
-"lastUpdated": "2026-11-24T13:35:28.258Z",
+"lastPublished": "2026-12-01T12:40:57.923Z",
+"lastUpdated": "2026-12-01T12:40:57.923Z",
 "createdOn": "2025-12-12T05:38:00.391Z",
 "isArchived": false,
 "isDraft": false,
 "fieldData": {
 "keywords": null,
-"post-summary": "Discover the best Tally Prime AI tool options to automate smarter. Learn how to use AI in Tally Prime with extensions that save hours on GST and entries.",
+"post-summary": "AI agent for Tally Prime: what AI Accountant does for this job, who it is for, and how it compares with Docs by Ira, Qosh AI and Vyapar TaxOne.",
 "main-image": {
 "fileId": "693baa380c9fa20a1ca5778d",
 "url": "https://cdn.prod.website-files.com/67ed19ac5d8a1253defd249a/693baa380c9fa20a1ca5778d_20250806_1727_Tally-Prime-Automation-Mastery_simple_compose_01k1zktjx7fwhtp5yykv0pvpf4.webp",
@@ -10896,9 +11814,9 @@
 "side-cta-button-text": null,
 "updated-date": null,
 "new-design": null,
-"name": "Tally Prime AI Tool: Automate Smarter With These Extensions",
+"name": "AI Agent for Tally Prime: Best AI Tools and Extensions",
 "slug": "ultimate-guide-tally-prime-automation",
-"_words": 2672
+"_words": 1769
 }
 },
 {
@@ -11553,6 +12471,41 @@
 }
 },
 {
+"id": "6b0ce4f134f77ea527ae8fd9",
+"lastPublished": "2026-11-30T13:18:32.104Z",
+"lastUpdated": "2026-11-30T13:18:32.104Z",
+"createdOn": "2026-11-30T02:52:33.743Z",
+"isArchived": false,
+"isDraft": false,
+"fieldData": {
+"keywords": "vyapar taxone pricing, vyapar taxone price, suvit pricing, vyapar taxone unlimited plan, vyapar taxone cost, tallyprime price, AI Accountant pricing",
+"post-summary": "Vyapar TaxOne pricing: the prices, how they are charged and what to check before you pay. Checked November 2026.",
+"main-image": {
+"fileId": "6b0ce4ef34f77ea527ae8fc8",
+"url": "https://cdn.prod.website-files.com/67ed19ac5d8a1253defd249a/6b0ce4ef34f77ea527ae8fc8_cover-20261130.png",
+"alt": "Vyapar TaxOne Pricing in 2026: A Plain Breakdown"
+},
+"thumbnail-image": {
+"fileId": "6b0ce4ef34f77ea527ae8fc8",
+"url": "https://cdn.prod.website-files.com/67ed19ac5d8a1253defd249a/6b0ce4ef34f77ea527ae8fc8_cover-20261130.png",
+"alt": "Vyapar TaxOne Pricing in 2026: A Plain Breakdown"
+},
+"featured": false,
+"color": null,
+"author": "67ed19ac5d8a1253defd2517",
+"tag-01": null,
+"time-to-read": null,
+"sort": null,
+"blog-category": "6964b6fe22e8b41761e803c5",
+"side-cta-button-text": null,
+"updated-date": null,
+"new-design": true,
+"name": "Vyapar TaxOne Pricing in 2026: A Plain Breakdown",
+"slug": "vyapar-taxone-pricing",
+"_words": 2136
+}
+},
+{
 "id": "693babaacf982ec798d68a6e",
 "lastPublished": "2026-06-09T19:03:59.527Z",
 "lastUpdated": "2026-06-09T19:03:59.527Z",
@@ -11612,6 +12565,76 @@
 "name": "WhatsApp Integration for Vendor Communication in AP — A Practical Guide",
 "slug": "whatsapp-integration-vendor-communication-ap",
 "_words": 2586
+}
+},
+{
+"id": "6b0f87b84c72aea57e18c8e1",
+"lastPublished": "2026-12-03T07:00:24.255Z",
+"lastUpdated": "2026-12-03T07:00:24.255Z",
+"createdOn": "2026-12-02T02:51:36.377Z",
+"isArchived": false,
+"isDraft": false,
+"fieldData": {
+"keywords": "Tally automation free trial, Tally automation tools free trial on my own data, AI Accountant free trial, Vyapar TaxOne free trial, TallyConnects, Quick2Tally, Excel2Tally",
+"post-summary": "Which Tally automation tools offer a free trial on my own data? AI Accountant, Vyapar TaxOne, TallyConnects, Quick2Tally and Excel2Tally trials compared.",
+"main-image": {
+"fileId": "6b0f87b44c72aea57e18c81d",
+"url": "https://cdn.prod.website-files.com/67ed19ac5d8a1253defd249a/6b0f87b44c72aea57e18c81d_cover-20261202.png",
+"alt": "Which Tally Automation Tools Offer a Free Trial on My Data?"
+},
+"thumbnail-image": {
+"fileId": "6b0f87b44c72aea57e18c81d",
+"url": "https://cdn.prod.website-files.com/67ed19ac5d8a1253defd249a/6b0f87b44c72aea57e18c81d_cover-20261202.png",
+"alt": "Which Tally Automation Tools Offer a Free Trial on My Data?"
+},
+"featured": false,
+"color": null,
+"author": "67ed19ac5d8a1253defd2517",
+"tag-01": null,
+"time-to-read": null,
+"sort": null,
+"blog-category": "6964b6fe22e8b41761e803c5",
+"side-cta-button-text": null,
+"updated-date": null,
+"new-design": true,
+"name": "Which Tally Automation Tools Offer a Free Trial on My Data?",
+"slug": "which-tally-automation-tools-offer-a-free-trial-on-my-own",
+"_words": 1011
+}
+},
+{
+"id": "6b0f87c8019b5b2d52d7ef35",
+"lastPublished": null,
+"lastUpdated": "2026-12-02T02:51:52.729Z",
+"createdOn": "2026-12-02T02:51:52.729Z",
+"isArchived": false,
+"isDraft": true,
+"fieldData": {
+"keywords": "invoices with 50+ line items Tally, create purchase vouchers in Tally, multi-line invoice to Tally, Docs by Ira, TrulyInvoice, AccuRaik, AI Accountant",
+"post-summary": "Which tool can read invoices with 50+ line items and create purchase vouchers in Tally? AI Accountant, Docs by Ira, TrulyInvoice and AccuRaik compared.",
+"main-image": {
+"fileId": "6b0f87c5019b5b2d52d7ef24",
+"url": "https://cdn.prod.website-files.com/67ed19ac5d8a1253defd249a/6b0f87c5019b5b2d52d7ef24_cover-20261202.png",
+"alt": "Which Tool Can Read Invoices with 50+ Line Items for Tally?"
+},
+"thumbnail-image": {
+"fileId": "6b0f87c5019b5b2d52d7ef24",
+"url": "https://cdn.prod.website-files.com/67ed19ac5d8a1253defd249a/6b0f87c5019b5b2d52d7ef24_cover-20261202.png",
+"alt": "Which Tool Can Read Invoices with 50+ Line Items for Tally?"
+},
+"featured": false,
+"color": null,
+"author": "67ed19ac5d8a1253defd2517",
+"tag-01": null,
+"time-to-read": null,
+"sort": null,
+"blog-category": "6964b6fe22e8b41761e803c5",
+"side-cta-button-text": null,
+"updated-date": null,
+"new-design": true,
+"name": "Which Tool Can Read Invoices with 50+ Line Items for Tally?",
+"slug": "which-tool-can-read-invoices-with-50-line-items-and-create",
+"_words": 1566
 }
 },
 {

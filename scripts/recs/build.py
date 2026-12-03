@@ -497,7 +497,7 @@ def build_brief(best, kind, fmt, mode, own, names, models, body, engines):
     if o.get('has'): lines += ['OUR PAGE ALREADY HAS:'] + ['- ' + x for x in o['has']]
     if b['read_first']: lines += ['READ FIRST (pages the assistants cite):'] + ['- ' + u for u in b['read_first']]
     lines += ['IMAGES: ' + b['images'], 'SCHEMA: ' + b['schema'],
-              'RULES: Follow docs/agents/webflow-agent.md and docs/agents/aiaccountant-context.md. Save as a draft. Never publish. Never touch the homepage.']
+              'RULES: Follow docs/agents/webflow-agent.md and docs/agents/aiaccountant-context.md. Publish the post you worked on by item id; never publish the site. Never touch the homepage.']
     b['prompt'] = '\n'.join(lines)
     return b
 
