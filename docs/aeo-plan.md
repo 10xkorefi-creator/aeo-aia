@@ -1097,3 +1097,13 @@ Owner agreed to four changes; applied to the posts the Webflow agent created or 
 - **What:** Loaded the Search Console Generative AI report export (2 Jun to 1 Dec 2026, daily and per page, now with clicks) into `aeo_gsc_ai_daily`. The dashboard now shows visits from Google's AI answers (AI Overviews and AI Mode) in three places: Overview ("What it brought": a sentence, a monthly chart and a table column), Google AI Overviews (28-day visits tile, weekly visits chart, pages table with visits and visits per 100 appearances) and Visits & leads (one line for scale).
 - **Why:** Google started reporting these clicks; they are about 13 times the visits from all AI assistants, and the dashboard only counted the assistants.
 - **Limits:** The report is not available through the Search Console API, so it is uploaded by hand on Runs & raw data. These visitors are recorded as ordinary Google search in Google Analytics and HubSpot, so their leads are not counted; the 50 to 100 deals estimate is not on the dashboard.
+
+### 3 Dec 2026: Google's AI answers now drive task priority
+
+- **Why:** The Generative AI report shows Google's AI answers send about ten times the visits of all AI assistants together, but no Google task could be High and "Start here" was ChatGPT-only.
+- **What changed in `scripts/recs/build.py`:**
+  - A buyer keyword where we rank in the top 10 and the AI Overview does not link to us is High (was Medium). Other keyword gaps stay Low.
+  - "Start here" is six assistant questions plus the four most-searched High Google keywords.
+  - A YouTube task for a Google keyword is at least Medium.
+  - A fixed task, W-GAI-001, for the small-business accounting software post (359,062 appearances, 253 visits). It is for a person, assigned to Wasif Kareem; the Webflow agent does not edit that page.
+- **Result:** recommendations rebuilt on run R20261203-S1: 256 tasks; open High tasks that involve Google went from 2 to 32.

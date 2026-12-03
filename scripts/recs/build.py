@@ -218,12 +218,16 @@ for k, kw in kws.items():
     c = cell('google', k); m = km.get(k) or {}
     if not c: continue
     rank = m.get('aia_best_organic_rank'); vol = m.get('volume') or kw.get('ahrefs_volume_in') or 0
-    pr = 'Done' if not c['gap'] else 'Medium' if rank and rank <= 10 else 'Low'
+    # Google's AI answers send about ten times the visits of all assistants together (Search Console Generative AI report,
+    # Jun to Nov 2026), so a buyer search where we already rank on page one and the AI Overview leaves us out is High.
+    pr = 'Done' if not c['gap'] else 'High' if rank and rank <= 10 else 'Low'
     questions[k] = {'key': k, 'kind': 'keyword', 'text': kw['keyword'], 'label': kw['keyword'], 'stage': 'Google search', 'topic': kw['topic'], 'group': 'keyword', 'cells': {'google': c}, 'score': round(min(vol, 5000) / 5000 * 0.3, 4),
                     'close': bool(rank and rank <= 10), 'priority': pr, 'volume': vol, 'rank': rank, 'evidence': 0}
 PR = {'High': 0, 'Medium': 1, 'Low': 2, 'Done': 3}
 # where to start: high-priority questions where ChatGPT already reads or names us, so the step to a recommendation is smallest
-START = [x['key'] for x in sorted((x for x in questions.values() if x['priority'] == 'High' and not x.get('icp')), key=lambda x: (not x['close'], -x['score'], -x['evidence'], x['key']))][:10]
+# Six assistant questions, plus the four most-searched Google searches where we rank on page one and the AI Overview does not link to us.
+START = [x['key'] for x in sorted((x for x in questions.values() if x['priority'] == 'High' and not x.get('icp') and x['kind'] == 'question'), key=lambda x: (not x['close'], -x['score'], -x['evidence'], x['key']))][:6]
+START += [x['key'] for x in sorted((x for x in questions.values() if x['priority'] == 'High' and x['kind'] == 'keyword'), key=lambda x: (-(x['volume'] or 0), x['rank'] or 99, x['key']))][:4]
 order = sorted(questions.values(), key=lambda x: (PR[x['priority']], x['key'] not in START, not x.get('icp'), x['kind'] != 'question', not x['close'], -x['score'], -x['evidence'], x['key']))
 for i, x in enumerate(order): x['pos'] = i + 1
 
@@ -680,9 +684,35 @@ for key, t in tasks.items():
         body['works'] = ['%s %s %s for this %s, and none of the ones cited is ours. One of our own gives %s a source that shows AI Accountant.' % (who, 'uses' if one else 'use', thing + 's', what, 'it' if one else 'them')]
         body['done'] = ['%s %s our %s for this %s.' % (who, 'cites' if one else 'cite', thing, what)]
     score = sum(questions[tq]['score'] * (WEIGHT.get(e, 0.1)) for tq, e in t['targets'])
-    rows.append({'task_key': key, 'title': title, 'channel': t['channel'], 'kind': kind, 'priority': best['priority'], 'assistants': engines, 'score': round(score, 4),
+    prio = best['priority']
+    if t['channel'] == 'YouTube' and 'google' in engines and prio == 'Low': prio = 'Medium'      # YouTube is the most-cited site in Google's AI Overviews
+    rows.append({'task_key': key, 'title': title, 'channel': t['channel'], 'kind': kind, 'priority': prio, 'assistants': engines, 'score': round(score, 4),
                  'prompt_keys': [k for k in qs if questions[k]['kind'] == 'question'], 'keyword_ids': [k for k in qs if questions[k]['kind'] == 'keyword'], 'body': body, 'qpos': 0 if body.get('done_by') and t['channel'] == 'Website' else best['pos'], 'q': best['key'],
                  'status': 'Done' if body.get('done_by') and t['channel'] == 'Website' else 'To do', 'assignee': body.get('done_by') if t['channel'] == 'Website' else None})
+
+# ---------- one fixed task for a person: the page Google's AI answers show most and readers click least
+GAI_URL = 'https://www.aiaccountant.com/blog/best-accounting-software-for-small-businesses-in-india'
+_p = next((v for v in OURPAGES.values() if v.get('url', '').rstrip('/') == GAI_URL), {})
+rows.append({'task_key': 'W-GAI-001', 'title': 'Make “best accounting software for small businesses” earn the click from Google’s AI answers', 'channel': 'Website', 'kind': 'Update page',
+    'priority': 'High', 'assistants': ['google'], 'score': 1.0, 'prompt_keys': [], 'keyword_ids': [], 'qpos': 0, 'q': None, 'status': 'To do', 'assignee': 'Wasif Kareem', 'fixed_start': True,
+    'body': {
+        'task': {'lead': 'Change the title, the opening and the comparison table of aiaccountant.com/blog/best-accounting-software-for-small-businesses-in-india so that people who see it in a Google AI answer have a reason to open it. Leave the rest of the page as it is.',
+                 'points': ['First search its main queries on Google (“accounting software”, “accounting software for small business”, “best accounting software”) and note what the AI answer already tells the reader and which sites it links to.',
+                            'Rewrite the title and the first paragraph to promise something the AI answer does not give: a side-by-side table with GST, Tally and bank features, who each tool suits, and what it takes to switch.',
+                            'Move the comparison table to the top of the page and add the columns the AI answer leaves out.',
+                            'Write our name as “AI Accountant” everywhere on the page.',
+                            'Keep the URL and the existing sections. Change the title only once, and note the date.']},
+        'today': ['Google’s AI answers showed this page 359,062 times from 2 Jun to 1 Dec 2026 and sent 253 visits: 0.07 visits per 100 appearances.',
+                  'That is 79% of all appearances of our buying-topic pages. Our other buying pages get 1.83 visits per 100 appearances.',
+                  'Visits that started on this page opened 30 deals in the same six months, one of them paid.'],
+        'works': ['Google already uses this page as a source for the most-searched accounting software queries, so the appearances are there. Readers get the answer without opening the page; pages that offer something the answer cannot (a full table, steps in Tally) are opened 20 to 40 times more often.',
+                  'At the 0.85 visits per 100 appearances our tax pages get, this page would bring about 3,000 visits in six months from people choosing software.'],
+        'done': ['Visits per 100 appearances for this page in the Search Console Generative AI report reach 0.5 or more over 28 days.'],
+        'check': ['This is one of our best pages on Google, so the Webflow agent does not edit it. A person makes the change.',
+                  'Note the date of the change and watch this page’s Google clicks for four weeks. Put the old version back if they fall.'],
+        'ours': {'url': GAI_URL, 'title': _p.get('title', ''), 'clicks': max(int(_p.get('clicks') or 0), 300), 'queries': ['accounting software', 'accounting software for small business', 'best accounting software'],
+                 'cited': True, 'mode': 'add', 'has': [], 'missing': [], 'note': 'One of our best pages on Google, so a person edits it, not the agent.'},
+        'model': [], 'model_title': 'Pages to compare with'}})
 
 same = C.defaultdict(list)
 for r in rows:
@@ -707,7 +737,7 @@ for x in order:
     mine = [r['task_key'] for r in rows if x['key'] in r['prompt_keys'] + r['keyword_ids']]
     qrows.append({'q_key': x['key'], 'kind': x['kind'], 'text': x['text'], 'label': x['label'], 'stage': x['stage'], 'topic': x['topic'], 'priority': x['priority'], 'score': x['score'], 'pos': x['pos'],
                   'start_here': x['key'] in START, 'volume': x['volume'], 'organic_rank': x['rank'], 'body': {'cells': cells, 'tasks': mine, 'own_ok': OWN_OK.get(x['key'])}, 'based_on_run': RUN})
-for r in rows: r['start_here'] = r['q'] in START; r['based_on_run'] = RUN; del r['qpos'], r['q']
+for r in rows: r['start_here'] = r.pop('fixed_start', False) or r['q'] in START; r['based_on_run'] = RUN; del r['qpos'], r['q']
 json.dump(qrows, open(W + '/questions.json', 'w'), ensure_ascii=False)
 json.dump(rows, open(W + '/tasks.json', 'w'), ensure_ascii=False)
 json.dump({'run': RUN, 'prev': PREV, 'weights': WEIGHT, 'leads': LEADS, 'lead_total': LEAD_TOTAL, 'pages_read': sum(1 for p in pages.values() if p.get('code') == '200'), 'pages_tried': len(pages)}, open(W + '/meta.json', 'w'))
