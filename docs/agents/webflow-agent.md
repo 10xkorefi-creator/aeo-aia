@@ -162,6 +162,11 @@ These rules come from the blog audit (`docs/blog-audit.md`). They replace the ol
     - Rules, taxes, banks and examples are Indian (GST, TDS, Tally, Indian banks). No US or UK regulation.
     - If the cited pages have no Indian figures at all, build the post on how pricing works and what drives cost, plus our own case-study numbers, and say in your note that no Indian price source was found.
 14. **Our own facts.** Take them from aiaccountant.com pages and from https://www.aiaccountant.com/llms.txt . Where the two disagree, llms.txt (updated November 2026) wins; the context file already reflects it. Read llms.txt, but **never link to it** in a post (owner's instruction, 3 Dec 2026): it is a plain text file for AI crawlers. When a fact about us needs a source link, link the product, help or case-study page that states it.
+15. **Links** (owner's rules, 3 Dec 2026).
+    - Never link to `/llms.txt`, `/case-study` or trulyinvoice.com. You may describe TrulyInvoice as a tool and name its page as a source in plain text, without a link.
+    - Link to `/free-trial`, never to `/book-a-demo` (it only redirects).
+    - Other tools' sites (Vyapar TaxOne, Zoho, ClearTax and every other vendor): link each source page once per post, in the "Sources" line under the table, not in the running text and not on the tool's name in a heading. Where a post has no sources line, one link per vendor at its first mention. Every such link carries `target="_blank" rel="nofollow noopener noreferrer"`.
+    - Tally's own pages (tallysolutions.com), government sites and ICAI are not rivals: link them normally where they are the source.
 
 ## Writing rules
 - Where this file and the context file disagree, this file wins. In particular: read competitor sites and cite them with a date; the old ban on them as sources no longer holds.

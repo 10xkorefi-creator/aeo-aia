@@ -1082,3 +1082,12 @@ published live. Nothing else was staged on it. Older posts keep their authors. B
 ## 3 Dec 2026: no links to /llms.txt
 
 - Owner's instruction: blog posts must not link to `/llms.txt`. Rule added to `docs/agents/webflow-agent.md` (the agent still reads the file for facts; source links go to the product, help or case-study page). The 22 existing links in 17 posts, and those in waiting drafts, are still to be replaced.
+
+## 3 Dec 2026: link clean-up in the agent's posts
+
+Owner agreed to four changes; applied to the posts the Webflow agent created or edited (42 of 48 needed a change, 8 of them still drafts). Script kept at `scripts/links/fix_links_2026-12-03.py`.
+- `/llms.txt`: all 22 links gone. Sources lines now link the home page; "up to 100 bills" and "95% accuracy" link the vendor bill matching page; "Virtual Accounting" links `/accounting-bookkeeping-services`; two in-text mentions were unlinked.
+- trulyinvoice.com: all 9 links removed; the text stays as an unlinked source.
+- `/book-a-demo`: 4 links now point to `/free-trial`. (16 more exist in older posts the agent never touched; left alone.)
+- Other vendors' sites: each source page linked once per post, in the sources line where there is one, with `rel="nofollow"`. 162 links kept, 83 removed. Tally, government and ICAI links untouched.
+- The same rules are now item 15 of "How to write a post" in `docs/agents/webflow-agent.md`.
