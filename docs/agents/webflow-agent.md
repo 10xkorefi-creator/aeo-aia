@@ -161,7 +161,7 @@ These rules come from the blog audit (`docs/blog-audit.md`). They replace the ol
     - Comparisons are led by tools sold and used in India (see the competitor list in the context file) and they make up most of any list or table. A US or global tool (BILL, Tipalti, Coupa and the like) may appear where it helps the reader, at most one or two per post, marked as priced in dollars for overseas buyers. Never QuickBooks as an option in India.
     - Rules, taxes, banks and examples are Indian (GST, TDS, Tally, Indian banks). No US or UK regulation.
     - If the cited pages have no Indian figures at all, build the post on how pricing works and what drives cost, plus our own case-study numbers, and say in your note that no Indian price source was found.
-14. **Our own facts.** Take them from aiaccountant.com pages and from https://www.aiaccountant.com/llms.txt . Where the two disagree, llms.txt (updated November 2026) wins; the context file already reflects it.
+14. **Our own facts.** Take them from aiaccountant.com pages and from https://www.aiaccountant.com/llms.txt . Where the two disagree, llms.txt (updated November 2026) wins; the context file already reflects it. Read llms.txt, but **never link to it** in a post (owner's instruction, 3 Dec 2026): it is a plain text file for AI crawlers. When a fact about us needs a source link, link the product, help or case-study page that states it.
 
 ## Writing rules
 - Where this file and the context file disagree, this file wins. In particular: read competitor sites and cite them with a date; the old ban on them as sources no longer holds.

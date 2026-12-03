@@ -1078,3 +1078,7 @@ published live. Nothing else was staged on it. Older posts keep their authors. B
 - Owner's decision: website tasks no longer wait as drafts for review. The Webflow agent now publishes each post it creates or edits in the same run (item publish by id, never a site publish), checks the live address, and marks the task Live. `docs/agents/webflow-agent.md` ("Publishing", hard limits), the brief text in `scripts/recs/build.py` and the scheduled task's standing limits were changed to match.
 - Backlog: 16 drafts were waiting. Owner asked for 7 today, not all at once. Published today (the ones with no `/llms.txt` or trulyinvoice.com link, which the owner has not yet ruled on): W-D017, W-D008, W-D011, W-D018, W-D012, W-D014, W-D005. All answer on the live site; tasks marked Live; author feeds refreshed.
 - The other 9 (W-D003, D004, D010, D016, D009, D006, D001, D026, D013) go out through the agent's new Step 0b: up to 7 of the oldest waiting drafts per run.
+
+## 3 Dec 2026: no links to /llms.txt
+
+- Owner's instruction: blog posts must not link to `/llms.txt`. Rule added to `docs/agents/webflow-agent.md` (the agent still reads the file for facts; source links go to the product, help or case-study page). The 22 existing links in 17 posts, and those in waiting drafts, are still to be replaced.
