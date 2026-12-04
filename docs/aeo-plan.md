@@ -1153,3 +1153,11 @@ Owner agreed to four changes; applied to the posts the Webflow agent created or 
 - Problem: a YouTube task was made only when one single video was cited in at least half of a keyword's searches. Google often rotates between videos, so keywords with YouTube in most searches got no task.
 - Change (`scripts/recs/build.py`, `cell()`): on Google, if no YouTube video passes the per-video rule, the two most-cited YouTube videos for the keyword are still counted as sources.
 - Result: YouTube tasks went from 37 to 47. No other task type changed.
+
+## 4 Dec 2026: the Webflow agent now does the "Raise ranking" link tasks
+
+- Owner's decision: the agent adds the internal links itself, including from posts with 300 or more Google clicks.
+- Rules (`docs/agents/webflow-agent.md`, Step 2b): one link per source post per task, inside existing body text or one added sentence of at most 25 words; nothing else in the post changes; at most 3 new links per source post per run; skip where the topic does not fit or the link already exists; published by item id.
+- Not used as sources until January 2027: `/blog/best-accounting-software-for-small-businesses-in-india`, `/blog/voucherit` (title-rewrite measurement) and `/blog/suvit-alternative` (under investigation).
+- Undo record: each task stores the paragraph before and after for every source post changed (`agent_before`).
+- Size: 26 tasks, up to 130 links from 68 source posts. First run 4 Dec: the 11 High tasks. Rest follow in later runs, 10 tasks a run.

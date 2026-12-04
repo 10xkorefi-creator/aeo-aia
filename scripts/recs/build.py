@@ -756,7 +756,7 @@ for url, qkeys in rank_pages.items():
             'works': ['Across the runs of 17 Nov to 3 Dec 2026, Google’s AI Overview linked to us in 67% of searches where we ranked in the top 3, in 47% at rank 4 to 10, and in 9% where we were not in the top results.',
                       'Our page already has what the cited pages have (%s), so changing its text again would not move it.' % '; '.join(h.rstrip('.') for h in (OWN_OK.get(top['key'], {}).get('has') or ['the search words in its title'])[:4])],
             'done': ['Our page ranks in the top 3 on Google for %s.' % kwlist, 'Google’s AI Overview links to us in at least half the searches in a run.'],
-            'check': ['This task is for a person. The Webflow agent does not do it.', 'Links take weeks to move a ranking. Compare the rank four weeks after the links go in.'],
+            'check': ['The Webflow agent adds these links: one sentence in each source post, nothing else changed.', 'Links take weeks to move a ranking. Compare the rank four weeks after the links go in.'],
             'ours': {'url': url, 'title': tp.get('title', ''), 'clicks': int(tp.get('clicks') or 0), 'queries': [x['text'] for x in xs], 'cited': False, 'mode': 'rank', 'has': OWN_OK.get(top['key'], {}).get('has') or [], 'missing': [], 'note': 'The page is complete. The work is on links to it.'},
             'model': [], 'model_title': 'Pages to compare with'}})
 
