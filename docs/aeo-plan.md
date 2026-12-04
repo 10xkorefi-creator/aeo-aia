@@ -1107,3 +1107,18 @@ Owner agreed to four changes; applied to the posts the Webflow agent created or 
   - A YouTube task for a Google keyword is at least Medium.
   - A fixed task, W-GAI-001, for the small-business accounting software post (359,062 appearances, 253 visits). It is for a person, assigned to Wasif Kareem; the Webflow agent does not edit that page.
 - **Result:** recommendations rebuilt on run R20261203-S1: 256 tasks; open High tasks that involve Google went from 2 to 32.
+
+### 4 Dec 2026: title and opening rewrite on two pages (owner-approved, with a revert rule)
+
+- **Why:** both pages are seen far more than they are clicked. Owner asked for the change only if current impressions are not put at risk.
+- **Safeguards:** address, canonical and slug unchanged; the main search words stay at the start of each title; no body text removed on the accounting-software post (two intro paragraphs moved below the table, one filler line dropped); only these two items published, by item id. Before-values of all fields are in `docs/backups/2026-12-04-title-rewrite-before.json`.
+- **`/blog/best-accounting-software-for-small-businesses-in-india`** (Webflow item `693babd58ecc7fdea363e5a8`):
+  - Title: "15 Best Accounting Software for SMEs to Avoid GST Penalties (2026)" -> "16 Best Accounting Software for Small Business in India (2026)". The list always had 16 tools.
+  - Description now names small businesses and SMEs, GST and automation.
+  - New "Quick answer" paragraph first; table gained a "Best for" column; "AIAccountant (AIA)" -> "AI Accountant"; table link `/book-a-demo` -> `/free-trial`; closing line links `/free-trial`.
+  - Baseline, 4 Nov to 1 Dec: 66,330 impressions, 206 clicks, position 9.8.
+- **`/blog/voucherit`** (item `6a35338c1f7a08ca829a71e1`): title and description only.
+  - Title: "VouchrIt vs AI Accountant: Which Tally Automation Tool Is Right for Your Business?" -> "VouchrIt (Voucherit) vs AI Accountant: Features, Pricing and Tally Fit". Most searches use the spelling "voucherit" (12,147 impressions in three months, position 3.1).
+  - Baseline, 4 Nov to 1 Dec: 4,743 impressions, 22 clicks, position 4.9.
+- **Revert rule:** checks on 18 Dec and 1 Jan. If a page's 14-day impressions are more than 20% below the 14 days before the change and its position is worse by more than 1.5, restore that page from the backup and publish that item.
+- **`/blog/suvit-alternative`: no title change.** The Webflow agent already retitled it on 3 Dec ("Best Suvit and Vyapar TaxOne Alternatives (2026) Compared"). The real problem is that the page has had zero Google impressions since 28 July (it fell from about 2,800 a day to 0 in one day) while Search Console still reports it as indexed. That pattern fits a removal request (Search Console Removals tool, or a legal complaint), which is not visible through the API. Owner to check Search Console > Removals and Manual actions.
