@@ -1132,3 +1132,10 @@ Owner agreed to four changes; applied to the posts the Webflow agent created or 
 - **Cost:** 106 x 4 searches x $0.0028 = about $1.19 more per run. A run goes from about $4.73 to about $5.92 (ChatGPT $0.72, Gemini $0.86, Perplexity $2.11, Google $2.23). At two runs a week that is about $51 a month, up from about $41.
 - **First run with them:** 7 Dec 2026.
 - **Corrected the same day:** the owner meant only the questions taken from sales-call transcripts (the 29 D-series questions added on 1 Dec), not all 106. The other 77 question rows are switched off (`is_active = false`), before any run used them. Added cost is 29 x 4 x $0.0028 = about $0.32, so a run is about $5.05, about $44 a month at two runs a week.
+
+### 4 Dec 2026: Perplexity asked once per question
+
+- **Owner's instruction:** Perplexity's answers barely change between repeats, so ask each question once, not three times.
+- **What:** `aeo_engines.samples` for perplexity set from 3 to 1. ChatGPT and Gemini stay at 3; Google stays at 4 searches.
+- **Cost:** Perplexity goes from about $2.11 to about $0.70 a run. A run is now about $3.64 (ChatGPT $0.72, Gemini $0.86, Perplexity $0.70, Google $1.36), about $32 a month at two runs a week.
+- **Effect on the numbers:** Perplexity's rate is now based on 120 answers a run, not 360, so its likely range is wider. First run: 7 Dec 2026.
