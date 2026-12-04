@@ -1145,5 +1145,5 @@ Owner agreed to four changes; applied to the posts the Webflow agent created or 
 - Problem: some Google keywords with a gap showed "No recommendation was produced". Cause: our page already had everything the cited pages have, so the builder had nothing to add.
 - Change: `scripts/recs/build.py` now makes one Website task of kind "Raise ranking" per such page (key `W-RANK-…`). It lists up to 5 of our own blog pages (related topic, with Google visits, not already linking) to link from. `scripts/recs/ours.py` now records each page's internal links for this.
 - Basis: over the runs of 17 Nov to 3 Dec, Google's AI Overview linked to us in 67% of searches at rank 1 to 3, 47% at rank 4 to 10, 9% when unranked.
-- Result: 26 tasks covering 44 keywords (11 High, 4 Medium, 11 Low). These are for a person; the Webflow agent skips them (`ours.mode = 'rank'`).
+- Result: 26 tasks covering 39 keywords (11 High, 4 Medium, 11 Low). These are for a person; the Webflow agent skips them (`ours.mode = 'rank'`).
 - Panel text: keywords Google already links to in at least half the searches now say "Google already links to us here in most searches. Nothing to do."
