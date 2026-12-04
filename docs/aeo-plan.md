@@ -1131,3 +1131,4 @@ Owner agreed to four changes; applied to the posts the Webflow agent created or 
 - **Not kept apart:** "Who Google links to instead" and "Most-cited websites" count every search in the run, so from the next run they include the question searches.
 - **Cost:** 106 x 4 searches x $0.0028 = about $1.19 more per run. A run goes from about $4.73 to about $5.92 (ChatGPT $0.72, Gemini $0.86, Perplexity $2.11, Google $2.23). At two runs a week that is about $51 a month, up from about $41.
 - **First run with them:** 7 Dec 2026.
+- **Corrected the same day:** the owner meant only the questions taken from sales-call transcripts (the 29 D-series questions added on 1 Dec), not all 106. The other 77 question rows are switched off (`is_active = false`), before any run used them. Added cost is 29 x 4 x $0.0028 = about $0.32, so a run is about $5.05, about $44 a month at two runs a week.
