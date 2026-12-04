@@ -1161,3 +1161,11 @@ Owner agreed to four changes; applied to the posts the Webflow agent created or 
 - Not used as sources until January 2027: `/blog/best-accounting-software-for-small-businesses-in-india`, `/blog/voucherit` (title-rewrite measurement) and `/blog/suvit-alternative` (under investigation).
 - Undo record: each task stores the paragraph before and after for every source post changed (`agent_before`).
 - Size: 26 tasks, up to 130 links from 68 source posts. First run 4 Dec: the 11 High tasks. Rest follow in later runs, 10 tasks a run.
+
+## 4 Dec 2026: internal-link runs, result
+
+- Two agent runs. 25 of 26 "Raise ranking" tasks are Live: 102 links added, 23 skipped (topic did not fit, post already had 3 new links in the run, excluded post, or only the FAQ mentioned the topic).
+- Left To do: W-RANK-c4205d67 ("ai bookkeeping"). Its target is `/products/bookkeeping-automation`, a product page; the agent's step covers blog targets only.
+- The 3-links-per-post cap was per run, so across both runs `/blog/tally-integration-with-ai-accountant` received 6 new links and `/blog/reconcile-tally-gst-reports-ai` 5.
+- Weak fits to review: unit-economics-calculator-india ("Tally integration software"), payroll-in-tally-prime-setup ("bank statement to Tally"), hsn-code-list ("handwritten invoice OCR"), all-tally-prime-shortcut-keys-list ("PDF invoice to Tally").
+- Undo: paragraph before and after for every changed post is in `aeo_rec_tasks.agent_before`.
