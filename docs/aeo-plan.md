@@ -1122,3 +1122,12 @@ Owner agreed to four changes; applied to the posts the Webflow agent created or 
   - Baseline, 4 Nov to 1 Dec: 4,743 impressions, 22 clicks, position 4.9.
 - **Revert rule:** checks on 18 Dec and 1 Jan. If a page's 14-day impressions are more than 20% below the 14 days before the change and its position is worse by more than 1.5, restore that page from the backup and publish that item.
 - **`/blog/suvit-alternative`: no title change.** The Webflow agent already retitled it on 3 Dec ("Best Suvit and Vyapar TaxOne Alternatives (2026) Compared"). The real problem is that the page has had zero Google impressions since 28 July (it fell from about 2,800 a day to 0 in one day) while Search Console still reports it as indexed. That pattern fits a removal request (Search Console Removals tool, or a legal complaint), which is not visible through the API. Owner to check Search Console > Removals and Manual actions.
+
+### 4 Dec 2026: assistant questions are now also searched on Google
+
+- **Owner's instruction:** track the transcript-based questions in Google's AI answers too, since Google AI answers and ChatGPT are the two main channels.
+- **What:** the 106 active unbranded questions of prompt list v4 were added to keyword list v2 as a new segment, `question` (keyword ids `Q-<prompt key>`, exact question text). The segment check on `aeo_keywords` now allows `question`. Competitor and own-brand questions were left out.
+- **Kept comparable:** the Google headline rate, the run-by-run chart, the change verdict and the recommendations all read the `buyer` segment only, so they are unchanged. The Google AI Overviews page has a new section for the questions.
+- **Not kept apart:** "Who Google links to instead" and "Most-cited websites" count every search in the run, so from the next run they include the question searches.
+- **Cost:** 106 x 4 searches x $0.0028 = about $1.19 more per run. A run goes from about $4.73 to about $5.92 (ChatGPT $0.72, Gemini $0.86, Perplexity $2.11, Google $2.23). At two runs a week that is about $51 a month, up from about $41.
+- **First run with them:** 7 Dec 2026.

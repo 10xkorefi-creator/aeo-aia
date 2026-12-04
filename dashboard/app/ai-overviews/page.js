@@ -62,7 +62,9 @@ export default async function AIOverviews({ searchParams }) {
   const buyer = kws.filter((r) => r.segment === 'buyer');
   const linkedRows = buyer.filter((r) => Number(r.aia_cited_samples) > 0 || moved(r));
   const gapRows = buyer.filter((r) => !(Number(r.aia_cited_samples) > 0 || moved(r))).sort((x, y) => Number(y.volume || 0) - Number(x.volume || 0));
-  const infoRows = kws.filter((r) => r.segment !== 'buyer');
+  const infoRows = kws.filter((r) => r.segment === 'informational');
+  const qRows = kws.filter((r) => r.segment === 'question');
+  const qm = by.question;
   const linkedCell = (r) => (Number(r.aio_samples) > 0
     ? <><Moved status={moved(r)} /><span className={Number(r.aia_cited_samples) > 0 ? 'hit' : 'miss'}>{r.aia_cited_samples}/{r.aio_samples}</span></>
     : <><Moved status={moved(r)} /><span className="miss">no AI Overview</span></>);
@@ -70,6 +72,8 @@ export default async function AIOverviews({ searchParams }) {
     { key: 'volume', label: 'Searches a month (India)', num: true, info: term.volumeIn, render: (r) => num(r.volume) },
     { key: 'aia_cited_samples', label: 'Linked to us', num: true, info: term.citedSamples, render: linkedCell },
     { key: 'aia_best_organic_rank', label: 'Our normal Google rank', num: true, info: term.organicRank, render: (r) => r.aia_best_organic_rank ?? '–' }];
+
+  const qCols = kwCols.filter((c) => c.key !== 'volume').map((c) => (c.key === 'keyword' ? { ...c, label: 'Question' } : c));
 
   return (
     <>
@@ -135,6 +139,17 @@ export default async function AIOverviews({ searchParams }) {
           <Table columns={kwCols} rows={infoRows} />
         </details>
       </Section>
+
+      {qRows.length ? (
+        <Section title="The assistant questions, searched on Google"
+          hint={`The same ${num(qRows.length)} buyer questions we ask ChatGPT, Gemini and Perplexity, typed into Google as they are. Google showed an AI Overview on ${num(qm?.captures_with_aio)} of ${num(qm?.captures_ok)} searches and linked to us in ${num(qm?.aia_cited_captures)} of those${qm?.aia_cited_rate != null ? ` (${(Number(qm.aia_cited_rate) * 100).toFixed(0)}%)` : ''}, on ${num(qm?.keywords_aia_cited_any)} questions. These are kept apart from the buyer keyword figure above, so that figure stays comparable with earlier runs.`}>
+          <Table columns={qCols} rows={qRows.filter((r) => Number(r.aia_cited_samples) > 0)} empty="Google's AI Overview does not link to us on any of these questions in this run." />
+          <details className="tableview">
+            <summary>{num(qRows.filter((r) => !(Number(r.aia_cited_samples) > 0)).length)} questions where the AI Overview does not link to us</summary>
+            <Table columns={qCols} rows={qRows.filter((r) => !(Number(r.aia_cited_samples) > 0))} />
+          </details>
+        </Section>
+      ) : null}
 
       <div className="grid2">
         <Section title="Who Google links to instead" info={A.sov(sov)} hint="Each brand's share of the links Google's AI Overviews gave to AiA and its direct competitors.">

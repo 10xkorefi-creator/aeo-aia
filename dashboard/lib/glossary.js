@@ -26,7 +26,7 @@ export const term = {
   },
   segment: {
     title: 'Segment',
-    body: 'Buyer keywords are searches by someone looking for a product like ours. Informational keywords are how-to and lookup searches, the kind a blog post or free tool answers. Buyer keywords feed the headline numbers.',
+    body: 'Buyer keywords are searches by someone looking for a product like ours. Informational keywords are how-to and lookup searches, the kind a blog post or free tool answers. Questions are the buyer questions we also ask the AI assistants, searched on Google word for word. Buyer keywords feed the headline numbers.',
   },
   organicRank: {
     title: 'AiA organic rank',
