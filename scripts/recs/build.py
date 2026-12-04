@@ -714,6 +714,49 @@ rows.append({'task_key': 'W-GAI-001', 'title': 'Make “best accounting software
                  'cited': True, 'mode': 'add', 'has': [], 'missing': [], 'note': 'One of our best pages on Google, so a person edits it, not the agent.'},
         'model': [], 'model_title': 'Pages to compare with'}})
 
+# ---------- "raise the ranking" tasks: a Google search where the AI Overview leaves us out although our page already has
+# what the cited pages have. Across the runs of 17 Nov to 3 Dec 2026 the AI Overview linked to us in 67% of searches where
+# we ranked in the top 3, 47% at rank 4 to 10 and 9% where we were not in the top results, so the lever is the ranking.
+rank_pages = C.defaultdict(list)
+for _key, _q, _url in skipped:
+    x = questions.get(_q)
+    if x and x['kind'] == 'keyword' and x['priority'] != 'Done' and _q not in rank_pages[_url]: rank_pages[_url].append(_q)
+for url, qkeys in rank_pages.items():
+    tk = norm(url); tp = OURPAGES.get(tk, {})
+    qkeys.sort(key=lambda k: -(questions[k]['volume'] or 0)); xs = [questions[k] for k in qkeys]; top = xs[0]
+    want = set().union(*[toks(x['text']) for x in xs])
+    cands = []
+    for k, p in OURPAGES.items():
+        if k == tk or '/blog/' not in k or not p.get('clicks') or 'links' not in p or tk in p['links']: continue
+        hit = want & toks(p.get('title', '') + ' ' + ' '.join(p.get('h2') or []))
+        if hit: cands.append((len(hit), p['clicks'], p))
+    cands.sort(key=lambda c: (-c[0], -c[1])); cands = [c[2] for c in cands[:5]]
+    ranked = [x for x in xs if x['rank'] and x['rank'] <= 10]
+    prio = 'High' if ranked else 'Medium' if (top['volume'] or 0) >= 200 else 'Low'
+    kwlist = andj(['“%s”' % x['text'] for x in xs[:3]])
+    def where(x): return 'we rank number %d' % x['rank'] if x['rank'] else 'we are not in the top results'
+    path = url.replace('https://', '').replace('www.', '').rstrip('/')
+    points = []
+    if cands:
+        points.append('Add a link to this page from these pages of ours, inside a sentence, with the search words as the link text: ' + '; '.join('%s (%s Google visits in 90 days)' % (c['url'].replace('https://www.', '').replace('https://', ''), '{:,}'.format(int(c['clicks']))) for c in cands) + '.')
+    else:
+        points.append('Add a link to this page from five of our most-visited blog posts on the same topic, inside a sentence, with the search words as the link text.')
+    points += ['When asking another site to add AI Accountant to a list or article (the open Outreach tasks), ask for the link to point to this page where the topic fits.',
+               'Check in Search Console that the page is indexed and that no other page of ours ranks for the same search. If two do, link the weaker one to this page.',
+               'Do not rewrite the page. It already has what the pages Google cites have.']
+    rows.append({'task_key': 'W-RANK-' + hid(tk), 'title': 'Raise the Google ranking of our page for %s' % kwlist, 'channel': 'Website', 'kind': 'Raise ranking',
+        'priority': prio, 'assistants': ['google'], 'score': round(max(x['score'] for x in xs) + 0.3, 4), 'prompt_keys': [], 'keyword_ids': qkeys, 'qpos': top['pos'], 'q': top['key'],
+        'status': 'To do', 'assignee': None,
+        'body': {
+            'task': {'lead': 'Raise the Google ranking of %s for %s. The page itself needs no rewrite; it needs more links pointing to it.' % (path, kwlist), 'points': points},
+            'today': ['“%s”: %s searches a month in India, %s, and Google’s AI Overview linked to us in %d of %d searches.' % (x['text'], '{:,}'.format(int(x['volume'] or 0)), where(x), x['cells']['google']['linked'], x['cells']['google']['n']) for x in xs],
+            'works': ['Across the runs of 17 Nov to 3 Dec 2026, Google’s AI Overview linked to us in 67% of searches where we ranked in the top 3, in 47% at rank 4 to 10, and in 9% where we were not in the top results.',
+                      'Our page already has what the cited pages have (%s), so changing its text again would not move it.' % '; '.join(h.rstrip('.') for h in (OWN_OK.get(top['key'], {}).get('has') or ['the search words in its title'])[:4])],
+            'done': ['Our page ranks in the top 3 on Google for %s.' % kwlist, 'Google’s AI Overview links to us in at least half the searches in a run.'],
+            'check': ['This task is for a person. The Webflow agent does not do it.', 'Links take weeks to move a ranking. Compare the rank four weeks after the links go in.'],
+            'ours': {'url': url, 'title': tp.get('title', ''), 'clicks': int(tp.get('clicks') or 0), 'queries': [x['text'] for x in xs], 'cited': False, 'mode': 'rank', 'has': OWN_OK.get(top['key'], {}).get('has') or [], 'missing': [], 'note': 'The page is complete. The work is on links to it.'},
+            'model': [], 'model_title': 'Pages to compare with'}})
+
 same = C.defaultdict(list)
 for r in rows:
     o = r['body'].get('ours')

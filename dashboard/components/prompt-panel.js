@@ -48,7 +48,7 @@ function Links({ rows, showDomain, max = 8 }) {
 
 // What has been done about this question: tasks already live, drafted or done, outreach under way, and how many are still open.
 const day = (v) => (v ? new Date(v).toLocaleDateString('en-GB', { timeZone: 'Asia/Kolkata', day: '2-digit', month: '2-digit', year: 'numeric' }) : '');
-function TaskList({ tasks }) {
+function TaskList({ tasks, none = 'No recommendation was produced for it.' }) {
   const LI = { 'Request sent': 'Requested', Connected: 'Connected', 'Message sent': 'Messaged', 'Followed up': 'Followed up', Replied: 'Replied', Listed: 'Listed', Declined: 'Declined', 'No response': 'No response' };
   const state = (t) => (t.status === 'Live' ? ['Live', 'live', day(t.live_at)] : t.status === 'Done' ? ['Done', 'live', day(t.updated_at)] : t.status === 'Draft' ? ['Draft', 'draft', day(t.drafted_at)]
     : LI[t.li_stage] ? [LI[t.li_stage], 'prog', day(t.li_log?.replied_at || t.li_log?.followed_up_at || t.li_log?.messaged_at || t.li_log?.connected_at || t.li_log?.requested_at)] : ['To do', 'todo', '']);
@@ -64,7 +64,7 @@ function TaskList({ tasks }) {
               <em className={`pp-st ${cls}`}>{label}</em><span className="pp-tile-t">{t.title}</span><i>{t.channel}</i></a></li>
           ))}
         </ul>
-      ) : <p className="pp-none">No recommendation was produced for it.</p>}
+      ) : <p className="pp-none">{none}</p>}
     </section>
   );
 }
@@ -162,7 +162,7 @@ export function KeywordPanel({ run, keywordId, text }) {
 
           {failed ? <p className="hint">Could not load this keyword. Close and try again.</p> : null}
           {!data && !failed ? <p className="hint">Loading…</p> : null}
-          {data ? <TaskList tasks={data.tasks || []} /> : null}
+          {data ? <TaskList tasks={data.tasks || []} none={sm && Number(sm.shown) > 0 && Number(sm.linked) * 2 >= Number(sm.shown) ? 'Google already links to us here in most searches. Nothing to do.' : undefined} /> : null}
           {data ? (
             <section className="pp-sec">
               <h3 className="pp-sec-h"><img src="/logos/google.svg" alt="" width="18" height="18" />Google AI Overview

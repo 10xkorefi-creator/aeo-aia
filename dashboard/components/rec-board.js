@@ -9,7 +9,7 @@ const PEOPLE = ['Wasif Kareem', 'Devansh Saini'];
 const ENGINES = ['chatgpt', 'gemini', 'perplexity', 'google'];
 const SITES = { YouTube: 'youtube.com', LinkedIn: 'linkedin.com', Instagram: 'instagram.com', Facebook: 'facebook.com', Reddit: 'reddit.com', Quora: 'quora.com', X: 'x.com' };
 const CHANNEL_ORDER = ['Website', 'Outreach', 'Review site', 'YouTube', 'LinkedIn', 'Reddit', 'Quora', 'X', 'Facebook', 'Instagram'];
-const TYPE = { 'New page': ['New content', 'new'], 'Update page': ['Update a page', 'upd'], Video: ['Social and video', 'soc'], Post: ['Social and video', 'soc'], 'Thread answer': ['Social and video', 'soc'],
+const TYPE = { 'New page': ['New content', 'new'], 'Update page': ['Update a page', 'upd'], 'Raise ranking': ['Raise ranking', 'upd'], Video: ['Social and video', 'soc'], Post: ['Social and video', 'soc'], 'Thread answer': ['Social and video', 'soc'],
   Listing: ['Listing', 'lst'], Outreach: ['Outreach', 'out'] };
 const STAGE = { decision: 'Ready to buy', consideration: 'Comparing tools', 'problem (how-to)': 'How-to', awareness: 'Learning', 'Google search': 'Google search' };
 const engineName = (e) => (e === 'google' ? 'Google AI Overviews' : assistantName(e));
@@ -298,7 +298,7 @@ function QuestionDetail({ x, body, failed, tasks, openTask }) {
                     <span className="rb-tl-title">{t.title}{acted ? <span className="rb-tl-when">{t.state === 'live' ? `Live since ${t.liveAt}` : t.state === 'draft' ? `Drafted ${t.draftedAt}` : t.done ? 'Done' : 'LinkedIn outreach under way'}</span> : null}</span>
                     <span className="rb-tl-meta">{acted ? <State t={t} /> : null}<Channel channel={t.channel} /><For list={t.assistants} /></span></button></li>))}
               </ul>
-            ) : <p>{body.own_ok ? 'No task was produced for this one.' : 'We are already recommended here in most answers.'}</p>}
+            ) : <p>{body.own_ok ? 'No task was produced for this one.' : x.kind === 'keyword' ? 'Google already links to us here in most searches. Nothing to do.' : 'We are already recommended here in most answers.'}</p>}
           </section>
         </>
       )}

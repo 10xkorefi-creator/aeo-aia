@@ -36,10 +36,12 @@ def read(u):
     body = re.split(r'(?is)<h2[^>]*>\s*(Latest Articles|Related (Posts|Articles)|You may also like)', body)[0]
     hs = [(m.group(1), clean(m.group(2))[:140]) for m in re.finditer(r'(?is)<h([23])[^>]*>(.*?)</h\1>', body)]
     text = clean(body)
+    # pages on our own site this page links to from its content (used to suggest internal links)
+    links = sorted({norm(urllib.parse.urljoin(u, h)) for h in re.findall(r'(?i)<a\b[^>]*\bhref="([^"#?]+)', body) if 'aiaccountant.com' in urllib.parse.urljoin(u, h)} - {norm(u)})
     upd = re.search(r'Updated On:\s*([A-Za-z]+ \d{1,2}, \d{4})', text)
     return {'url': u, 'title': clean((re.search(r'(?is)<title[^>]*>(.*?)</title>', raw) or [None, ''])[1])[:200], 'h1': clean((re.search(r'(?is)<h1[^>]*>(.*?)</h1>', raw) or [None, ''])[1])[:200],
             'h2': [h for l, h in hs if l == '2' and h][:30], 'h3': [h for l, h in hs if l == '3' and h][:60], 'words': len(text.split()), 'tables': len(re.findall(r'(?i)<table', body)) > 0,
-            'faq': bool(re.search(r'(?i)frequently asked|\bFAQs?\b', text)), 'updated': upd.group(1) if upd else None, 'text': text[:70000]}
+            'faq': bool(re.search(r'(?i)frequently asked|\bFAQs?\b', text)), 'updated': upd.group(1) if upd else None, 'links': links, 'text': text[:70000]}
 out = {}
 with ThreadPoolExecutor(12) as ex:
     for p in ex.map(read, urls):

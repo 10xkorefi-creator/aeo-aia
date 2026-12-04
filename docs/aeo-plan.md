@@ -1139,3 +1139,11 @@ Owner agreed to four changes; applied to the posts the Webflow agent created or 
 - **What:** `aeo_engines.samples` for perplexity set from 3 to 1. ChatGPT and Gemini stay at 3; Google stays at 4 searches.
 - **Cost:** Perplexity goes from about $2.11 to about $0.70 a run. A run is now about $3.64 (ChatGPT $0.72, Gemini $0.86, Perplexity $0.70, Google $1.36), about $32 a month at two runs a week.
 - **Effect on the numbers:** Perplexity's rate is now based on 120 answers a run, not 360, so its likely range is wider. First run: 7 Dec 2026.
+
+## 4 Dec 2026: "Raise ranking" tasks for Google keywords
+
+- Problem: some Google keywords with a gap showed "No recommendation was produced". Cause: our page already had everything the cited pages have, so the builder had nothing to add.
+- Change: `scripts/recs/build.py` now makes one Website task of kind "Raise ranking" per such page (key `W-RANK-…`). It lists up to 5 of our own blog pages (related topic, with Google visits, not already linking) to link from. `scripts/recs/ours.py` now records each page's internal links for this.
+- Basis: over the runs of 17 Nov to 3 Dec, Google's AI Overview linked to us in 67% of searches at rank 1 to 3, 47% at rank 4 to 10, 9% when unranked.
+- Result: 26 tasks covering 44 keywords (11 High, 4 Medium, 11 Low). These are for a person; the Webflow agent skips them (`ours.mode = 'rank'`).
+- Panel text: keywords Google already links to in at least half the searches now say "Google already links to us here in most searches. Nothing to do."
