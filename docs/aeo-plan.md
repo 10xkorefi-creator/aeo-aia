@@ -1147,3 +1147,9 @@ Owner agreed to four changes; applied to the posts the Webflow agent created or 
 - Basis: over the runs of 17 Nov to 3 Dec, Google's AI Overview linked to us in 67% of searches at rank 1 to 3, 47% at rank 4 to 10, 9% when unranked.
 - Result: 26 tasks covering 39 keywords (11 High, 4 Medium, 11 Low). These are for a person; the Webflow agent skips them (`ours.mode = 'rank'`).
 - Panel text: keywords Google already links to in at least half the searches now say "Google already links to us here in most searches. Nothing to do."
+
+## 4 Dec 2026: YouTube counted as a whole on Google keywords
+
+- Problem: a YouTube task was made only when one single video was cited in at least half of a keyword's searches. Google often rotates between videos, so keywords with YouTube in most searches got no task.
+- Change (`scripts/recs/build.py`, `cell()`): on Google, if no YouTube video passes the per-video rule, the two most-cited YouTube videos for the keyword are still counted as sources.
+- Result: YouTube tasks went from 37 to 47. No other task type changed.

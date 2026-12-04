@@ -182,6 +182,9 @@ def cell(engine, q):
     need = 2 if n >= 2 else 1
     rows = sorted(cit.get((engine, q), {}).items(), key=lambda kv: (-len(kv[1]['caps']), kv[1]['pos']))
     strong = [(u, x) for u, x in rows if len(x['caps']) >= need and len(x['caps']) * 2 >= n]
+    if engine == 'google':      # YouTube counts as a whole: Google rotates between videos, so no single one may pass the rule above
+        yt = [(u, x) for u, x in rows if (u, x) not in strong and re.search(r'(^|\.)(youtube\.com|youtu\.be)$', dom(x['url']))]
+        if not any(re.search(r'(^|\.)(youtube\.com|youtu\.be)$', dom(x['url'])) for u, x in strong): strong += yt[:2]
     if engine == 'gemini' and len(strong) < 3: strong += [(u, x) for u, x in rows if (u, x) not in strong][:3 - len(strong)]
     srcs = []
     for u, x in strong:
