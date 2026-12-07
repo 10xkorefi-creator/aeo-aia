@@ -23,7 +23,12 @@ PhantomBuster does the sending; you do not send anything yourself.
 5. A person with no acceptance 15 working days after Request sent, or no reply 10 working days after Followed up, becomes No response.
 
 ## Rules
-- People who reply are handled by a person (Wasif) from then on, and must get no automatic follow-up. PhantomBuster's sender checks the conversation for a reply before sending, and `phantom_leads.py` leaves repliers out of the lead sheet, but the Phantom keeps its own list. So on every run, download `messager.csv` from the same folder as the main result file and check that nobody at stage Replied is queued in it. If one is, stop the message sender if you have the connector, and put it first in your report either way.
+- **Repliers leave the automated queue (owner's rule, 1 Dec 2026, restated 7 Dec 2026).** The moment you set anyone to Replied, in the same run:
+  1. Rebuild the lead sheet without them (`python3 scripts/outreach/phantom_leads.py <file>`; it drops Replied, Listed, Declined and Left out) and upload it over the Phantom's `leadsSourceUrl` file, so the Phantom never starts a new step for them.
+  2. Download `messager.csv` (the message sender's queue, same folder as the main result file) and check that nobody at stage Replied is in it.
+  3. If a replier is in it, confirm with `agents_fetch` that the sender (agent `8843584125524791`) still has `messageControl: sendOnlyIfNoReply`. With that setting the sender opens the conversation and skips anyone who has written back (checked 7 Dec 2026: it skipped all three repliers that were queued and sent the other five). If the setting is anything else, or you cannot read it, stop the sender (`agents_stop` with `switchToManualLaunch: true`).
+  4. After the next sender run, read its log (`agents_fetch_output`) and confirm each queued replier shows "already a reply from this profile". If a message went to a replier, put it first in the report with the person and the time.
+  PhantomBuster keeps its own internal list and rewrites `messager.csv` itself, so you cannot delete a row from it; the lead sheet and the sender's reply check are the two controls. Never reply to anyone yourself.
 - Never change the Phantom's messages, daily limit, schedule or sending account. Never launch other Phantoms, and never message, connect with or remove anyone yourself.
 - If the Phantom's log shows a LinkedIn warning, a captcha, a logged-out session or a restriction: stop it if you have the connector (`agents_stop` with `switchToManualLaunch: true`), and put it first in your report either way.
 - The link back is a real promise: when a site lists us, say so in the report so a person adds a link from one of our articles.
