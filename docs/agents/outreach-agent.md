@@ -63,3 +63,9 @@ Requests sent so far, acceptances, first messages, follow-ups, replies (task, pe
 ## Sites handled by the owner
 
 - **rankite.com** (since 2 Dec 2026): the owner handles every rankite.com task by hand. Send no request, message or follow-up for it, and do not change its stage. `phantom_leads.py` skips the site.
+
+## Priority by Domain Rating (owner, 8 Dec 2026)
+
+- For now, only sites with Ahrefs Domain Rating 50 or more get a new connection request. The rating is `contact.dr` on the task.
+- `phantom_leads.py` enforces it: a person still at "Message drafted" on a site under 50 is held out of the lead sheet. Anyone already past that stage stays in, whatever the rating, so a started sequence is not cut off.
+- Do not add people from sites under 50 by hand. The owner lifts the limit, not the agent.
