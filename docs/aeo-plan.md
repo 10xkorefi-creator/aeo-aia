@@ -1180,3 +1180,9 @@ Owner agreed to four changes; applied to the posts the Webflow agent created or 
 - 4 tasks reuse the person already on another task for the same site (no second message): elitemindz.co, itechguides.com, lilachbullock.com, finodeal.com (Replied, owner handles).
 - Still without a person: 38 tasks, all small affiliate or directory sites with nobody listed in Apollo.
 - Not done: the PhantomBuster lead sheet was not re-uploaded. The 7 new people get a connection request only when the sheet is next rebuilt and uploaded.
+
+## 8 Dec 2026: Domain Rating on every outreach site
+
+- Added Ahrefs Domain Rating (free lookup, no units) for all 77 shortlisted outreach sites. Stored on each outreach task as `contact.dr` with `contact.dr_checked`; shown as the first row of "Outreach contact" on the dashboard.
+- Spread: 14 sites at DR 50 or more, 12 at 30 to 49, 21 at 10 to 29, 30 below 10 (10 of them at 0).
+- DR is a snapshot from 8 Dec; nothing refreshes it yet.
