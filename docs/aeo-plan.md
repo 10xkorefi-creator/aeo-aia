@@ -1194,3 +1194,10 @@ Owner agreed to four changes; applied to the posts the Webflow agent created or 
 - Lead sheet rebuilt and uploaded: 32 people. Added softwareconnect.com (67), inventiva.co.in (66), startupstash.com (66). Held: scryai.com (46), getclustr.ai (28), startupcfo.ai (13), dizilus.com (0).
 - State of the 15: 10 already in a sequence, 3 newly queued, 1 replied (outrightcrm.com, owner handles). hackceleration.com (57) has no LinkedIn person.
 - Rule added to `docs/agents/outreach-agent.md`.
+
+## 8 Dec 2026: data on the 40 most-cited YouTube videos
+
+- Pulled for the 40 videos Google AI Overviews cite most (10 runs): views, likes, length, date, description, channel size (free, through the owner's YouTube connection on treg) and transcripts (ScrapeCreators through treg, $0.07; 39 of 40 had one). Metadata saved in `data/video/cited_videos_2026-12-08.json`; transcripts are not in the repo.
+- Findings: median 3,565 views; 22 of 40 under 5,000 views and 11 under 1,000. 16 channels under 10,000 subscribers, 8 under 2,000. 20 published in 2026, 14 in 2025. Length is spread: 6 under 2 minutes, 11 at 2 to 10, 14 at 10 to 25, 9 over 25. 27 have a description over 1,000 characters; 12 have chapters. None names AI Accountant (one description lists an "AI Accountant Pro", not confirmed as us).
+- The most-cited video is a 20-second Short with 1,766 views and no transcript, so Google is citing it on title and description.
+- Proposed grouping of the 47 video tasks into 8 videos (one task, manufacturing accounting software, left alone): AI in Tally (6), purchase bills into Tally (7), bank and card statements into Tally (5), AI tools for CAs (6), accounting automation explained (8), invoice OCR (5), accounts payable and reconciliation (6), owner's view of Tally (3). Not yet approved by the owner.
