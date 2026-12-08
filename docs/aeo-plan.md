@@ -1184,5 +1184,5 @@ Owner agreed to four changes; applied to the posts the Webflow agent created or 
 ## 8 Dec 2026: Domain Rating on every outreach site
 
 - Added Ahrefs Domain Rating (free lookup, no units) for all 77 shortlisted outreach sites. Stored on each outreach task as `contact.dr` with `contact.dr_checked`; shown as the first row of "Outreach contact" on the dashboard.
-- Spread: 14 sites at DR 50 or more, 12 at 30 to 49, 21 at 10 to 29, 30 below 10 (10 of them at 0).
+- Spread: 15 sites at DR 50 or more, 9 at 30 to 49, 21 at 10 to 29, 32 below 10 (10 of them at 0).
 - DR is a snapshot from 8 Dec; nothing refreshes it yet.
