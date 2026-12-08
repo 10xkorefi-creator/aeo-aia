@@ -1192,5 +1192,5 @@ Owner agreed to four changes; applied to the posts the Webflow agent created or 
 - Owner's decision: prioritise sites with Domain Rating 50 or more. 15 of the 77 shortlisted sites qualify.
 - `scripts/outreach/phantom_leads.py`: a person not yet sent a request is held out of the lead sheet when the site is under 50; rows are ordered by rating. People already in a sequence are not removed.
 - Lead sheet rebuilt and uploaded: 32 people. Added softwareconnect.com (67), inventiva.co.in (66), startupstash.com (66). Held: scryai.com (46), getclustr.ai (28), startupcfo.ai (13), dizilus.com (0).
-- State of the 15: 11 already in a sequence, 3 newly queued, 1 replied (outrightcrm.com, owner handles). hackceleration.com (57) has no LinkedIn person.
+- State of the 15: 10 already in a sequence, 3 newly queued, 1 replied (outrightcrm.com, owner handles). hackceleration.com (57) has no LinkedIn person.
 - Rule added to `docs/agents/outreach-agent.md`.
