@@ -1,0 +1,423 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Bank statement to Tally</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#000;width:1920px;height:1080px;overflow:hidden}
+#stage{position:relative;width:1920px;height:1080px;overflow:hidden;font-family:"Inter",sans-serif;letter-spacing:-0.02em;color:#000;-webkit-font-smoothing:antialiased}
+.scene{position:absolute;inset:0;opacity:0}
+.dark{background:#000;color:#fff}
+.dark .glow{position:absolute;inset:0;background:radial-gradient(circle at 79% 48%, rgba(49,77,208,.34), rgba(49,77,208,0) 46%)}
+.light{background:linear-gradient(180deg,#ffffff 0%,#f2f2f2 100%)}
+.d{font-family:"Inter Display","Inter",sans-serif;letter-spacing:-0.04em;font-weight:700;line-height:1.04}
+.lock{position:absolute;left:72px;top:42px;display:flex;align-items:center;gap:14px;font-weight:700;font-size:27px;letter-spacing:-0.04em}
+.lock img{height:44px;width:44px;display:block}
+.topic{position:absolute;right:72px;top:48px;font-size:22px;color:#666;font-weight:500}
+.dark .topic{color:rgba(255,255,255,.55)}
+
+/* S1 */
+#s1 .col{position:absolute;left:120px;top:250px;width:1120px}
+#s1 .h{font-size:92px;position:absolute;left:0;top:0;white-space:nowrap}
+#s1 .h .l{display:block}
+#s1 .dim{color:rgba(255,255,255,.5)}
+#s1 .sqwrap{position:absolute;left:0;top:372px;width:820px}
+#s1 .sqs{display:flex;gap:8px}
+#s1 .sq{width:26px;height:26px;border-radius:6px;border:1.5px solid rgba(255,255,255,.3);position:relative;overflow:hidden}
+#s1 .sq i{position:absolute;inset:0;background:#fff;opacity:0}
+#s1 .sq b{position:absolute;inset:0;background:#314DD0;opacity:0}
+#s1 .sq svg{position:absolute;inset:3px;opacity:0}
+#s1 .meta{display:flex;justify-content:space-between;margin-top:20px;font-size:26px;font-weight:500;color:rgba(255,255,255,.6);width:808px;position:relative;height:34px}
+#s1 .meta span{position:absolute;top:0}
+#s1 .meta .r{right:0}
+#s1 .check{position:absolute;left:0;top:500px;font-size:44px;font-weight:500;display:flex;align-items:center;gap:18px;letter-spacing:-0.035em}
+#s1 .check .tick{width:44px;height:44px;border-radius:50%;background:#314DD0;display:flex;align-items:center;justify-content:center}
+.ul{display:inline-block;position:relative}
+.ul::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:8px;border-radius:4px;background:#314DD0;transform-origin:0 50%;transform:scaleX(var(--u,0))}
+
+/* S2 */
+#s2 .title{position:absolute;left:72px;top:128px;font-size:64px}
+#s2 .cards{position:absolute;left:72px;top:236px;display:flex;gap:28px}
+.card{width:560px;height:416px;background:#fff;border-radius:26px;border:1.5px solid #e3e3e3;box-shadow:0 18px 50px rgba(0,0,0,.07);padding:34px 36px;position:relative}
+.card .ring{position:absolute;inset:-2px;border-radius:27px;border:3px solid #314DD0;opacity:0;box-shadow:0 24px 70px rgba(49,77,208,.22)}
+.card .n{font-size:22px;font-weight:700;color:#666}
+.card .t{font-size:40px;margin-top:164px}
+.card .p{font-size:24px;line-height:1.34;color:#666;margin-top:12px;letter-spacing:-0.02em}
+.mini{position:absolute;left:36px;right:36px;top:78px;height:136px;display:flex;flex-direction:column;gap:12px}
+.mini .r{display:flex;gap:14px;align-items:center;height:25px}
+.mini .a{height:12px;border-radius:6px;background:#cfcfcf}
+.mini .b{margin-left:auto;width:170px;height:25px;border-radius:7px;border:1.5px dashed #c4c4c4;position:relative;overflow:hidden}
+.mini .b i{position:absolute;inset:0;background:#111;border-radius:6px;transform-origin:0 50%}
+.mini .b.acc i{background:#314DD0}
+.mini .faint .a{background:#ececec}.mini .faint .b{border-color:#e6e6e6}
+
+/* steps */
+#steps .progress{position:absolute;left:1496px;top:92px;width:352px;display:flex;gap:8px}
+#steps .progress div{flex:1;height:5px;border-radius:3px;background:#dcdcdc;overflow:hidden}
+#steps .progress i{display:block;height:100%;background:#000;transform-origin:0 50%;transform:scaleX(0)}
+.win{position:absolute;left:72px;top:128px;width:1376px;height:774px;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.09),0 30px 80px rgba(0,0,0,.14);opacity:0}
+.inner{position:absolute;left:0;top:0;width:1600px;height:900px;transform-origin:0 0;will-change:transform}
+.inner img.shot{position:absolute;left:0;top:0;width:1600px;height:900px;display:block}
+.over{position:absolute;inset:0}
+.hl{position:absolute;border:3px solid #314DD0;border-radius:9px;box-shadow:0 0 0 5px rgba(49,77,208,.16);opacity:0}
+.hl.dim{box-shadow:0 0 0 4000px rgba(8,10,22,.42)}
+.hl.round{border-radius:50%}
+.hl.soft{border-width:2.5px;background:rgba(49,77,208,.07)}
+.cur{position:absolute;left:0;top:0;width:30px;height:30px;opacity:0;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
+.rip{position:absolute;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;border:3px solid #314DD0;background:rgba(49,77,208,.18);opacity:0}
+.mask{position:absolute;background:#fff;opacity:0}
+.scan{position:absolute;left:200px;width:1400px;height:90px;top:0;background:linear-gradient(180deg,rgba(49,77,208,0),rgba(49,77,208,.16) 70%,rgba(49,77,208,.5) 98%,rgba(49,77,208,0));opacity:0}
+.chip{position:absolute;left:0;top:0;background:#fff;border:1.5px solid #d9d9d9;border-radius:12px;box-shadow:0 14px 34px rgba(0,0,0,.2);padding:12px 18px 12px 14px;display:flex;align-items:center;gap:12px;font-size:17px;font-weight:600;opacity:0;white-space:nowrap;letter-spacing:-0.01em}
+.chip .ic{width:30px;height:36px;border-radius:5px;background:#1f7a44;color:#fff;font-size:11px;font-weight:700;display:flex;align-items:flex-end;justify-content:center;padding-bottom:4px;letter-spacing:0}
+.scrim{position:absolute;inset:0;background:rgba(0,0,0,.8);opacity:0;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff}
+.scrim .d{font-size:76px;line-height:1.08}
+.rail{position:absolute;left:1496px;top:132px;width:372px;opacity:0}
+.rail .lab{font-size:19px;font-weight:700;color:#666;letter-spacing:.06em}
+.rail .ttl{font-size:46px;margin-top:10px;line-height:1.04}
+.rail ul{list-style:none;margin-top:30px}
+.rail li{font-size:23px;line-height:1.28;font-weight:500;padding:13px 0 13px 34px;position:relative;border-top:1px solid #dedede;letter-spacing:-0.025em}
+.rail li::before{content:"";position:absolute;left:2px;top:22px;width:14px;height:14px;border-radius:50%;background:#000}
+.rail li small{display:block;font-size:19px;color:#666;font-weight:400;margin-top:3px;letter-spacing:-0.015em}
+.stats{display:flex;gap:26px;margin-top:26px}
+.stat .num{font-size:84px;line-height:1}
+.stat .cap{font-size:19px;color:#666;line-height:1.25;margin-top:4px;font-weight:500}
+.badges{display:flex;gap:8px;margin-top:10px}
+.badge{font-size:18px;font-weight:700;border:1.5px solid #000;border-radius:8px;padding:5px 12px;letter-spacing:0;display:inline-block}
+
+/* diagram */
+.diag{position:absolute;inset:0;background:#fff;opacity:0}
+.node{position:absolute;top:236px;width:310px;height:180px;border-radius:22px;border:1.5px solid #dcdcdc;background:#fff;box-shadow:0 14px 40px rgba(0,0,0,.07);padding:26px 28px;opacity:0}
+.node .ring{position:absolute;inset:-2px;border-radius:23px;border:3px solid #314DD0;opacity:0}
+.node .k{font-size:17px;font-weight:700;color:#666;letter-spacing:.05em}
+.node .v{font-size:31px;margin-top:12px;display:flex;align-items:center;gap:10px;white-space:nowrap}
+.node .v img{width:32px;height:32px}
+.node .s{font-size:21px;color:#666;margin-top:8px;font-weight:500}
+.line{position:absolute;top:325px;height:3px;background:#000;transform-origin:0 50%;transform:scaleX(0)}
+.line::after{content:"";position:absolute;right:-2px;top:-6px;border-left:11px solid #000;border-top:7.5px solid transparent;border-bottom:7.5px solid transparent}
+.vch{position:absolute;left:0;top:0;font-size:19px;font-weight:700;background:#000;color:#fff;border-radius:9px;padding:8px 13px;opacity:0;white-space:nowrap}
+.diag .dh{position:absolute;left:0;right:0;top:118px;text-align:center;font-size:25px;color:#666;font-weight:500}
+.diag .stay{position:absolute;left:0;right:0;top:592px;text-align:center;font-size:62px;opacity:0}
+
+/* S7 */
+#s7 .col{position:absolute;left:120px;top:0;width:1160px;height:1080px}
+#s7 .flow{position:absolute;left:0;top:452px;display:flex;align-items:center;gap:22px;font-size:66px;white-space:nowrap;transform-origin:0 50%}
+#s7 .flow span{opacity:0;display:inline-block}
+#s7 .flow .ar{color:rgba(255,255,255,.4);font-weight:400;font-size:50px}
+#s7 .q{position:absolute;left:0;top:356px;font-size:42px;font-weight:500;color:rgba(255,255,255,.62);opacity:0;letter-spacing:-0.03em}
+#s7 .try{position:absolute;left:0;top:424px;font-size:96px;opacity:0;white-space:nowrap}
+#s7 .url{position:absolute;left:0;top:640px;display:flex;align-items:center;gap:24px;font-size:60px;opacity:0}
+#s7 .url img{width:76px;height:76px}
+
+/* presenter + captions */
+#pres{z-index:20;position:absolute;left:0;top:0;border-radius:50%;overflow:hidden;box-shadow:0 0 0 5px #fff,0 26px 60px rgba(0,0,0,.28);background:#888;opacity:0}
+#pres img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;transform:scale(1.16);transform-origin:50% 30%}
+#cap{z-index:21;position:absolute;left:72px;top:944px;width:1400px;height:60px;font-size:35px;font-weight:500;letter-spacing:-0.03em;white-space:nowrap}
+#cap .c{position:absolute;left:0;top:0;display:none}
+#cap .c.on{display:block}
+#cap .w{color:#a6a6a6}
+#cap .w.s{color:#000}
+#cap.dk .w{color:rgba(255,255,255,.42)}
+#cap.dk .w.s{color:#fff}
+#fade{z-index:30;position:absolute;inset:0;background:#000;opacity:1;pointer-events:none}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- S1 hook -->
+<div class="scene dark" id="s1">
+  <div class="glow"></div>
+  <div class="lock"><img src="logo/ai-accountant-a-star-white.svg"><span>AI Accountant</span></div>
+  <div class="topic">Bank statement to Tally</div>
+  <div class="col">
+    <div class="h d" id="h1a"><span class="l dim" id="h1a1">A bank statement into Tally,</span><span class="l" id="h1a2">one voucher at a time.</span></div>
+    <div class="h d" id="h1b"><span class="l" id="h1b1">A full month of bank entries,</span><span class="l" id="h1b2">in Tally <span class="ul" id="h1u">in minutes.</span></span></div>
+    <div class="sqwrap" id="sqwrap">
+      <div class="sqs" id="sqs"></div>
+      <div class="meta"><span id="vlab">Voucher 1 of 24</span><span class="r" id="mA">By hand: this can take hours</span><span class="r" id="mB" style="color:#fff">Done in a few minutes</span></div>
+    </div>
+    <div class="check" id="chk"><div class="tick"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span>And you still check every entry yourself.</span></div>
+  </div>
+</div>
+
+<!-- S2 options -->
+<div class="scene light" id="s2">
+  <div class="lock"><img src="logo/ai-accountant-a-star.svg"><span>AI Accountant</span></div>
+  <div class="topic">Bank statement to Tally</div>
+  <div class="title d" id="s2t">Three ways to do it</div>
+  <div class="cards">
+    <div class="card" id="c1"><div class="ring"></div><div class="n">01</div>
+      <div class="mini"><div class="r"><div class="a" style="width:190px;background:#111"></div><div class="b"><i></i></div></div><div class="r faint"><div class="a" style="width:230px"></div><div class="b"></div></div><div class="r faint"><div class="a" style="width:160px"></div><div class="b"></div></div><div class="r faint"><div class="a" style="width:210px"></div><div class="b"></div></div></div>
+      <div class="t d">Type it by hand</div><div class="p">Every payment and receipt, entered as a voucher, one at a time.</div></div>
+    <div class="card" id="c2"><div class="ring"></div><div class="n">02</div>
+      <div class="mini"><div class="r"><div class="a" style="width:190px"></div><div class="b"></div></div><div class="r"><div class="a" style="width:230px"></div><div class="b"></div></div><div class="r"><div class="a" style="width:160px"></div><div class="b"></div></div><div class="r"><div class="a" style="width:210px"></div><div class="b"></div></div></div>
+      <div class="t d">Import in TallyPrime</div><div class="p">The bank statement import brings the lines in. You apply the ledgers yourself.</div></div>
+    <div class="card" id="c3"><div class="ring"></div><div class="n">03</div>
+      <div class="mini"><div class="r"><div class="a" style="width:190px"></div><div class="b acc"><i></i></div></div><div class="r"><div class="a" style="width:230px"></div><div class="b acc"><i></i></div></div><div class="r"><div class="a" style="width:160px"></div><div class="b acc"><i></i></div></div><div class="r"><div class="a" style="width:210px"></div><div class="b acc"><i></i></div></div></div>
+      <div class="t d">AI Accountant</div><div class="p">Reads the statement and suggests the ledger for each line. You review and approve.</div></div>
+  </div>
+</div>
+
+<!-- Steps -->
+<div class="scene light" id="steps">
+  <div class="lock"><img src="logo/ai-accountant-a-star.svg"><span>AI Accountant</span></div>
+  <div class="topic" style="right:auto;left:1496px;top:46px">Bank statement to Tally</div>
+  <div class="progress"><div><i id="pg0"></i></div><div><i id="pg1"></i></div><div><i id="pg2"></i></div><div><i id="pg3"></i></div></div>
+  <div id="wins"></div>
+  <div class="rail" id="r3"><div class="lab">STEP 1 OF 4</div><div class="ttl d">Upload the statement</div><ul>
+    <li>Pick the bank ledger from your Tally</li><li>Account type: Bank or Credit Card</li><li>Drop in the statement<div class="badges"><span class="badge">PDF</span><span class="badge">Excel</span><span class="badge">CSV</span></div></li><li>PDF from net banking, not a scan</li></ul></div>
+  <div class="rail" id="r4"><div class="lab">STEP 2 OF 4</div><div class="ttl d">AI suggests the ledgers</div>
+    <div class="stats"><div class="stat" id="st1"><div class="num d" id="n24">0</div><div class="cap">transactions<br>in the statement</div></div><div class="stat" id="st2"><div class="num d" id="n21">0</div><div class="cap">ledgers filled<br>by AI</div></div></div>
+    <ul style="margin-top:22px"><li>Type and ledger on every line</li><li>Matched to your Tally ledgers</li><li>Not sure? It stays blank</li></ul></div>
+  <div class="rail" id="r5"><div class="lab">STEP 3 OF 4</div><div class="ttl d">Review and approve</div><ul>
+    <li>Add the voucher number</li><li>Party payment? Add the bill reference</li><li>Mark the entry as accounting ready</li></ul></div>
+  <div class="rail" id="r6"><div class="lab">STEP 4 OF 4</div><div class="ttl d">Sync to Tally</div><ul>
+    <li>Open All Transactions</li><li>Select the entries and click Sync</li><li>Posted as Payment, Receipt and Contra vouchers</li><li>Through the Tally connector</li></ul></div>
+</div>
+
+<!-- S7 outro -->
+<div class="scene dark" id="s7">
+  <div class="glow"></div>
+  <div class="lock"><img src="logo/ai-accountant-a-star-white.svg"><span>AI Accountant</span></div>
+  <div class="topic">Bank statement to Tally</div>
+  <div class="col">
+    <div class="flow d" id="flow"><span>Upload</span><span class="ar">→</span><span>Review</span><span class="ar">→</span><span>Approve</span><span class="ar">→</span><span>Sync</span></div>
+    <div class="q" id="q7">Still typing bank entries into Tally?</div>
+    <div class="try d" id="try7">Try it with one statement.</div>
+    <div class="url d" id="url7"><img src="logo/ai-accountant-a-star-white.svg"><span>aiaccountant.com</span></div>
+  </div>
+</div>
+
+<div id="pres"><img id="pA"><img id="pB" style="opacity:0"></div>
+<div id="cap"></div>
+<div id="fade"></div>
+</div>
+
+<script src="node_modules/gsap/dist/gsap.min.js"></script>
+<script src="data.js"></script>
+<script>
+const ST=[0.6,13.14,31.35,50.76,74.59,86.17,99.84], DUR=[12.04,17.71,18.91,23.33,11.08,13.17,10.92], GAP=0.5, END=113.3;
+const WW=1376, WH=774, BASE=0.86;
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+gsap.ticker.lagSmoothing(0);
+const tl=gsap.timeline({paused:true});
+const upd=[];
+function mk(tag,cls,parent,html){const e=document.createElement(tag); if(cls)e.className=cls; if(html!=null)e.innerHTML=html; parent.appendChild(e); return e;}
+function W(k,word,nth=0){const ws=VO[k-1].words.filter(w=>w[0].toLowerCase().replace(/[.,:?!]/g,'')===word.toLowerCase()); return ST[k-1]+ws[nth][1];}
+function show(e,t,o={}){gsap.set(e,{opacity:0,y:o.y??26,x:o.x??0,scale:o.scale??1}); tl.to(e,{opacity:o.to??1,y:0,x:0,scale:1,duration:o.dur??.65,ease:o.ease||'power3.out'},t);}
+function hide(e,t,o={}){tl.to(e,{opacity:0,y:o.y??0,duration:o.dur??.3,ease:'power2.in'},t);}
+
+/* ---------- scene visibility ---------- */
+const scenes=[['#s1',0],['#s2',1],['#steps',2],['#s7',6]];
+scenes.forEach(([id,k],i)=>{const e=$(id); e.style.zIndex=i+1;
+  if(i===0) gsap.set(e,{opacity:1}); else tl.to(e,{opacity:1,duration:.4,ease:'power2.inOut'},ST[k]-.42);
+  if(i<scenes.length-1) tl.set(e,{opacity:0},ST[scenes[i+1][1]]+.02);});
+tl.to('#fade',{opacity:0,duration:.6,ease:'power2.out'},0);
+tl.to('#fade',{opacity:1,duration:.45,ease:'power2.in'},END-.45);
+
+/* ---------- presenter bubble ---------- */
+const P={cx:1510,cy:520,d:450,o:0}, pres=$('#pres');
+upd.push(()=>{pres.style.width=pres.style.height=P.d+'px'; pres.style.transform=`translate(${P.cx-P.d/2}px,${P.cy-P.d/2}px)`; pres.style.opacity=P.o;});
+tl.to(P,{o:1,duration:.6,ease:'power2.out'},.1);
+tl.to(P,{cx:1680,cy:866,d:300,duration:.8,ease:'power3.inOut'},ST[1]-.55);
+tl.to(P,{cx:1510,cy:520,d:450,duration:.8,ease:'power3.inOut'},ST[6]-.55);
+tl.to(P,{o:0,d:410,duration:.5,ease:'power2.in'},ST[6]+DUR[6]+.25);
+
+/* ---------- S1 ---------- */
+(()=>{const T=ST[0], at=x=>T+x;
+  const sqs=$('#sqs'); for(let i=0;i<24;i++) mk('div','sq',sqs,'<i></i><b></b><svg viewBox="0 0 20 20"><path d="M4 10.5l4 4L16 6" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+  const sq=$$('#s1 .sq');
+  show('#s1 .lock',.25,{y:-14}); show('#s1 .topic',.35,{y:-14});
+  show('#h1a1',at(0),{y:30}); show('#h1a2',at(2.2),{y:30});
+  show('#sqwrap',at(2.2),{y:20}); gsap.set('#mA',{opacity:0}); gsap.set('#mB',{opacity:0});
+  const N={n:1};
+  [[2.4,0],[3.3,1],[4.25,2]].forEach(([t,i])=>{tl.to(sq[i].querySelector('i'),{opacity:1,duration:.3},at(t)); tl.set(N,{n:i+1},at(t));});
+  tl.to('#mA',{opacity:1,duration:.4},at(3.76));
+  // phase B
+  hide('#h1a',at(5.15),{y:-24,dur:.35}); gsap.set('#h1b1',{opacity:0,y:30}); gsap.set('#h1b2',{opacity:0,y:30});
+  tl.to('#h1b1',{opacity:1,y:0,duration:.6,ease:'power3.out'},at(5.4)); tl.to('#h1b2',{opacity:1,y:0,duration:.6,ease:'power3.out'},at(7.55));
+  const U={u:0}; upd.push(()=>$('#h1u').style.setProperty('--u',U.u)); tl.to(U,{u:1,duration:.6,ease:'power3.out'},at(8.5));
+  tl.to('#mA',{opacity:0,duration:.25},at(8.2)); tl.to('#mB',{opacity:1,duration:.35},at(8.9));
+  sq.forEach((s,i)=>{tl.to(s.querySelector('b'),{opacity:1,duration:.18},at(8.3+i*.034)); tl.set(s,{borderColor:'#314DD0'},at(8.3+i*.034));});
+  tl.to(N,{n:24,duration:.8,ease:'none'},at(8.3));
+  upd.push(()=>{$('#vlab').textContent='Voucher '+Math.max(1,Math.round(N.n))+' of 24';});
+  // phase C
+  sq.forEach((s,i)=>tl.to(s.querySelector('svg'),{opacity:1,duration:.15},at(9.7+i*.055)));
+  show('#chk',at(9.55),{y:20});
+})();
+
+/* ---------- S2 ---------- */
+(()=>{const T=ST[1], at=x=>T+x;
+  show('#s2t',at(-.3),{y:26});
+  const tm=[2.0,5.52,11.12];
+  ['#c1','#c2','#c3'].forEach((c,i)=>{show(c,at(tm[i]-.1),{y:44,dur:.75});});
+  gsap.set('#c1 .b i',{scaleX:0}); tl.to('#c1 .b i',{scaleX:1,duration:1.6,ease:'none'},at(2.8));
+  gsap.set('#c3 .b i',{scaleX:0}); tl.to('#c3 .b i',{scaleX:1,duration:.4,ease:'power2.out',stagger:.16},at(14.2));
+  tl.to(['#c1','#c2'],{opacity:.32,duration:.5},at(16.45));
+  tl.to('#c3 .ring',{opacity:1,duration:.4},at(16.45)); tl.to('#c3',{scale:1.035,duration:.6,ease:'power3.out'},at(16.45));
+})();
+
+/* ---------- window helpers ---------- */
+const CUR='<svg viewBox="0 0 30 30" width="30" height="30"><path d="M5 3l0 21 5.6-5.2 3.7 8.2 3.5-1.6-3.6-8 7.6-.4z" fill="#000" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></svg>';
+function makeWin(first){
+  const win=mk('div','win',$('#wins')), inner=mk('div','inner',win), shots=mk('div','',inner), over=mk('div','over',inner);
+  const cam={z:1,fx:800,fy:450};
+  const apply=()=>{const s=BASE*cam.z; let tx=WW/2-cam.fx*s, ty=WH/2-cam.fy*s; tx=Math.min(0,Math.max(WW-1600*s,tx)); ty=Math.min(0,Math.max(WH-900*s,ty)); inner.style.transform=`translate(${tx}px,${ty}px) scale(${s})`;};
+  upd.push(apply);
+  const w={win,inner,shots,over,cam,
+    shot(name,t,dur=.28){const im=mk('img','shot',shots); im.src='shots/'+name+'.png'; if(t==null) return im; gsap.set(im,{opacity:0}); tl.to(im,{opacity:1,duration:dur,ease:'power1.inOut'},t); return im;},
+    to(t,z,fx,fy,dur=.9){tl.to(cam,{z,fx,fy,duration:dur,ease:'power3.inOut'},t);},
+    hl(box,t0,t1,o={}){const [x,y,bw,bh]=box,p=o.pad??6; const d=mk('div','hl'+(o.dim?' dim':'')+(o.round?' round':'')+(o.soft?' soft':''),over); Object.assign(d.style,{left:(x-p)+'px',top:(y-p)+'px',width:(bw+2*p)+'px',height:(bh+2*p)+'px'}); gsap.set(d,{scale:1.05}); tl.to(d,{opacity:1,scale:1,duration:.35,ease:'power3.out'},t0); tl.to(d,{opacity:0,duration:.25},t1); return d;},
+    cursor(x,y){const c=mk('div','cur',over,CUR); gsap.set(c,{x,y}); w.c=c; return c;},
+    move(t,x,y,dur=.6){tl.to(w.c,{x,y,duration:dur,ease:'power2.inOut'},t);},
+    click(t,x,y){const r=mk('div','rip',over); Object.assign(r.style,{left:x+'px',top:y+'px'}); gsap.set(r,{scale:.2}); tl.to(r,{opacity:1,duration:.06},t); tl.to(r,{scale:1.5,opacity:0,duration:.5,ease:'power2.out'},t+.06);},
+  };
+  w.shot(first,null);
+  return w;
+}
+function railIn(id,k,times){const T=ST[k]; const r=$(id); tl.to(r,{opacity:1,duration:.4},T-.3); if(k<5) tl.to(r,{opacity:0,duration:.25},ST[k+1]-.42);
+  gsap.set(id+' .lab',{opacity:0,x:16}); gsap.set(id+' .ttl',{opacity:0,x:16});
+  tl.to(id+' .lab',{opacity:1,x:0,duration:.5,ease:'power3.out'},T-.2); tl.to(id+' .ttl',{opacity:1,x:0,duration:.55,ease:'power3.out'},T-.1);
+  $$(id+' li').forEach((li,i)=>{gsap.set(li,{opacity:0,x:16}); tl.to(li,{opacity:1,x:0,duration:.5,ease:'power3.out'},T+times[i]);});}
+function winIn(w,k){const T=ST[k]; gsap.set(w.win,{y:k===2?30:0,scale:k===2?1:1}); tl.to(w.win,{opacity:1,y:0,duration:.45,ease:'power2.out'},T-.4); if(k<5) tl.set(w.win,{opacity:0},ST[k+1]+.05);}
+[0,1,2,3].forEach(i=>tl.to('#pg'+i,{scaleX:1,duration:DUR[i+2]+(i<3?GAP:0),ease:'none'},ST[i+2]));
+
+/* ---------- S3 upload ---------- */
+(()=>{const k=2,T=ST[k],at=x=>T+x; const w=makeWin('h1_bank_list'); winIn(w,k);
+  railIn('#r3',k,[4.0,6.08,9.44,14.64]);
+  $$('#r3 .badge').forEach((b,i)=>{gsap.set(b,{opacity:0,scale:.7}); tl.to(b,{opacity:1,scale:1,duration:.35,ease:'back.out(2)'},at([11.84,12.72,13.44][i]));});
+  w.cursor(640,520); tl.to(w.c,{opacity:1,duration:.2},at(.5));
+  w.move(at(.7),96,300,.6); w.hl([8,278,183,40],at(1.3),at(2.1),{pad:2});
+  w.move(at(2.1),1440,86,.65); w.hl([1349,66,185,36],at(2.5),at(3.0)); w.click(at(2.85),1441,84);
+  const mask=mk('div','mask',w.over); Object.assign(mask.style,{left:'812px',top:'652px',width:'784px',height:'92px'});
+  w.shot('h2_upload_done',at(3.0)); tl.set(mask,{opacity:1},at(3.0)); tl.to(w.c,{opacity:0,duration:.2},at(3.1));
+  w.to(at(3.3),1.5,1200,270,.9);
+  w.hl([825,169,240,36],at(4.0),at(5.95));
+  w.hl([1081,169,240,36],at(6.08),at(7.0));
+  w.shot('h3_upload_type',at(7.0),.2); w.hl([1086,214,278,80],at(7.15),at(8.45),{pad:3});
+  w.shot('h2_upload_done',at(8.5),.2); w.hl([1336,169,240,36],at(8.64),at(9.4));
+  // drop
+  w.to(at(9.3),1.34,1200,470,.8);
+  const chip=mk('div','chip',w.over,'<div class="ic">XLS</div>ICICI_Statement_Nov_2026.xlsx');
+  gsap.set(chip,{x:1290,y:560,rotation:-5,scale:1.05});
+  tl.to(chip,{opacity:1,duration:.2},at(9.55)); tl.to(chip,{x:1062,y:302,rotation:0,scale:1,duration:.8,ease:'power3.inOut'},at(9.6));
+  w.hl([825,230,751,205],at(9.9),at(10.9),{pad:0,soft:true});
+  tl.to(chip,{opacity:0,scale:.92,duration:.18},at(10.62));
+  tl.to(mask,{opacity:0,duration:.35},at(10.8)); w.hl([825,658,600,74],at(10.9),at(11.3),{pad:2,soft:true});
+  w.hl([1104,334,265,24],at(11.5),at(14.4),{pad:5});
+  w.to(at(14.3),1.62,1190,530,.8);
+  w.hl([862,512,716,42],at(14.9),at(18.75),{pad:4,soft:true});
+})();
+
+/* ---------- S4 AI suggests ---------- */
+(()=>{const k=3,T=ST[k],at=x=>T+x; const w=makeWin('f1_review'); winIn(w,k);
+  railIn('#r4',k,[4.16,16.04,19.12]);
+  const row=i=>249+45*i;
+  const scan=mk('div','scan',w.over); gsap.set(scan,{y:170}); tl.to(scan,{opacity:1,duration:.25},at(1.5)); tl.to(scan,{y:800,duration:2.2,ease:'power1.inOut'},at(1.5)); tl.to(scan,{opacity:0,duration:.25},at(3.5));
+  w.to(at(3.7),1.3,1010,470,.8);
+  w.hl([884,212,240,688],at(4.16),at(5.2),{pad:0,soft:true});
+  w.hl([1124,212,280,688],at(5.28),at(7.2),{pad:0,soft:true});
+  // stats
+  gsap.set('#st1',{opacity:0,y:16}); gsap.set('#st2',{opacity:0,y:16});
+  const C={a:0,b:0}; upd.push(()=>{$('#n24').textContent=Math.round(C.a); $('#n21').textContent=Math.round(C.b);});
+  tl.to('#st1',{opacity:1,y:0,duration:.4},at(7.2)); tl.to(C,{a:24,duration:.8,ease:'power2.out'},at(7.36));
+  tl.to('#st2',{opacity:1,y:0,duration:.4},at(9.84)); tl.to(C,{b:21,duration:.8,ease:'power2.out'},at(10.0));
+  w.to(at(10.4),1.3,960,474,.7);
+  const band=i=>[404,row(i),1000,45];
+  w.hl(band(3),at(11.2),at(11.95),{pad:0,dim:true});
+  w.hl(band(4),at(12.0),at(12.82),{pad:0,dim:true});
+  w.hl(band(9),at(12.88),at(13.66),{pad:0,dim:true});
+  w.hl(band(6),at(13.72),at(14.8),{pad:0,dim:true});
+  [1,8,10].forEach((r,j)=>w.hl(band(r),at(14.88+j*.22),at(16.0),{pad:0,soft:true}));
+  w.hl([1124,212,280,688],at(16.1),at(18.9),{pad:0,soft:true});
+  w.to(at(18.7),2.0,1230,330,.9);
+  w.hl([1124,249,280,45],at(19.5),at(21.95),{pad:1});
+  w.shot('g2_ledger_search',at(22.0),.2);
+  w.shot('g3_ledger_set',at(22.95),.2);
+})();
+
+/* ---------- S5 review ---------- */
+(()=>{const k=4,T=ST[k],at=x=>T+x; const w=makeWin('g4_vouchers_filled'); winIn(w,k);
+  railIn('#r5',k,[2.08,3.6,6.04]);
+  w.cam.z=1.22; w.cam.fx=820; w.cam.fy=400;
+  w.to(at(1.6),1.5,840,400,.7);
+  w.hl([684,212,200,515],at(2.2),at(3.5),{pad:0,soft:true});
+  w.shot('f6_detail',at(3.6),.25); w.to(at(3.6),1.34,1200,560,.8);
+  w.hl([1083,352,244,42],at(4.0),at(4.7),{pad:3});
+  w.hl([828,658,520,72],at(4.72),at(5.95),{pad:2,soft:true});
+  w.shot('g5_hover_ready',at(6.04),.25); w.to(at(6.0),1.9,1420,400,.8);
+  w.cursor(1380,470); tl.to(w.c,{opacity:1,duration:.2},at(6.5)); w.move(at(6.55),1489,408,.55);
+  w.hl([1477,392,28,28],at(6.7),at(7.5),{pad:8,round:true});
+  w.click(at(7.3),1491,406);
+  w.shot('g6_toast',at(7.5),.2); tl.to(w.c,{opacity:0,duration:.2},at(7.6));
+  w.to(at(7.6),1.3,1250,620,.8);
+  const sc=mk('div','scrim',w.win,'<div class="d">Nothing goes to Tally<br>until <span class="ul" id="apu">you approve it.</span></div>');
+  tl.to(sc,{opacity:1,duration:.4},at(8.6));
+  gsap.set(sc.firstChild,{y:24,opacity:0}); tl.to(sc.firstChild,{y:0,opacity:1,duration:.6,ease:'power3.out'},at(8.72));
+  const U={u:0}; upd.push(()=>$('#apu').style.setProperty('--u',U.u)); tl.to(U,{u:1,duration:.5,ease:'power3.out'},at(10.24));
+})();
+
+/* ---------- S6 sync ---------- */
+(()=>{const k=5,T=ST[k],at=x=>T+x; const w=makeWin('g8_all_tx'); winIn(w,k);
+  railIn('#r6',k,[1.12,2.72,5.2,9.04]);
+  w.hl([362,110,107,24],at(1.2),at(2.6),{pad:7});
+  w.cursor(520,430); tl.to(w.c,{opacity:1,duration:.2},at(2.5)); w.move(at(2.6),236,222,.55);
+  w.click(at(3.2),239,225); w.shot('h4_all_selected',at(3.3),.2);
+  w.to(at(3.5),1.5,800,700,.8); w.move(at(3.7),820,842,.7);
+  w.hl([740,821,150,32],at(4.4),at(5.2),{pad:5}); w.click(at(4.85),815,837);
+  const dg=mk('div','diag',w.win,`
+    <div class="dh">Approved entries are posted to Tally as vouchers</div>
+    <div class="node" id="nA" style="left:96px"><div class="ring"></div><div class="k">FROM</div><div class="v d"><img src="logo/ai-accountant-a-star.svg">AI Accountant</div><div class="s">Approved entries</div></div>
+    <div class="node" id="nB" style="left:533px"><div class="ring"></div><div class="k">THROUGH</div><div class="v d">Tally connector</div><div class="s">On your computer</div></div>
+    <div class="node" id="nC" style="left:970px"><div class="ring"></div><div class="k">INTO</div><div class="v d">Tally</div><div class="s">Your books</div></div>
+    <div class="line" id="l1" style="left:416px;width:107px"></div><div class="line" id="l2" style="left:853px;width:107px"></div>
+    <div class="vch" id="v1">Payment</div><div class="vch" id="v2">Receipt</div><div class="vch" id="v3">Contra</div>
+    <div class="stay d">Your books stay in Tally.</div>`);
+  tl.to(dg,{opacity:1,duration:.35},at(5.15));
+  ['#nA','#nB','#nC'].forEach((n,i)=>show(n,at(5.3+i*.2),{y:24,dur:.55}));
+  tl.to('#l1',{scaleX:1,duration:.35,ease:'power2.out'},at(5.75)); tl.to('#l2',{scaleX:1,duration:.35,ease:'power2.out'},at(5.95));
+  [['#v1',6.64,0],['#v2',7.44,1],['#v3',8.08,2]].forEach(([v,t,i])=>{
+    gsap.set(v,{x:150,y:440}); tl.to(v,{opacity:1,duration:.15},at(t)); tl.to(v,{x:1000,y:440,duration:.75,ease:'power2.inOut'},at(t));
+    tl.to(v,{x:972+[0,108,208][i],y:444,duration:.3,ease:'power2.out'},at(t+.75));});
+  tl.to('#nB .ring',{opacity:1,duration:.3},at(9.04)); tl.to('#nB',{scale:1.04,duration:.4,ease:'power3.out'},at(9.04));
+  tl.to('#nB .ring',{opacity:0,duration:.3},at(11.2)); tl.to('#nB',{scale:1,duration:.4},at(11.2));
+  show('.diag .stay',at(11.4),{y:24});
+  tl.to('#nC .ring',{opacity:1,duration:.3},at(11.6));
+})();
+
+/* ---------- S7 ---------- */
+(()=>{const T=ST[6],at=x=>T+x; const sp=$$('#flow span');
+  const tm=[1.04,1.4,1.76,2.2,2.68,3.1,3.48];
+  sp.forEach((s,i)=>{gsap.set(s,{y:26}); tl.to(s,{opacity:1,y:0,duration:.5,ease:'power3.out'},at(tm[i]));});
+  tl.to('#flow',{y:-236,scale:.56,opacity:.6,duration:.7,ease:'power3.inOut'},at(4.0));
+  show('#q7',at(4.3),{y:24}); show('#try7',at(6.9),{y:30});
+  show('#url7',at(8.9),{y:26});
+})();
+
+/* ---------- captions ---------- */
+const cap=$('#cap'), chunks=[];
+VO.forEach((s,k)=>{let cur=null; const ws=s.words.map(w=>({x:w[0],t:ST[k]+w[1]}));
+  ws.forEach((w,i)=>{ if(!cur){cur={k,t0:w.t,ws:[]}; chunks.push(cur);} cur.ws.push(w);
+    const len=cur.ws.map(a=>a.x).join(' ').length, last=/[.?!:]$/.test(w.x), comma=/,$/.test(w.x), next=ws[i+1];
+    if(last || (comma && cur.ws.length>=3) || (next && len+next.x.length>53)) cur=null; });});
+// "AI Accountant dot com." -> aiaccountant.com
+(()=>{const c=chunks[chunks.length-1]; const i=c.ws.findIndex(w=>w.x==='AI'); if(i>=0){c.ws=c.ws.slice(0,i).concat([{x:'aiaccountant.com',t:c.ws[i].t}]);}})();
+chunks.forEach((c,i)=>{const nx=chunks[i+1]; c.t1=nx&&nx.k===c.k?nx.t0:ST[c.k]+DUR[c.k]+.25; c.el=mk('div','c',cap,c.ws.map(w=>`<span class="w">${w.x}</span>`).join(' ')); c.sp=[...c.el.children];});
+function setCaps(t){const dk=(t<ST[1]-.25)||(t>=ST[6]-.25); cap.classList.toggle('dk',dk);
+  chunks.forEach(c=>{const on=t>=c.t0-.1&&t<c.t1-.1; c.el.classList.toggle('on',on); if(on) c.sp.forEach((s,j)=>s.classList.toggle('s',t>=c.ws[j].t-.04));});}
+
+/* ---------- presenter frames ---------- */
+const pA=$('#pA'), pB=$('#pB'); const pad=n=>String(n).padStart(4,'0');
+async function setImg(img,k,n){const src=`pres/s${k+1}/${pad(n)}.jpg`; if(img.dataset.s!==src){img.dataset.s=src; img.src=src; try{await img.decode();}catch(e){}}}
+async function setPres(t){let k=0; for(let i=0;i<7;i++) if(t>=ST[i]) k=i; const loc=t-ST[k], cnt=CNT[k+1]||1;
+  const n=Math.max(1,Math.min(cnt,Math.floor(loc*30)+1)); await setImg(pA,k,n);
+  let mix=0; if(k<6 && loc>DUR[k]+.08){mix=Math.min(1,(loc-DUR[k]-.08)/(GAP-.14)); await setImg(pB,k+1,1);}
+  pB.style.opacity=mix*mix*(3-2*mix);}
+
+window.seek=async function(t){tl.seek(t,false); upd.forEach(f=>f(t)); setCaps(t); await setPres(t); return true;};
+window.ready=(async()=>{await document.fonts.ready; await Promise.all($$('img').filter(i=>i.src).map(i=>i.decode().catch(()=>{}))); await window.seek(END); await window.seek(0); return true;})();
+window.END=END;
+</script>
+</body>
+</html>
