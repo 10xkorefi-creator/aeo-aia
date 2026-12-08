@@ -1210,3 +1210,11 @@ Owner agreed to four changes; applied to the posts the Webflow agent created or 
 - Stack: ElevenLabs for voice (with per-word timings) and music; HeyGen Avatar IV for the presenter (6 clips through OpenRouter, 1 through ElevenLabs when the OpenRouter key hit its cap); own HTML + GSAP + Playwright + ffmpeg renderer in `video/`. Remotion was not used because it needs a paid company licence. Text renders in Inter because Helvetica Neue is not on the build machine.
 - Spend: OpenRouter about $4.80 (96 s of presenter at $0.05 per second); ElevenLabs about 11,070 credits (about $2 at the plan's rate).
 - Not done: nothing uploaded to YouTube; dashboard video tasks unchanged. Title, description, chapters and tags are in `video/bank-statement-to-tally/youtube.md`.
+
+## 8 Dec 2026: "Bank statement to Tally" uploaded to YouTube as private
+
+- Owner asked to publish through treg. Uploaded to the AI Accountant channel (@ai_accountant) with title, description, chapters, tags and the custom thumbnail: https://www.youtube.com/watch?v=J0rFdKB6Mis
+- It is private, not public. The plan was private first, then switch to public after checking; the switch was refused because the treg YouTube connection can upload but cannot edit a video. Making it public is one change in YouTube Studio, or a second upload with `--privacy public` (leaves this private copy behind).
+- The "altered or synthetic content" flag was sent with the upload but YouTube does not report it back, so it needs a look in Studio.
+- A first attempt through treg's MCP tool opened an upload session without returning its address, and the next attempt hit YouTube's shared daily upload limit on treg's Google project for a few minutes. `scripts/video/youtube_upload.py` now does the upload over treg's HTTP route.
+- A copy of the video and thumbnail is in the Supabase bucket `blog-images/video/`.

@@ -1,6 +1,6 @@
 # Bank statement to Tally: YouTube copy
 
-Covers video tasks Y-K043, Y-K110, Y-K111, Y-K112 and Y-K057. Not uploaded yet.
+Covers video tasks Y-K043, Y-K110, Y-K111, Y-K112 and Y-K057. Uploaded 8 Dec 2026 to the AI Accountant channel as private: https://www.youtube.com/watch?v=J0rFdKB6Mis
 
 ## Title
 
