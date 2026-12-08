@@ -1170,3 +1170,13 @@ Owner agreed to four changes; applied to the posts the Webflow agent created or 
 - Weak fits to review: unit-economics-calculator-india ("Tally integration software"), payroll-in-tally-prime-setup ("bank statement to Tally"), hsn-code-list ("handwritten invoice OCR"), all-tally-prime-shortcut-keys-list ("PDF invoice to Tally").
 - Undo: paragraph before and after for every changed post is in `aeo_rec_tasks.agent_before`.
 - 7 Dec 2026: reply-safety check. Ashish was not queued. Three repliers (Utsav, Kapil, Anuj Negi) were in the sender's queue; the 10:55 IST run skipped all three ("already a reply from this profile") and sent the follow-up to the other five. Owner's rule restated: a replier is removed from the automated queue in the same run the reply is found. Written into `docs/agents/outreach-agent.md` as four steps (rebuild lead sheet, check queue, confirm the sender's reply check is on or stop it, read the next sender log). PhantomBuster's own queue file cannot be edited by us.
+
+## 8 Dec 2026: LinkedIn people for outreach tasks that had none
+
+- Starting point: 51 of 97 active outreach tasks had no LinkedIn person. Outreach is on LinkedIn only (owner, 8 Dec), so an email address alone does not count.
+- Widened the search from "author of the page" to anyone at the site who could act on it (editor, marketing, founder), using Apollo. Unlocked 30 people (30 credits).
+- 8 tasks got a new person, message drafted with the locked wording: softwareconnect.com ×2 (Managing Editor), inventiva.co.in (Founder), scryai.com (Products & Marketing Manager), getclustr.ai (Marketing Strategy & Brand Lead), startupcfo.ai (Founder & CEO), startupstash.com (Head of Marketing), dizilus.com (Founder). Other people unlocked at the same site are listed in `contact.linkedin_note` as fallbacks.
+- elixir-books.com: only a marketing intern was found. Attached as "Likely", so the lead sheet leaves them out.
+- 4 tasks reuse the person already on another task for the same site (no second message): elitemindz.co, itechguides.com, lilachbullock.com, finodeal.com (Replied, owner handles).
+- Still without a person: 38 tasks, all small affiliate or directory sites with nobody listed in Apollo.
+- Not done: the PhantomBuster lead sheet was not re-uploaded. The 7 new people get a connection request only when the sheet is next rebuilt and uploaded.
