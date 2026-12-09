@@ -19,6 +19,10 @@ if '--no-preflight' not in args:
     miss = vlib.test_login()
     if miss:
         die('test app login was not found in the environment or the private store (%s). Nothing was spent.' % ', '.join(miss))
+    import youtube_upload
+    ok, why = youtube_upload.connected()
+    if not ok:
+        die('the YouTube connection is not signed in for this session (treg answered: %s). Nothing was spent. The owner needs to add the treg key as a network secret for treg.to.' % why)
     limit, left = vlib.key_left()
     caps = CFG['caps']
     if left is not None and left < caps['key_floor_usd']:

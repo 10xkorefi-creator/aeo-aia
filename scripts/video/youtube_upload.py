@@ -132,6 +132,20 @@ def status(ids):
         clean(tmp)
 
 
+def connected(probe="J0rFdKB6Mis"):
+    """True when the YouTube connection answers in this session (a read of one known video; nothing is uploaded)."""
+    tmp = tempfile.mkdtemp()
+    hdr = headers(tmp)
+    try:
+        out, _ = curl(["-m", "60", TREG + YT + "youtube/v3/videos?part=status&id=" + probe], hdr)
+        try:
+            return "items" in json.loads(out), out[:200]
+        except Exception:
+            return False, out[:200]
+    finally:
+        clean(tmp)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--video", required=True)

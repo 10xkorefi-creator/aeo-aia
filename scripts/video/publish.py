@@ -99,6 +99,8 @@ def drain():
     """Publish every parked run, oldest first. Returns True when nothing is left waiting."""
     part = vlib.rows('aeo_video_runs?select=run_id,group_key&status=eq.partial&order=created_at.asc')
     if not part: print('nothing waiting to be published'); return True
+    ok, why = yt.connected()
+    if not ok: raise SystemExit('STOP: the YouTube connection is not signed in for this session (treg answered: %s). Nothing was uploaded; the finished files stay parked. The owner needs to add the treg key as a network secret for treg.to.' % why)
     for r in part:
         tmp = tempfile.mkdtemp(); run = r['run_id']
         try:

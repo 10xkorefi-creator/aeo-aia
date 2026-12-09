@@ -1254,3 +1254,4 @@ Owner agreed to four changes; applied to the posts the Webflow agent created or 
 - For scale, all deals in the period: 6,182, of which AiA-Meta Ads 5,255, AiA PLG Signup 98, AiA-GAds 73, no source 238.
 - HubSpot's own first-visit source on those 503 deals: Referrals 110, Organic Search 100, Offline 99, Direct 82, Organic Social 52, Paid Social 31, Other Campaigns 22, AI Referrals 6, Paid Search 1. So "AiA-Organic" as a deal source is wider than "came from Google search".
 - Dashboard: video tasks now show "Live on YouTube since" and a watch link; deployed and checked on the live site.
+- Video agent safety check added (9 Dec): before picking a topic or uploading, the scripts read one known video through the YouTube connection. If the connection is not signed in, the run stops there with nothing spent and nothing uploaded.
