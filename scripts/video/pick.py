@@ -16,9 +16,9 @@ want = args[args.index('--group') + 1] if '--group' in args else None
 
 # ---- preflight: things that must be true before anything is spent
 if '--no-preflight' not in args:
-    miss = [v for v in ('AIA_TEST_URL', 'AIA_TEST_EMAIL', 'AIA_TEST_PASSWORD') if not os.environ.get(v)]
+    miss = vlib.test_login()
     if miss:
-        die('test app login is not set in the environment (%s). Nothing was spent.' % ', '.join(miss))
+        die('test app login was not found in the environment or the private store (%s). Nothing was spent.' % ', '.join(miss))
     limit, left = vlib.key_left()
     caps = CFG['caps']
     if left is not None and left < caps['key_floor_usd']:

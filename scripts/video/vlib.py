@@ -73,6 +73,22 @@ def store_del(key):
 
 
 # ---- OpenRouter
+LOGIN = ('AIA_TEST_URL', 'AIA_TEST_EMAIL', 'AIA_TEST_PASSWORD')
+
+
+def test_login():
+    """Test-app address and login. From the environment if set there, otherwise from the private bucket
+    `agent-private` (service role only; the network proxy adds the key). Returns the names still missing."""
+    if not all(os.environ.get(v) for v in LOGIN):
+        r = subprocess.run(['curl', '-s', '-m', '30', SB + '/storage/v1/object/agent-private/video-agent.json'] + AUTH, capture_output=True, text=True)
+        try:
+            for k, v in json.loads(r.stdout).items():
+                if k in LOGIN and v and not os.environ.get(k): os.environ[k] = v
+        except Exception:
+            pass
+    return [v for v in LOGIN if not os.environ.get(v)]
+
+
 def key_left():
     d = json.loads(curl([OR + '/key', '-H', 'Authorization: Bearer dummy']))['data']
     return d.get('limit'), d.get('limit_remaining')

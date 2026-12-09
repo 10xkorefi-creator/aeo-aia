@@ -9,15 +9,25 @@
 //     await s.done();
 //   })();
 //
-// The address and login come from AIA_TEST_URL, AIA_TEST_EMAIL and AIA_TEST_PASSWORD. They are never printed
+// The address and login come from AIA_TEST_URL, AIA_TEST_EMAIL and AIA_TEST_PASSWORD if they are set, otherwise from the
+// private bucket `agent-private` (service role only; the network proxy adds the key). They are never printed
 // and must never be written into a file in the repository, a screenshot name or the video.
 // Clicks on anything labelled "Sync" are blocked in the page, so nothing can be posted to Tally by accident.
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
 
 exports.start = async (work) => {
+  const names = ['AIA_TEST_URL', 'AIA_TEST_EMAIL', 'AIA_TEST_PASSWORD'];
+  if (!names.every((n) => process.env[n])) {
+    try {
+      const out = require('child_process').execFileSync('curl', ['-s', '-m', '30', 'https://qmaphtslnvvifkzmbrvh.supabase.co/storage/v1/object/agent-private/video-agent.json',
+        '-H', 'apikey: dummy', '-H', 'Authorization: Bearer dummy'], { encoding: 'utf8' });
+      const got = JSON.parse(out);
+      for (const n of names) if (!process.env[n] && got[n]) process.env[n] = got[n];
+    } catch (e) { /* reported just below */ }
+  }
   const base = (process.env.AIA_TEST_URL || '').replace(/\/+$/, '');
-  if (!base || !process.env.AIA_TEST_EMAIL || !process.env.AIA_TEST_PASSWORD) { console.log('STOP: test app login is not set in the environment'); process.exit(2); }
+  if (!names.every((n) => process.env[n])) { console.log('STOP: test app login was not found in the environment or the private store'); process.exit(2); }
   fs.mkdirSync(path.join(work, 'shots'), { recursive: true });
   const stateFile = path.join(work, '.state.json'), boxFile = path.join(work, 'boxes.json');
   const browser = await chromium.launch();
