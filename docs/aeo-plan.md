@@ -1255,3 +1255,12 @@ Owner agreed to four changes; applied to the posts the Webflow agent created or 
 - HubSpot's own first-visit source on those 503 deals: Referrals 110, Organic Search 100, Offline 99, Direct 82, Organic Social 52, Paid Social 31, Other Campaigns 22, AI Referrals 6, Paid Search 1. So "AiA-Organic" as a deal source is wider than "came from Google search".
 - Dashboard: video tasks now show "Live on YouTube since" and a watch link; deployed and checked on the live site.
 - Video agent safety check added (9 Dec): before picking a topic or uploading, the scripts read one known video through the YouTube connection. If the connection is not signed in, the run stops there with nothing spent and nothing uploaded.
+
+## 9 Dec 2026: trial run of the video agent, second video built
+
+- A subagent followed `docs/agents/video-agent.md` from start to the gate for the next group, purchase entry (Y-K046, Y-P074, Y-P073, Y-K107), without help. Result: long video 123.4 s, "Purchase Entry in Tally from a PDF Bill: One Bill or Many (Step by Step)", and three Shorts (73.2 s, 40.0 s, 45.2 s). Gate passed, loudness about -15.5 LUFS. One render round.
+- Spend: $5.78 (presenter $5.45 for six clips, voice about $0.30). Run id V20261209-purchase-entry.
+- Parked for upload with the first video's three Shorts. Both go up at the next scheduled run (10 Dec, 2:17 pm IST), provided the treg key is in place by then.
+- What is visible in this video and worth the owner's look before it goes up: the bill shown is a real scanned invoice from the test account. Contact details, the customer block, bank details and the GSTIN field are covered. Still readable: the supplier's name (Stella Industries Limited), item descriptions and amounts, and vendor names in the bills list (Tracxn Technologies, Dinesh Exports, Sona Textiles, Vishnu Fabrics). Kept under the owner's earlier decision that everything in the test account is safe to publish.
+- Runbook changes from the trial: make a sample document rather than showing a real one where a document must be uploaded; use the product's own menu and button names; look at the contact sheets once before paying for presenter clips; how to check exact moments and why a Short may not show an element; thumbnail picture is a presenter frame chosen after the presenter step; headline limit set to 24 characters everywhere; scene count four to nine.
+- Screen set `purchase` (11 screens) added to the shared library for later videos (invoice OCR, accounts payable).

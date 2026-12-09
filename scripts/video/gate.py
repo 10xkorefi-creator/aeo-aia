@@ -67,7 +67,7 @@ for s in shorts:
     if (s.get('title') or '').lower() in seen_t: fail(w + ': title repeats another Short')
     seen_t.add((s.get('title') or '').lower())
     hl = s.get('headline') or []
-    if len(hl) != 2 or any(len(x) > 26 for x in hl): fail(w + ': headline must be two lines of at most 26 characters')
+    if len(hl) != 2 or any(len(x.replace('*', '')) > 24 for x in hl): fail(w + ': headline must be two lines of at most 24 characters')
     if not s.get('task_keys'): fail(w + ': no task_keys')
     covered |= set(s.get('task_keys') or [])
 tasks = set(spec.get('task_keys') or [])

@@ -77,6 +77,8 @@ node $W/flow.js $W
 - Six to twelve screens are enough for one video. Each step scene should change screen at least once.
 - If a click would change data, prefer a state that is already there. Small edits to sample entries are fine; never Sync, never delete.
 - If the screen shows a real-looking phone number, email or address that is not obviously sample data, do not use that screen.
+- When a document has to be uploaded (a bill, an invoice, a statement), make a sample one yourself with made-up but ordinary names and figures, upload that, and show it. Do not build a video around someone's real document. If only real-looking documents are there and a sample cannot be made, cover the contact details, the customer block, bank details and registration numbers with `mask` cues, and say in the report what stays visible.
+- Use the product's own words for menus and buttons as they appear on screen (for example the menu is "Purchases" and the buttons are "Upload Bills" and "Split Bills"), even where the help pages use older names.
 
 **If the product does not show what the task asks about**, do not improvise. Record it and move to the next group, once:
 
@@ -96,14 +98,14 @@ Read `video/engine/SPEC.md` first: it defines every scene type, field, cue and l
   "slug": "<slug from pick.json>",
   "task_keys": ["Y-K046", "Y-P074"],
   "youtube": { "title": "…", "description": "…", "tags": ["…"] },
-  "thumb": { "lines": ["…", "…"], "shot": "<a screen>" },
+  "thumb": { "lines": ["…", "…"], "shot": "pres/s1/0100.jpg" },
   "scenes": [ { "type": "…", "chapter": "Short label for the chapter list", "text": "what the presenter says", "…": "…" } ],
   "shorts": [ { "key": "K046", "from": 3, "to": 5, "headline": ["Purchase entry in Tally", "from a PDF bill"],
                 "title": "…", "description": "…", "tags": ["…"], "task_keys": ["Y-K046"] } ]
 }
 ```
 
-**Scenes.** Five to nine. Open with a `hook` that states the problem in the viewer's words. Then the answer: usually a `cards` scene that lays out the options or the idea, then two to four `step` scenes that show the product doing the job, one action each. The last scene is always the library closing scene, exactly as given in `pick.json` under `closing_scene` (same `lib`, same `text`); give it type `outro` with recap chips for this video. Its voice and presenter clip are reused, so it costs nothing.
+**Scenes.** Four to nine. Open with a `hook` that states the problem in the viewer's words. Then the answer: usually a `cards` scene that lays out the options or the idea, then two to four `step` scenes that show the product doing the job, one action each. The last scene is always the library closing scene, exactly as given in `pick.json` under `closing_scene` (same `lib`, same `text`); give it type `outro` with recap chips for this video. Its voice and presenter clip are reused, so it costs nothing.
 
 **Narration.**
 - Indian English, plain words, short sentences, the way a calm accountant explains something to a colleague. No hype, no "revolutionary", no "seamless".
@@ -112,7 +114,7 @@ Read `video/engine/SPEC.md` first: it defines every scene type, field, cue and l
 - Write numbers as words ("twenty-four"). Write the site as "AI Accountant dot com". Spell initialisms the voice may misread with spaces ("G S T R two B"); common ones such as GST, PDF, CSV and CA are fine. "Tally Prime" as two words.
 - Name what the product leaves to the person (review, approval). Do not promise accuracy.
 
-**Shorts.** One per search; searches that mean the same thing share a Short (put both task keys on it). Each Short is a run of neighbouring scenes (`from`, `to`) that makes sense alone, so write each step scene to stand on its own ("Step one. Open Purchase and upload the bill…"). No two Shorts may use the same scenes. The headline is two lines of at most 26 characters, in the search's words. Every task in `task_keys` must be on at least one Short.
+**Shorts.** One per search; searches that mean the same thing share a Short (put both task keys on it). Each Short is a run of neighbouring scenes (`from`, `to`) that makes sense alone, so write each step scene to stand on its own ("Step one. Open Purchase and upload the bill…"). No two Shorts may have the same `from` and `to` (they may overlap). The headline is two lines of at most 24 characters, in the search's words. Every task in `task_keys` must be on at least one Short.
 
 **YouTube copy.**
 - Long title: 20 to 95 characters, the lead search in natural words, in the style of the cited titles, no clickbait.
@@ -127,6 +129,8 @@ python3 scripts/video/gate.py $W --spec-only
 ```
 
 Fix everything it lists.
+
+`thumb.shot` is a presenter frame (`pres/s1/NNNN.jpg`, a frame where the mouth is closed or smiling). Those frames exist only after step 5, so write a placeholder now and pick the frame in step 6.
 
 ## Step 4. Voice
 
@@ -144,6 +148,15 @@ python3 scripts/video/voice_collect.py $W
 It reads the status result from this session's own record, matches clips to scenes by text, downloads them and writes the word timings. If it says a scene is missing, call the status tool once more and run it again. If you change a scene's text after this, that scene needs a new clip.
 
 ## Step 5. Presenter
+
+First look once, before the presenter money is spent. The pictures work without presenter clips (the circle is just empty):
+
+```bash
+python3 scripts/video/build.py $W stills
+python3 scripts/video/build.py $W check
+```
+
+Open the sheets. If the narration does not match what the screens can show, this is the cheap moment to change it (one new voice clip). Then:
 
 ```bash
 python3 scripts/video/presenter.py $W --estimate
@@ -169,6 +182,14 @@ python3 scripts/video/build.py $W check
 - No address bar, no test-app address, no price, nothing personal.
 
 Fix the spec (cue anchors, boxes, wording of on-screen text) and run both commands again until the sheets are right and `check` prints `CHECK ok` for every view. Changing on-screen text, cues or Shorts costs nothing. Changing narration costs a new voice clip and presenter clip for that scene, so do it only if the narration is wrong.
+
+A sheet holds only four frames a scene. For a scene with many cues, look at the exact moments as well:
+
+```bash
+cd $W && node render.js comp.html prev --times 31.2,33.5,36.0 && cd - >/dev/null     # add --query "mode=tall&short=0" for a Short
+```
+
+In a Short the picture follows the highlights, so an element with no highlight on it may be out of frame. If the narration names something the Short does not show, start that element's highlight earlier.
 
 If a Short is shorter than 15 or longer than 90 seconds, change its `from`/`to`.
 
