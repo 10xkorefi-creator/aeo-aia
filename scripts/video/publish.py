@@ -84,41 +84,46 @@ def record(spec, items, done, run=None):
         vlib.store_put(d + '/.record.json', 'video/specs/%s.json' % run, 'application/json'); os.remove(d + '/.record.json')
 
 
-if '--resume' in sys.argv:
-    part = vlib.rows('aeo_video_runs?select=run_id,group_key&status=eq.partial&order=created_at.asc')
-    if not part: print('nothing to resume'); sys.exit(0)
-    for r in part:
-        tmp = tempfile.mkdtemp(); run = r['run_id']
-        try:
-            get = lambda f: vlib.store_get(out_key(run, f), os.path.join(tmp, f))
-            try: pj = json.load(open(get('publish.json')))
-            except SystemExit:
-                vlib.run_save(run_id=run, status='failed', note='parked files are gone; could not resume'); print('could not resume', run); continue
-            ok, limit, done = finish(run, r['group_key'], pj['spec'], pj['items'], get)
-            record(pj['spec'], pj['items'], done, run)
-            if ok:
-                for it in pj['items']: vlib.store_del(out_key(run, it['name'] + '.mp4'))
-                vlib.store_del(out_key(run, 'thumbnail.png')); vlib.store_del(out_key(run, 'publish.json'))
-            print('resumed %s: %s' % (run, 'all live' if ok else 'still partial'))
-            if limit: sys.exit(3)
-        finally:
-            shutil.rmtree(tmp, ignore_errors=True)
-    sys.exit(0)
+def main():
+    if '--resume' in sys.argv:
+        part = vlib.rows('aeo_video_runs?select=run_id,group_key&status=eq.partial&order=created_at.asc')
+        if not part: print('nothing to resume'); sys.exit(0)
+        for r in part:
+            tmp = tempfile.mkdtemp(); run = r['run_id']
+            try:
+                get = lambda f: vlib.store_get(out_key(run, f), os.path.join(tmp, f))
+                try: pj = json.load(open(get('publish.json')))
+                except SystemExit:
+                    vlib.run_save(run_id=run, status='failed', note='parked files are gone; could not resume'); print('could not resume', run); continue
+                ok, limit, done = finish(run, r['group_key'], pj['spec'], pj['items'], get)
+                record(pj['spec'], pj['items'], done, run)
+                if ok:
+                    for it in pj['items']: vlib.store_del(out_key(run, it['name'] + '.mp4'))
+                    vlib.store_del(out_key(run, 'thumbnail.png')); vlib.store_del(out_key(run, 'publish.json'))
+                print('resumed %s: %s' % (run, 'all live' if ok else 'still partial'))
+                if limit: sys.exit(3)
+            finally:
+                shutil.rmtree(tmp, ignore_errors=True)
+        sys.exit(0)
 
-W = os.path.abspath(sys.argv[1]); run = sys.argv[sys.argv.index('--run') + 1]; group = sys.argv[sys.argv.index('--group') + 1]
-g = subprocess.run(['python3', os.path.join(os.path.dirname(__file__), 'gate.py'), W], capture_output=True, text=True)
-print(g.stdout.strip())
-if g.returncode != 0: raise SystemExit('STOP: the gate did not pass. Nothing was uploaded.')
-spec = vlib.load_spec(W); items = plan(W, spec)
-json.dump({'spec': spec, 'items': items}, open(W + '/out/publish.json', 'w'), ensure_ascii=False)
-for f, ct in [('publish.json', 'application/json'), ('thumbnail.png', 'image/png')] + [(it['name'] + '.mp4', 'video/mp4') for it in items]:
-    vlib.store_put('%s/out/%s' % (W, f), out_key(run, f), ct)
-ok, limit, done = finish(run, group, spec, items, lambda f: '%s/out/%s' % (W, f))
-record(spec, items, done, run)
-if ok:
-    for it in items: vlib.store_del(out_key(run, it['name'] + '.mp4'))
-    vlib.store_del(out_key(run, 'thumbnail.png')); vlib.store_del(out_key(run, 'publish.json'))
-    print('PUBLISHED', done['long']['url'])
-else:
-    print('STOP: YouTube daily upload limit reached. Live so far: %s. Run publish.py --resume tomorrow.' % ', '.join(done) )
-    sys.exit(3)
+    W = os.path.abspath(sys.argv[1]); run = sys.argv[sys.argv.index('--run') + 1]; group = sys.argv[sys.argv.index('--group') + 1]
+    g = subprocess.run(['python3', os.path.join(os.path.dirname(__file__), 'gate.py'), W], capture_output=True, text=True)
+    print(g.stdout.strip())
+    if g.returncode != 0: raise SystemExit('STOP: the gate did not pass. Nothing was uploaded.')
+    spec = vlib.load_spec(W); items = plan(W, spec)
+    json.dump({'spec': spec, 'items': items}, open(W + '/out/publish.json', 'w'), ensure_ascii=False)
+    for f, ct in [('publish.json', 'application/json'), ('thumbnail.png', 'image/png')] + [(it['name'] + '.mp4', 'video/mp4') for it in items]:
+        vlib.store_put('%s/out/%s' % (W, f), out_key(run, f), ct)
+    ok, limit, done = finish(run, group, spec, items, lambda f: '%s/out/%s' % (W, f))
+    record(spec, items, done, run)
+    if ok:
+        for it in items: vlib.store_del(out_key(run, it['name'] + '.mp4'))
+        vlib.store_del(out_key(run, 'thumbnail.png')); vlib.store_del(out_key(run, 'publish.json'))
+        print('PUBLISHED', done['long']['url'])
+    else:
+        print('STOP: YouTube daily upload limit reached. Live so far: %s. Run publish.py --resume tomorrow.' % ', '.join(done) )
+        sys.exit(3)
+
+
+if __name__ == '__main__':
+    main()

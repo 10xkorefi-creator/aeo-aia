@@ -38,7 +38,8 @@
    "check": {
     "text": "And you still check every entry yourself.",
     "at": "w:and+0.03"
-   }
+   },
+   "chapter": "Typing a bank statement into Tally"
   },
   {
    "type": "cards",
@@ -69,13 +70,14 @@
    "pick": {
     "card": 3,
     "at": "w:lets-0.03"
-   }
+   },
+   "chapter": "Three ways to do it"
   },
   {
    "type": "step",
    "text": "Step one. Open Banking and click Upload Statement. Choose the bank ledger from your Tally, the account type, bank or credit card, and the bank. Then drop in the statement. It accepts PDF, Excel and CSV files. For a PDF, use the one downloaded from net banking, not a scan.",
    "title": "Upload the statement",
-   "shot": "h1_bank_list",
+   "shot": "bank/h1_bank_list",
    "bullets": [
     {
      "text": "Pick the bank ledger from your Tally",
@@ -125,7 +127,7 @@
     {
      "at": "w:banking-0.14",
      "do": "hl",
-     "box": "list.nav",
+     "box": "bank.list.nav",
      "until": "w:click-0.06",
      "pad": 2
     },
@@ -141,7 +143,7 @@
     {
      "at": "w:upload-0.06",
      "do": "hl",
-     "box": "list.upload",
+     "box": "bank.list.upload",
      "until": "w:statement-0.04"
     },
     {
@@ -155,7 +157,7 @@
     {
      "at": "w:statement-0.04",
      "do": "shot",
-     "name": "h2_upload_done"
+     "name": "bank/h2_upload_done"
     },
     {
      "at": "w:statement-0.04",
@@ -185,19 +187,19 @@
     {
      "at": "w:choose",
      "do": "hl",
-     "box": "drawer.ledger",
+     "box": "bank.drawer.ledger",
      "until": "w:the#2-0.05"
     },
     {
      "at": "w:account",
      "do": "hl",
-     "box": "drawer.type",
+     "box": "bank.drawer.type",
      "until": "w:bank#2-0.04"
     },
     {
      "at": "w:bank#2-0.04",
      "do": "shot",
-     "name": "h3_upload_type",
+     "name": "bank/h3_upload_type",
      "dur": 0.2
     },
     {
@@ -215,13 +217,13 @@
     {
      "at": "w:and#2+0.02",
      "do": "shot",
-     "name": "h2_upload_done",
+     "name": "bank/h2_upload_done",
      "dur": 0.2
     },
     {
      "at": "w:the#3",
      "do": "hl",
-     "box": "drawer.bank",
+     "box": "bank.drawer.bank",
      "until": "w:then-0.04"
     },
     {
@@ -278,7 +280,7 @@
     {
      "at": "w:accepts+0.06",
      "do": "hl",
-     "box": "drawer.formats",
+     "box": "bank.drawer.formats",
      "until": "w:for-0.24",
      "pad": 5
     },
@@ -305,13 +307,14 @@
      "pad": 4,
      "style": "soft"
     }
-   ]
+   ],
+   "chapter": "Step 1: Upload the statement"
   },
   {
    "type": "step",
    "text": "Step two. AI Accountant reads every line and suggests the voucher type and the ledger. In this sample statement of twenty-four transactions, it filled the ledger for twenty-one: electricity, GST, salary, bank charges, and vendor payments, all matched to ledgers that already exist in Tally. Where it is not sure, it leaves the ledger blank, and you pick it from the list.",
    "title": "AI suggests the ledgers",
-   "shot": "f1_review",
+   "shot": "bank/f1_review",
    "stats": [
     {
      "n": 24,
@@ -521,22 +524,23 @@
     {
      "at": "w:you",
      "do": "shot",
-     "name": "g2_ledger_search",
+     "name": "bank/g2_ledger_search",
      "dur": 0.2
     },
     {
      "at": "w:list+0.23",
      "do": "shot",
-     "name": "g3_ledger_set",
+     "name": "bank/g3_ledger_set",
      "dur": 0.2
     }
-   ]
+   ],
+   "chapter": "Step 2: AI suggests the ledgers"
   },
   {
    "type": "step",
    "text": "Step three. Review. Add the voucher number, and for party payments, the bill reference. Then mark the entry as accounting ready. Nothing goes to Tally until you approve it.",
    "title": "Review and approve",
-   "shot": "g4_vouchers_filled",
+   "shot": "bank/g4_vouchers_filled",
    "cam": {
     "z": 1.22,
     "to": [
@@ -585,7 +589,7 @@
     {
      "at": "w:for",
      "do": "shot",
-     "name": "f6_detail",
+     "name": "bank/f6_detail",
      "dur": 0.25
     },
     {
@@ -626,7 +630,7 @@
     {
      "at": "w:then",
      "do": "shot",
-     "name": "g5_hover_ready",
+     "name": "bank/g5_hover_ready",
      "dur": 0.25
     },
     {
@@ -680,7 +684,7 @@
     {
      "at": "w:accounting+0.06",
      "do": "shot",
-     "name": "g6_toast",
+     "name": "bank/g6_toast",
      "dur": 0.2
     },
     {
@@ -706,13 +710,14 @@
      ],
      "underline_at": "w:you"
     }
-   ]
+   ],
+   "chapter": "Step 3: Review and approve"
   },
   {
    "type": "step",
    "text": "Step four. Open All Transactions, select the entries, and click Sync. They are posted to Tally as payment, receipt and contra vouchers, through the Tally connector on your computer. Your books stay in Tally.",
    "title": "Sync to Tally",
-   "shot": "g8_all_tx",
+   "shot": "bank/g8_all_tx",
    "bullets": [
     {
      "text": "Open All Transactions",
@@ -735,7 +740,7 @@
     {
      "at": "w:open+0.08",
      "do": "hl",
-     "box": "all.tab",
+     "box": "bank.all.tab",
      "until": "w:select-0.12",
      "pad": 7
     },
@@ -767,7 +772,7 @@
     {
      "at": "w:entries-0.14",
      "do": "shot",
-     "name": "h4_all_selected",
+     "name": "bank/h4_all_selected",
      "dur": 0.2
     },
     {
@@ -792,7 +797,7 @@
     {
      "at": "w:sync-0.16",
      "do": "hl",
-     "box": "all.syncBtn",
+     "box": "bank.all.syncBtn",
      "until": "w:they",
      "pad": 5
     },
@@ -856,7 +861,8 @@
       "at": "w:your#2"
      }
     }
-   ]
+   ],
+   "chapter": "Step 4: Sync to Tally"
   },
   {
    "type": "outro",
@@ -881,7 +887,8 @@
     "text": "Try it with one statement.",
     "at": "w:try-0.06"
    },
-   "url_at": "w:visit-0.02"
+   "url_at": "w:visit-0.02",
+   "chapter": "Recap"
   }
  ],
  "thumb": {
@@ -900,6 +907,18 @@
    "headline": [
     "Bank statement to Tally",
     "in *four steps*"
+   ],
+   "title": "Bank Statement to Tally in 4 Steps (Upload, Review, Approve, Sync)",
+   "description": "Bank statement to Tally without typing each voucher: upload the statement, let AI Accountant suggest the voucher type and ledger for every line, review, approve and sync. Nothing goes to Tally until you approve it.\n\nRead the steps: https://www.aiaccountant.com/blog/how-to-convert-bank-statement-to-tally",
+   "tags": [
+    "bank statement to tally",
+    "import bank statement in tally prime",
+    "bank entries in tally",
+    "tally automation",
+    "AI Accountant"
+   ],
+   "task_keys": [
+    "Y-K043"
    ]
   },
   {
@@ -909,6 +928,18 @@
    "headline": [
     "PDF bank statement",
     "*to Tally*"
+   ],
+   "title": "PDF Bank Statement to Tally: Upload It and Let AI Fill the Ledgers",
+   "description": "How a PDF bank statement becomes Tally entries: upload the PDF from net banking (Excel and CSV work too), and AI Accountant reads every line and suggests the voucher type and ledger. In this sample it filled the ledger for 21 of 24 transactions; the rest are left blank for you to pick.\n\nRead the steps: https://www.aiaccountant.com/blog/how-to-import-pdf-bank-statement-in-tally-prime",
+   "tags": [
+    "pdf bank statement to tally",
+    "import pdf bank statement in tally prime",
+    "bank statement pdf to tally",
+    "tally automation",
+    "AI Accountant"
+   ],
+   "task_keys": [
+    "Y-K110"
    ]
   },
   {
@@ -918,7 +949,31 @@
    "headline": [
     "Bank statement to Tally:",
     "*three ways*"
+   ],
+   "title": "Bank Statement to Tally Software: 3 Ways to Get Bank Entries Into Tally",
+   "description": "Three ways to get a bank statement into Tally: type every voucher by hand, use the bank statement import inside Tally Prime and apply the ledgers yourself, or let software read the statement and suggest the ledger for each line while you review.\n\nSee how it works: https://www.aiaccountant.com",
+   "tags": [
+    "bank statement to tally software",
+    "bank statement to tally",
+    "tally bank statement import",
+    "tally automation",
+    "AI Accountant"
+   ],
+   "task_keys": [
+    "Y-K111"
    ]
   }
- ]
+ ],
+ "task_keys": [
+  "Y-K043",
+  "Y-K110",
+  "Y-K111"
+ ],
+ "youtube": {
+  "title": "Bank Statement to Tally in Minutes: PDF, Excel or CSV (Step by Step)",
+  "description": "Uploaded 8 Dec 2026: https://www.youtube.com/watch?v=J0rFdKB6Mis",
+  "tags": [
+   "bank statement to tally"
+  ]
+ }
 }

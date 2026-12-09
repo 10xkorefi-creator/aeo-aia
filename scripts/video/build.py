@@ -27,13 +27,11 @@ def run(args, cwd=W, quiet=False):
     return r.stdout
 
 
-def shot_names(o, acc):
-    if isinstance(o, dict):
-        for k, v in o.items():
-            if k in ('img', 'shot') and isinstance(v, str): acc.add(v)
-            else: shot_names(v, acc)
-    elif isinstance(o, list):
-        for v in o: shot_names(v, acc)
+def shot_names(spec, acc):
+    for sc in spec['scenes']:
+        if isinstance(sc.get('shot'), str): acc.add(sc['shot'])
+        for c in sc.get('cues') or []:
+            if c.get('do') == 'shot' and c.get('name'): acc.add(c['name'])
     return acc
 
 
@@ -64,7 +62,7 @@ def prepare():
 
 
 def timing(query=None):
-    a = ['node', 'render.js', 'comp.html', 'tmp', '--info'] + (['--query', query] if query else [])
+    a = ['node', 'render.js', 'comp.html', '--info'] + (['--query', query] if query else [])
     out = run(a, quiet=True)
     return json.loads([l for l in out.splitlines() if l.strip().startswith('{')][-1])
 
@@ -100,7 +98,7 @@ def stills():
 def check():
     prepare(); bad = 0
     for name, q, w, h in views():
-        r = subprocess.run(['node', 'render.js', 'comp.html', 'tmp', '--check', '--w', str(w), '--h', str(h)] + (['--query', q] if q else []), cwd=W, capture_output=True, text=True)
+        r = subprocess.run(['node', 'render.js', 'comp.html', '--check'] + (['--query', q] if q else []), cwd=W, capture_output=True, text=True)
         lines = [l for l in (r.stdout + r.stderr).splitlines() if l.startswith('CHECK') or 'Error' in l or 'PAGEERR' in l]
         print(name + ':', '; '.join(lines) or ('exit %d' % r.returncode))
         bad += r.returncode != 0
