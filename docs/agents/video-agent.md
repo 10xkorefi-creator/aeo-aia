@@ -27,7 +27,7 @@ python3 scripts/video/publish.py --resume
 python3 scripts/video/pick.py > /tmp/pick.json; head -c 300 /tmp/pick.json
 ```
 
-- `--resume` finishes a run that stopped at YouTube's upload limit on an earlier day. If it exits 3 the limit is still in force: report and stop.
+- `--resume` publishes whatever an earlier run left parked (finished videos that hit YouTube's daily upload limit), oldest first, and marks their tasks Live. If it exits 3 the limit is still in force today: report what it printed and stop. Do not make a new video on a day when parked files could not go up.
 - If `pick.py` prints `STOP: …`, report that line and stop. Nothing has been spent.
 - Otherwise `/tmp/pick.json` holds `run_id`, `group`, `slug`, `topic`, the tasks (the search each one answers, our own page for it, the videos Google cites today), the budget and the closing scene. Set:
 
@@ -197,7 +197,7 @@ python3 -c "import sys; sys.path.insert(0,'scripts/video'); import vlib; vlib.ru
 python3 scripts/video/publish.py $W --run $RUN --group $GROUP
 ```
 
-It runs the gate again, uploads the long video with its thumbnail and then each Short, all public, reads every upload back to confirm it is public, marks each task Live with its links, and writes the ledger. Exit 3 means YouTube's daily upload limit stopped it part-way: what is live stays live, the rest is parked and tomorrow's run finishes it. Report that; do not retry today.
+It runs the gate again, parks the finished files in storage, then uploads the long video with its thumbnail and each Short, all public, reads every upload back to confirm it is public, marks each task Live with its links, and writes the ledger. Exit 3 means YouTube's daily upload limit stopped it part-way: what is live stays live, the rest stays parked and the next run's step 0 finishes it. Report that; do not retry today. The limit is shared with other users of the connection and resets at 13:30 IST.
 
 ## Step 9. Library and record
 

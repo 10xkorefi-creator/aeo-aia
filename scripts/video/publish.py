@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
 """Publish a finished video and its Shorts on YouTube as public, then mark the tasks.
 
-usage: python3 scripts/video/publish.py <work> --run <run_id> --group <key>
-       python3 scripts/video/publish.py --resume          # finish a run that stopped at YouTube's daily upload limit
+usage: python3 scripts/video/publish.py <work> --run <run_id> --group <key> [--wait]
+       python3 scripts/video/publish.py --resume [--wait]   # only what is already parked
 
-Order: the gate must pass -> files are parked in storage (so a later session can finish the job) -> long video ->
-Shorts -> every upload is read back and must be public -> tasks are marked Live with their links -> the run is
-written to the ledger -> the parked files are removed. A task is marked only when its own Short is live.
-Exit 3 = stopped at the daily upload limit; what is done stays done and --resume finishes the rest."""
-import json, os, shutil, subprocess, sys, tempfile
+Order: the gate must pass -> the files are parked in storage (so a later session can finish the job) -> every parked
+run is published, oldest first: long video, Shorts, each upload read back and confirmed public, tasks marked Live
+with their links, ledger written, parked files removed. A task is marked only when its own Short is live.
+YouTube's daily upload allowance on this connection is shared and resets at 08:00 UTC (13:30 IST). --wait holds
+until just after the reset when started in the two hours before it. Exit 3 = stopped at the allowance; what is
+live stays live and the rest goes up on the next run."""
+import datetime, json, os, shutil, subprocess, sys, tempfile, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import vlib, youtube_upload as yt
 from vlib import CFG
@@ -84,45 +86,59 @@ def record(spec, items, done, run=None):
         vlib.store_put(d + '/.record.json', 'video/specs/%s.json' % run, 'application/json'); os.remove(d + '/.record.json')
 
 
-def main():
-    if '--resume' in sys.argv:
-        part = vlib.rows('aeo_video_runs?select=run_id,group_key&status=eq.partial&order=created_at.asc')
-        if not part: print('nothing to resume'); sys.exit(0)
-        for r in part:
-            tmp = tempfile.mkdtemp(); run = r['run_id']
-            try:
-                get = lambda f: vlib.store_get(out_key(run, f), os.path.join(tmp, f))
-                try: pj = json.load(open(get('publish.json')))
-                except SystemExit:
-                    vlib.run_save(run_id=run, status='failed', note='parked files are gone; could not resume'); print('could not resume', run); continue
-                ok, limit, done = finish(run, r['group_key'], pj['spec'], pj['items'], get)
-                record(pj['spec'], pj['items'], done, run)
-                if ok:
-                    for it in pj['items']: vlib.store_del(out_key(run, it['name'] + '.mp4'))
-                    vlib.store_del(out_key(run, 'thumbnail.png')); vlib.store_del(out_key(run, 'publish.json'))
-                print('resumed %s: %s' % (run, 'all live' if ok else 'still partial'))
-                if limit: sys.exit(3)
-            finally:
-                shutil.rmtree(tmp, ignore_errors=True)
-        sys.exit(0)
+def wait_for_reset():
+    """YouTube's upload allowance is shared and resets at 08:00 UTC. In the two hours before that, wait for it."""
+    now = datetime.datetime.now(datetime.timezone.utc)
+    at = now.replace(hour=8, minute=3, second=0, microsecond=0)
+    if at - datetime.timedelta(hours=2) <= now < at:
+        print('waiting %d minutes for the YouTube upload allowance to reset (13:33 IST)' % ((at - now).seconds // 60), flush=True)
+        time.sleep((at - now).seconds)
 
-    W = os.path.abspath(sys.argv[1]); run = sys.argv[sys.argv.index('--run') + 1]; group = sys.argv[sys.argv.index('--group') + 1]
-    g = subprocess.run(['python3', os.path.join(os.path.dirname(__file__), 'gate.py'), W], capture_output=True, text=True)
-    print(g.stdout.strip())
-    if g.returncode != 0: raise SystemExit('STOP: the gate did not pass. Nothing was uploaded.')
-    spec = vlib.load_spec(W); items = plan(W, spec)
+
+def drain():
+    """Publish every parked run, oldest first. Returns True when nothing is left waiting."""
+    part = vlib.rows('aeo_video_runs?select=run_id,group_key&status=eq.partial&order=created_at.asc')
+    if not part: print('nothing waiting to be published'); return True
+    for r in part:
+        tmp = tempfile.mkdtemp(); run = r['run_id']
+        try:
+            get = lambda f: vlib.store_get(out_key(run, f), os.path.join(tmp, f))
+            try: pj = json.load(open(get('publish.json')))
+            except SystemExit:
+                vlib.run_save(run_id=run, status='failed', note='parked files are gone; could not publish'); print('could not publish', run); continue
+            ok, limit, done = finish(run, r['group_key'], pj['spec'], pj['items'], get)
+            record(pj['spec'], pj['items'], done, run)
+            if ok:
+                for it in pj['items']: vlib.store_del(out_key(run, it['name'] + '.mp4'))
+                vlib.store_del(out_key(run, 'thumbnail.png')); vlib.store_del(out_key(run, 'publish.json'))
+                print('PUBLISHED %s %s' % (run, done['long']['url']))
+            else:
+                print('STOP: YouTube daily upload limit reached during %s. Live so far: %s. The rest is parked and goes up on the next run.' % (run, ', '.join(done) or 'nothing'))
+                return False
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+    return True
+
+
+def park(W, run, group, spec, items):
     json.dump({'spec': spec, 'items': items}, open(W + '/out/publish.json', 'w'), ensure_ascii=False)
     for f, ct in [('publish.json', 'application/json'), ('thumbnail.png', 'image/png')] + [(it['name'] + '.mp4', 'video/mp4') for it in items]:
-        vlib.store_put('%s/out/%s' % (W, f), out_key(run, f), ct)
-    ok, limit, done = finish(run, group, spec, items, lambda f: '%s/out/%s' % (W, f))
-    record(spec, items, done, run)
-    if ok:
-        for it in items: vlib.store_del(out_key(run, it['name'] + '.mp4'))
-        vlib.store_del(out_key(run, 'thumbnail.png')); vlib.store_del(out_key(run, 'publish.json'))
-        print('PUBLISHED', done['long']['url'])
-    else:
-        print('STOP: YouTube daily upload limit reached. Live so far: %s. Run publish.py --resume tomorrow.' % ', '.join(done) )
-        sys.exit(3)
+        if os.path.exists('%s/out/%s' % (W, f)): vlib.store_put('%s/out/%s' % (W, f), out_key(run, f), ct)
+    led = (vlib.rows('aeo_video_runs?select=long_url,shorts&run_id=eq.' + run) or [{}])[0]
+    vlib.run_save(run_id=run, group_key=group, slug=spec['slug'], status='partial', task_keys=spec['task_keys'], note='parked, waiting to be uploaded')
+
+
+def main():
+    if '--resume' not in sys.argv:
+        W = os.path.abspath(sys.argv[1]); run = sys.argv[sys.argv.index('--run') + 1]; group = sys.argv[sys.argv.index('--group') + 1]
+        g = subprocess.run(['python3', os.path.join(os.path.dirname(__file__), 'gate.py'), W], capture_output=True, text=True)
+        print(g.stdout.strip())
+        if g.returncode != 0: raise SystemExit('STOP: the gate did not pass. Nothing was uploaded.')
+        spec = vlib.load_spec(W)
+        park(W, run, group, spec, plan(W, spec))
+        print('parked', run, flush=True)
+    if '--wait' in sys.argv: wait_for_reset()
+    sys.exit(0 if drain() else 3)
 
 
 if __name__ == '__main__':
