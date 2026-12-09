@@ -33,7 +33,7 @@ const path = require('path'), fs = require('fs');
     page.on('pageerror', e => { if (!/SPEC ERRORS/.test(e.message)) console.error('PAGEERR', e.message); });
     page.on('console', m => { if (m.type() === 'error') console.error('CONSOLE', m.text()); });
     await page.goto(url);
-    try { await page.evaluate(() => window.ready); } catch (e) { await fail(String(e.message || e).replace(/^.*?SPEC ERRORS/s, 'SPEC ERRORS')); }
+    try { await page.evaluate(() => window.ready); } catch (e) { await fail(String(e.message || e).replace(/^.*?SPEC ERRORS/s, 'SPEC ERRORS').split('\n').filter(l => !/^\s+at /.test(l)).join('\n')); }
     return page;
   };
 
@@ -54,10 +54,13 @@ const path = require('path'), fs = require('fs');
     const set = new Set();
     for (let t = TIMING.T0 + 0.25; t < TIMING.T1; t += 0.5) set.add(Math.round(t * 100) / 100);
     for (const c of cues) for (const d of [0.45, 0.9]) { const t = Math.round((c + d) * 100) / 100; if (t > TIMING.T0 && t < TIMING.T1) set.add(t); }
-    TIMING.ST.forEach((s, i) => { const t = Math.round((s + TIMING.DUR[i] - 0.05) * 100) / 100; if (t > TIMING.T0 && t < TIMING.T1) set.add(t); });
+    TIMING.ST.forEach((s, i) => { const t = Math.round((s + TIMING.DUR[i] - 0.1) * 100) / 100; if (t > TIMING.T0 && t < TIMING.T1) set.add(t); });
     if (TIMING.TE > TIMING.T1) set.add(Math.round((TIMING.T1 + 1.5) * 100) / 100);
+    // the half second around a scene change is a cross-fade: skip it
+    const mid = t => TIMING.ST.some((s, i) => i > 0 && t > s - 0.58 && t < s + 0.15);
     const seen = new Set(); let n = 0;
     for (const t of [...set].sort((a, b) => a - b)) {
+      if (mid(t)) continue;
       const r = await first.evaluate(async t => { await window.seek(t); return { k: window.sceneAt(t, 0.25) + 1, p: window.CHECK() }; }, t);
       for (const p of r.p) { const key = r.k + '|' + p; if (seen.has(key)) continue; seen.add(key); n++; console.log(`CHECK scene=${r.k} t=${t.toFixed(2)} ${p}`); }
     }

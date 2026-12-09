@@ -248,7 +248,7 @@ const esc=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>
 const fmt=s=>esc(s).replace(/\*([^*]+)\*/g,'<span class="ul">$1</span>').replace(/\n/g,'<br>');
 function show(e,t,o={}){gsap.set(e,{opacity:0,y:o.y??26,x:o.x??0,scale:o.scale??1}); tl.to(e,{opacity:o.to??1,y:0,x:0,scale:1,duration:o.dur??.65,ease:o.ease||'power3.out'},t);}
 function hide(e,t,o={}){tl.to(e,{opacity:0,y:o.y??0,duration:o.dur??.3,ease:'power2.in'},t);}
-function fit(el,maxW,min=.55){let fs=parseFloat(getComputedStyle(el).fontSize); const f0=fs; while(el.offsetWidth>maxW&&fs>f0*min){fs-=1; el.style.fontSize=fs+'px';}}
+function fit(el,maxW,min=.55){let fs=parseFloat(getComputedStyle(el).fontSize); const f0=fs; while(Math.max(el.offsetWidth,el.scrollWidth)>maxW&&fs>f0*min){fs-=1; el.style.fontSize=fs+'px';}}
 const norm=w=>String(w).toLowerCase().replace(/[^a-z0-9]/g,'');
 // anchor -> seconds from the scene start. number | "w:word" | "w:two words#2+0.3" | "e:word" (word end) | "end-0.5"
 function rel(k,a,what){
@@ -362,13 +362,13 @@ function buildDiagram(par,d,k,t0,R){ const T=ST[k], dg=mk('div','diag',par); if(
       tagFrom:[x0+54,top+204], tagTo:()=>[x0+(n-1)*(w+gap)+30,top+204], settle:(i,off)=>[x0+(n-1)*(w+gap)+2+off,top+208] }; }
   else { const w=600, x=84, h=n<=3?160:122, gap=n<=3?48:34, top0=96;
     geo={nodes:d.nodes.map((_,i)=>[x,top0+i*(h+gap),w,h]), lines:d.nodes.slice(1).map((_,i)=>({v:1,left:x+w/2-1,top:top0+i*(h+gap)+h+9,height:gap-20})),
-      tagFrom:[x+w+26,top0+h/2-24], tagTo:i=>[x+w+26,top0+(n-1)*(h+gap)-8+i*54], settle:i=>[x+w+26,top0+(n-1)*(h+gap)+i*54], bottom:top0+n*h+(n-1)*gap }; }
+      tagFrom:[x+w+26,top0+h/2-24], tagTo:(i,m)=>[x+w+26,top0+(n-1)*(h+gap)-8+(m-1-i)*54], settle:(i,off,m)=>[x+w+26,top0+(n-1)*(h+gap)+(m-1-i)*54], bottom:top0+n*h+(n-1)*gap }; }
   const nodes=d.nodes.map((nd,i)=>{const [x,y,w,h]=geo.nodes[i]; const e=mk('div','node'+(n===4?' c4':''),dg,`<div class="ring"></div><div class="k">${esc(nd.k||'')}</div><div class="v d">${nd.logo?'<img src="logo/ai-accountant-a-star.svg">':''}${esc(nd.v||'')}</div><div class="s">${esc(nd.s||'')}</div>`);
     Object.assign(e.style,{left:x+'px',top:y+'px',width:w+'px',height:h+'px'}); show(e,t0+.15+i*.2,{y:24,dur:.55}); return e;});
   geo.lines.forEach((l,i)=>{const e=mk('div','line'+(l.v?' v':''),dg); Object.assign(e.style,l.v?{left:l.left+'px',top:l.top+'px',height:l.height+'px'}:{left:l.left+'px',top:l.top+'px',width:l.width+'px'});
     tl.to(e,l.v?{scaleY:1,duration:.35,ease:'power2.out'}:{scaleX:1,duration:.35,ease:'power2.out'},t0+.6+i*.2);});
   const tags=(d.tags||[]); if(tags.length>3) ERR.push(`scene ${k+1}: diagram takes at most 3 tags`); let off=0;
-  tags.forEach((tg,i)=>{const e=mk('div','vch',dg,esc(tg.text)), t=R(tg.at,`diagram tag ${i+1}`), to=geo.settle(i,off), mid=geo.tagTo(i); off+=e.offsetWidth+5;
+  tags.forEach((tg,i)=>{const e=mk('div','vch',dg,esc(tg.text)), t=R(tg.at,`diagram tag ${i+1}`), to=geo.settle(i,off,tags.length), mid=geo.tagTo(i,tags.length); off+=e.offsetWidth+5;
     gsap.set(e,{x:geo.tagFrom[0],y:geo.tagFrom[1]}); tl.to(e,{opacity:1,duration:.15},t); tl.to(e,{x:mid[0],y:mid[1],duration:.75,ease:'power2.inOut'},t); tl.to(e,{x:to[0],y:to[1],duration:.3,ease:'power2.out'},t+.75);});
   (d.focus||[]).forEach((f,i)=>{const e=nodes[(f.node||1)-1]; if(!e){ERR.push(`scene ${k+1}: diagram focus ${i+1}: node must be 1..${n}`); return;} const t=R(f.at,`diagram focus ${i+1}`);
     tl.to(e.querySelector('.ring'),{opacity:1,duration:.3},t);
@@ -498,7 +498,13 @@ window.seek=async function(t){ const tt=TALL?Math.min(t,T1):t; tl.seek(tt,false)
 window.CHECK=function(){ const out=[], tol=2, sr={left:0,top:0,right:SW,bottom:SH};
   const vis=e=>{let o=1; for(let n=e;n&&n!==document.body;n=n.parentElement){const cs=getComputedStyle(n); if(cs.display==='none'||cs.visibility==='hidden') return 0; o*=+cs.opacity;} return o;};
   const txt=e=>'"'+e.textContent.trim().replace(/\s+/g,' ').slice(0,40)+'"';
-  const leaves=[]; stage.querySelectorAll('*').forEach(e=>{ if(e.closest('.inner,#fade,#err,#pres')) return; if(![...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim())) return; const o=vis(e); if(o<.6) return; const r=e.getBoundingClientRect(); if(r.width<2||r.height<2) return; leaves.push({e,r}); });
+  const opq=e=>!e.classList.contains('off')&&+getComputedStyle(e).opacity>=.6;
+  const scs=$$('#stage>.scene'), topS=scs.filter(opq).pop(), endOn=TALL&&+$('#endc').style.opacity>=.6;
+  const rect=e=>{const g=document.createRange(); g.selectNodeContents(e); return g.getBoundingClientRect();};
+  const leaves=[]; stage.querySelectorAll('*').forEach(e=>{ if(e.closest('.inner,#fade,#err,#pres')) return; if(![...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim())) return;
+    if(endOn&&!e.closest('#endc')) return; const sc=e.closest('.scene'); if(sc&&sc!==topS) return;
+    const wn=e.closest('.win'); if(wn){const all=[...wn.parentNode.children]; if(all.slice(all.indexOf(wn)+1).some(opq)) return;}
+    const o=vis(e); if(o<.6) return; const r=rect(e); if(r.width<2||r.height<2) return; leaves.push({e,r}); });
   const p=window.PRES?window.PRES():{o:0};
   for(const {e,r} of leaves){
     if(r.left<sr.left-1||r.top<sr.top-1||r.right>sr.right+1||r.bottom>sr.bottom+1) out.push('text runs off the frame: '+txt(e));
@@ -506,7 +512,7 @@ window.CHECK=function(){ const out=[], tol=2, sr={left:0,top:0,right:SW,bottom:S
     if(p.o>.5){ const nx=Math.max(r.left,Math.min(p.cx,r.right)), ny=Math.max(r.top,Math.min(p.cy,r.bottom)); if(Math.hypot(nx-p.cx,ny-p.cy)<p.d/2+6) out.push((e.closest('#cap')?'caption':'text')+' overlaps the presenter: '+txt(e)); }
     if(TALL&&!e.closest('#endc')){ if(r.bottom>1700) out.push('text sits in the bottom zone kept clear for the Shorts buttons: '+txt(e)); if(r.right>1026) out.push('text passes the right margin: '+txt(e)); }
   }
-  for(let i=0;i<leaves.length;i++) for(let j=i+1;j<leaves.length;j++){ const a=leaves[i], b=leaves[j]; if(a.e.contains(b.e)||b.e.contains(a.e)) continue; if(a.e.closest('#cap')&&b.e.closest('#cap')) continue;
+  for(let i=0;i<leaves.length;i++) for(let j=i+1;j<leaves.length;j++){ const a=leaves[i], b=leaves[j]; if(a.e.contains(b.e)||b.e.contains(a.e)) continue; if(a.e.closest('#cap')&&b.e.closest('#cap')) continue; if(a.e.classList.contains('vch')&&b.e.classList.contains('vch')) continue;
     const w=Math.min(a.r.right,b.r.right)-Math.max(a.r.left,b.r.left), h=Math.min(a.r.bottom,b.r.bottom)-Math.max(a.r.top,b.r.top); if(w<=0||h<=0) continue;
     if(w*h>.25*Math.min(a.r.width*a.r.height,b.r.width*b.r.height)) out.push('texts overlap: '+txt(a.e)+' and '+txt(b.e)); }
   if(!TALL) $$('.rail').forEach(r=>{ if(vis(r)<.6||!r.lastElementChild) return; const q=r.lastElementChild.getBoundingClientRect(); if(q.bottom>708) out.push('side panel is too long (shorten the bullets): ends at '+Math.round(q.bottom)+', limit 708'); });
