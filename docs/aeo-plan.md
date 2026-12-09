@@ -1218,3 +1218,15 @@ Owner agreed to four changes; applied to the posts the Webflow agent created or 
 - The "altered or synthetic content" flag was sent with the upload but YouTube does not report it back, so it needs a look in Studio.
 - A first attempt through treg's MCP tool opened an upload session without returning its address, and the next attempt hit YouTube's shared daily upload limit on treg's Google project for a few minutes. `scripts/video/youtube_upload.py` now does the upload over treg's HTTP route.
 - A copy of the video and thumbnail is in the Supabase bucket `blog-images/video/`.
+
+## 9 Dec 2026: video agent, owner decisions and checks
+
+- Owner made the first video public (checked 9 Dec: public, 29 views).
+- Owner decisions: the video agent is fully automatic, one video a day; tasks are grouped (one long video answers several video tasks); each keyword also gets its own Short with its own title and description.
+- Shorts checked: a vertical 1080x1920 Short (71.5 s, steps 1 to 4) was rendered from the first video's existing voice, presenter frames, screenshots and music by re-laying out the same composition, with the camera following the highlights. Nothing new was generated, so the extra cost was nil; render 89 s. Sample not uploaded.
+- Why Shorts are worth it: in run R20261207-S1, YouTube was an AI Overview source on 79 of 122 keywords (264 of 488 searches), and 74 of the 556 YouTube source links were Shorts.
+- Presenter prices on OpenRouter (9 Dec): Avatar IV $0.05/s, Avatar 6 Turbo $0.05/s, Avatar 6 $0.10/s. No cheaper lip-sync model, so the saving has to come from fewer presenter seconds, not a cheaper model.
+- Cost per long video of about 2 minutes: presenter about $4.25 with a reused outro clip, voice about $0.30, music nil from a reusable library; about $4.55. A 3-minute video is about $8.
+- Open before the agent can run unattended: OpenRouter key has $5.20 left; the test-app login must be added to the environment by the owner; a per-video and monthly spend cap must replace "ask before paid calls"; the grouped backlog is about 12 long videos, so a daily run needs a second source of topics after about two weeks.
+- Leads note (same day): free-trial form leads whose first visit came from Google search, by HubSpot: 82 of 331 in November, 30 of 116 for 1 to 9 Dec. 53 leads since 1 Nov have no browser record in HubSpot ("Offline"), 27 of them in December. The form's own hidden fields arrived on 446 of 447 leads, so a first-visit and submitting-visit source captured the same way would close that gap. Not built.
+- AI Overview click marker (`#:~:text=`): ruled out. 0 of 3,528 captured searches with an AI Overview (13 Nov to 7 Dec) had it on an AI Overview link; it appears only on "Read more" links of ordinary results.
