@@ -1264,3 +1264,10 @@ Owner agreed to four changes; applied to the posts the Webflow agent created or 
 - What is visible in this video and worth the owner's look before it goes up: the bill shown is a real scanned invoice from the test account. Contact details, the customer block, bank details and the GSTIN field are covered. Still readable: the supplier's name (Stella Industries Limited), item descriptions and amounts, and vendor names in the bills list (Tracxn Technologies, Dinesh Exports, Sona Textiles, Vishnu Fabrics). Kept under the owner's earlier decision that everything in the test account is safe to publish.
 - Runbook changes from the trial: make a sample document rather than showing a real one where a document must be uploaded; use the product's own menu and button names; look at the contact sheets once before paying for presenter clips; how to check exact moments and why a Short may not show an element; thumbnail picture is a presenter frame chosen after the presenter step; headline limit set to 24 characters everywhere; scene count four to nine.
 - Screen set `purchase` (11 screens) added to the shared library for later videos (invoice OCR, accounts payable).
+
+## 9 Dec 2026: video agent live
+
+- Owner added the treg key as a network secret on the Default environment (host `treg.to`, header `X-Treg-Token`). Checked: a call with a placeholder token now reaches YouTube. This also unblocks the "AEO recommendations refresh" task, which stopped this morning for want of it.
+- Test firing of the scheduled task in a real scheduled session (no spend): it cloned the repository, reached YouTube through treg, found the test login and passed the preflight. The queued uploads were refused only by YouTube's daily upload limit, which resets at 1:30 pm IST.
+- Schedule moved from 2:17 pm to 1:37 pm IST, to run sooner after the reset because the allowance is shared with other treg users.
+- Queue for the 10 Dec run: three Shorts of the bank-statement video, then the purchase-entry long video and its three Shorts, then a new video (AI for Tally Prime).
