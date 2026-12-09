@@ -1,0 +1,23 @@
+{
+  "_note": "One long video per group, in this order. Tasks not listed here are picked one at a time after these. 'hold' groups are skipped until the owner clears them.",
+  "groups": [
+    { "key": "bank-statement", "topic": "Bank statement to Tally", "tasks": ["Y-K043", "Y-K110", "Y-K111"], "done": "2026-12-08" },
+    { "key": "purchase-entry", "topic": "Purchase entry in Tally from a PDF invoice, one bill or many", "tasks": ["Y-K046", "Y-P074", "Y-P073", "Y-K107"] },
+    { "key": "tally-ai", "topic": "AI for Tally Prime: what it does on real entries", "tasks": ["Y-K037", "Y-K101", "Y-P004", "Y-K041"] },
+    { "key": "ai-for-ca", "topic": "AI tools for chartered accountants: what to hand over and what to keep", "tasks": ["Y-K072", "Y-K124", "Y-K122", "Y-K123", "Y-K125", "Y-K073"] },
+    { "key": "invoice-ocr", "topic": "Invoice OCR for Indian invoices: from scan to Tally entry", "tasks": ["Y-K063", "Y-K127", "Y-K061", "Y-K062", "Y-K126"] },
+    { "key": "accounting-automation", "topic": "Accounting automation: which steps a machine can take over", "tasks": ["Y-K027", "Y-K028", "Y-K029", "Y-K030", "Y-K033"] },
+    { "key": "credit-card-statement", "topic": "Credit card statement entry in Tally Prime, and reconciling it", "tasks": ["Y-K112", "Y-K057"] },
+    { "key": "duplicate-bills", "topic": "Stopping duplicate purchase bills before they reach Tally", "tasks": ["Y-D005"] },
+    { "key": "maker-checker", "topic": "Maker-checker approval for purchase bills before they post in Tally", "tasks": ["Y-D018"] },
+    { "key": "tally-on-mobile", "topic": "Payables, receivables and due dates from Tally on a phone", "tasks": ["Y-D023", "Y-P078"] },
+    { "key": "excel-to-tally", "topic": "Excel to Tally: getting a sheet of entries in without retyping", "tasks": ["Y-K042"] },
+    { "key": "ap-automation", "topic": "Accounts payable automation for a business on Tally", "tasks": ["Y-K058", "Y-K059", "Y-K065"] },
+    { "key": "ai-bookkeeping", "topic": "AI bookkeeping: what it can and cannot do", "tasks": ["Y-K031", "Y-K032", "Y-P021"] },
+    { "key": "gst-reconciliation", "topic": "GSTR-2A and ITC reconciliation", "tasks": ["Y-K052", "Y-K053"] },
+    { "key": "vendor-reconciliation", "topic": "Vendor reconciliation", "tasks": ["Y-K055"] },
+    { "key": "manufacturing", "topic": "Accounting software for a manufacturer on Tally", "tasks": ["Y-K017"] },
+    { "key": "cash-flow", "topic": "Cash flow from Tally data", "tasks": ["Y-K068"] },
+    { "key": "tally-ira", "topic": "TallyIra", "tasks": ["Y-K115", "Y-K114"], "hold": "Needs the owner's go-ahead: the video would make claims about another company's product and price." }
+  ]
+}

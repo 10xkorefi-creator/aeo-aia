@@ -1,0 +1,924 @@
+{
+ "slug": "bank-statement-to-tally",
+ "topic": "Bank statement to Tally",
+ "site": "aiaccountant.com",
+ "scenes": [
+  {
+   "type": "hook",
+   "text": "Entering a bank statement into Tally, one voucher at a time, can take hours. Here is how to get a full month of bank entries into Tally in a few minutes, and still check every entry yourself.",
+   "problem": {
+    "lines": [
+     "A bank statement into Tally,",
+     "one voucher at a time."
+    ],
+    "at": [
+     0,
+     "w:one-0.12"
+    ]
+   },
+   "promise": {
+    "lines": [
+     "A full month of bank entries,",
+     "in Tally *in minutes.*"
+    ],
+    "at": [
+     "w:here+0.12",
+     "w:into#2-0.05"
+    ],
+    "underline_at": "w:a#4+0.1"
+   },
+   "counter": {
+    "n": 24,
+    "unit": "Voucher",
+    "slow": "By hand: this can take hours",
+    "fast": "Done in a few minutes",
+    "slow_at": "w:can",
+    "fast_at": "w:in+0.02"
+   },
+   "check": {
+    "text": "And you still check every entry yourself.",
+    "at": "w:and+0.03"
+   }
+  },
+  {
+   "type": "cards",
+   "text": "There are three ways to do it. One: type every payment and receipt by hand. Two: use the bank statement import inside Tally Prime, and apply the ledgers yourself. Three: let AI Accountant read the statement and suggest the ledger for each line. Let's look at the third.",
+   "title": "Three ways to do it",
+   "cards": [
+    {
+     "title": "Type it by hand",
+     "body": "Every payment and receipt, entered as a voucher, one at a time.",
+     "mini": "manual",
+     "at": "w:one-0.1",
+     "mini_at": "w:type"
+    },
+    {
+     "title": "Import in TallyPrime",
+     "body": "The bank statement import brings the lines in. You apply the ledgers yourself.",
+     "mini": "rows",
+     "at": "w:two-0.1"
+    },
+    {
+     "title": "AI Accountant",
+     "body": "Reads the statement and suggests the ledger for each line. You review and approve.",
+     "mini": "auto",
+     "at": "w:three#2-0.1",
+     "mini_at": "w:suggest-0.04"
+    }
+   ],
+   "pick": {
+    "card": 3,
+    "at": "w:lets-0.03"
+   }
+  },
+  {
+   "type": "step",
+   "text": "Step one. Open Banking and click Upload Statement. Choose the bank ledger from your Tally, the account type, bank or credit card, and the bank. Then drop in the statement. It accepts PDF, Excel and CSV files. For a PDF, use the one downloaded from net banking, not a scan.",
+   "title": "Upload the statement",
+   "shot": "h1_bank_list",
+   "bullets": [
+    {
+     "text": "Pick the bank ledger from your Tally",
+     "at": "w:choose"
+    },
+    {
+     "text": "Account type: Bank or Credit Card",
+     "at": "w:account"
+    },
+    {
+     "text": "Drop in the statement",
+     "at": "w:then",
+     "badges": [
+      "PDF",
+      "Excel",
+      "CSV"
+     ],
+     "badges_at": [
+      "w:pdf",
+      "w:excel",
+      "w:csv"
+     ]
+    },
+    {
+     "text": "PDF from net banking, not a scan",
+     "at": "w:for"
+    }
+   ],
+   "cues": [
+    {
+     "at": 0.5,
+     "do": "cursor",
+     "xy": [
+      640,
+      520
+     ]
+    },
+    {
+     "at": "w:open-0.02",
+     "do": "move",
+     "xy": [
+      96,
+      300
+     ],
+     "dur": 0.6
+    },
+    {
+     "at": "w:banking-0.14",
+     "do": "hl",
+     "box": "list.nav",
+     "until": "w:click-0.06",
+     "pad": 2
+    },
+    {
+     "at": "w:click-0.06",
+     "do": "move",
+     "xy": [
+      1440,
+      86
+     ],
+     "dur": 0.65
+    },
+    {
+     "at": "w:upload-0.06",
+     "do": "hl",
+     "box": "list.upload",
+     "until": "w:statement-0.04"
+    },
+    {
+     "at": "w:statement-0.19",
+     "do": "click",
+     "xy": [
+      1441,
+      84
+     ]
+    },
+    {
+     "at": "w:statement-0.04",
+     "do": "shot",
+     "name": "h2_upload_done"
+    },
+    {
+     "at": "w:statement-0.04",
+     "do": "mask",
+     "box": [
+      812,
+      652,
+      784,
+      92
+     ],
+     "until": "w:statement#2+0.4"
+    },
+    {
+     "at": "w:statement+0.06",
+     "do": "cursor_off"
+    },
+    {
+     "at": "w:statement+0.26",
+     "do": "zoom",
+     "z": 1.5,
+     "to": [
+      1200,
+      270
+     ],
+     "dur": 0.9
+    },
+    {
+     "at": "w:choose",
+     "do": "hl",
+     "box": "drawer.ledger",
+     "until": "w:the#2-0.05"
+    },
+    {
+     "at": "w:account",
+     "do": "hl",
+     "box": "drawer.type",
+     "until": "w:bank#2-0.04"
+    },
+    {
+     "at": "w:bank#2-0.04",
+     "do": "shot",
+     "name": "h3_upload_type",
+     "dur": 0.2
+    },
+    {
+     "at": "w:bank#2+0.11",
+     "do": "hl",
+     "box": [
+      1086,
+      214,
+      278,
+      80
+     ],
+     "until": "w:and#2-0.03",
+     "pad": 3
+    },
+    {
+     "at": "w:and#2+0.02",
+     "do": "shot",
+     "name": "h2_upload_done",
+     "dur": 0.2
+    },
+    {
+     "at": "w:the#3",
+     "do": "hl",
+     "box": "drawer.bank",
+     "until": "w:then-0.04"
+    },
+    {
+     "at": "w:then-0.14",
+     "do": "zoom",
+     "z": 1.34,
+     "to": [
+      1200,
+      470
+     ],
+     "dur": 0.8
+    },
+    {
+     "at": "w:then+0.11",
+     "do": "file",
+     "name": "ICICI_Statement_Nov_2026.xlsx",
+     "kind": "XLS",
+     "from": [
+      1290,
+      560
+     ],
+     "to": [
+      1062,
+      302
+     ],
+     "until": "w:statement#2+0.22"
+    },
+    {
+     "at": "w:drop-0.02",
+     "do": "hl",
+     "box": [
+      825,
+      230,
+      751,
+      205
+     ],
+     "until": "w:it-0.3",
+     "pad": 0,
+     "style": "soft"
+    },
+    {
+     "at": "w:it-0.3",
+     "do": "hl",
+     "box": [
+      825,
+      658,
+      600,
+      74
+     ],
+     "until": "w:it+0.1",
+     "pad": 2,
+     "style": "soft"
+    },
+    {
+     "at": "w:accepts+0.06",
+     "do": "hl",
+     "box": "drawer.formats",
+     "until": "w:for-0.24",
+     "pad": 5
+    },
+    {
+     "at": "w:for-0.34",
+     "do": "zoom",
+     "z": 1.62,
+     "to": [
+      1190,
+      530
+     ],
+     "dur": 0.8
+    },
+    {
+     "at": "w:pdf#2-0.02",
+     "do": "hl",
+     "box": [
+      862,
+      512,
+      716,
+      42
+     ],
+     "until": "end-0.16",
+     "pad": 4,
+     "style": "soft"
+    }
+   ]
+  },
+  {
+   "type": "step",
+   "text": "Step two. AI Accountant reads every line and suggests the voucher type and the ledger. In this sample statement of twenty-four transactions, it filled the ledger for twenty-one: electricity, GST, salary, bank charges, and vendor payments, all matched to ledgers that already exist in Tally. Where it is not sure, it leaves the ledger blank, and you pick it from the list.",
+   "title": "AI suggests the ledgers",
+   "shot": "f1_review",
+   "stats": [
+    {
+     "n": 24,
+     "cap": "transactions\nin the statement",
+     "at": "w:of"
+    },
+    {
+     "n": 21,
+     "cap": "ledgers filled\nby AI",
+     "at": "w:for"
+    }
+   ],
+   "bullets": [
+    {
+     "text": "Type and ledger on every line",
+     "at": "w:voucher"
+    },
+    {
+     "text": "Matched to your Tally ledgers",
+     "at": "w:all"
+    },
+    {
+     "text": "Not sure? It stays blank",
+     "at": "w:where"
+    }
+   ],
+   "cues": [
+    {
+     "at": "w:accountant-0.02",
+     "do": "scan",
+     "from": 170,
+     "to": 800,
+     "dur": 2.2
+    },
+    {
+     "at": "w:suggests+0.26",
+     "do": "zoom",
+     "z": 1.3,
+     "to": [
+      1010,
+      470
+     ],
+     "dur": 0.8
+    },
+    {
+     "at": "w:voucher",
+     "do": "hl",
+     "box": [
+      884,
+      212,
+      240,
+      688
+     ],
+     "until": "w:the#2+0.04",
+     "pad": 0,
+     "style": "soft"
+    },
+    {
+     "at": "w:ledger",
+     "do": "hl",
+     "box": [
+      1124,
+      212,
+      280,
+      688
+     ],
+     "until": "w:of",
+     "pad": 0,
+     "style": "soft"
+    },
+    {
+     "at": "w:twentyone+0.4",
+     "do": "zoom",
+     "z": 1.3,
+     "to": [
+      960,
+      474
+     ],
+     "dur": 0.7
+    },
+    {
+     "at": "w:electricity",
+     "do": "hl",
+     "box": [
+      404,
+      384,
+      1000,
+      45
+     ],
+     "until": "w:gst-0.05",
+     "pad": 0,
+     "style": "dim"
+    },
+    {
+     "at": "w:gst",
+     "do": "hl",
+     "box": [
+      404,
+      429,
+      1000,
+      45
+     ],
+     "until": "w:salary-0.06",
+     "pad": 0,
+     "style": "dim"
+    },
+    {
+     "at": "w:salary",
+     "do": "hl",
+     "box": [
+      404,
+      654,
+      1000,
+      45
+     ],
+     "until": "w:bank-0.06",
+     "pad": 0,
+     "style": "dim"
+    },
+    {
+     "at": "w:bank",
+     "do": "hl",
+     "box": [
+      404,
+      519,
+      1000,
+      45
+     ],
+     "until": "w:vendor-0.08",
+     "pad": 0,
+     "style": "dim"
+    },
+    {
+     "at": "w:vendor",
+     "do": "hl",
+     "box": [
+      404,
+      294,
+      1000,
+      45
+     ],
+     "until": "w:all-0.04",
+     "pad": 0,
+     "style": "soft"
+    },
+    {
+     "at": "w:payments-0.1",
+     "do": "hl",
+     "box": [
+      404,
+      609,
+      1000,
+      45
+     ],
+     "until": "w:all-0.04",
+     "pad": 0,
+     "style": "soft"
+    },
+    {
+     "at": "w:payments+0.12",
+     "do": "hl",
+     "box": [
+      404,
+      699,
+      1000,
+      45
+     ],
+     "until": "w:all-0.04",
+     "pad": 0,
+     "style": "soft"
+    },
+    {
+     "at": "w:all+0.06",
+     "do": "hl",
+     "box": [
+      1124,
+      212,
+      280,
+      688
+     ],
+     "until": "w:where-0.22",
+     "pad": 0,
+     "style": "soft"
+    },
+    {
+     "at": "w:tally+0.38",
+     "do": "zoom",
+     "z": 2.0,
+     "to": [
+      1230,
+      330
+     ],
+     "dur": 0.9
+    },
+    {
+     "at": "w:is+0.06",
+     "do": "hl",
+     "box": [
+      1124,
+      249,
+      280,
+      45
+     ],
+     "until": "w:you-0.05",
+     "pad": 1
+    },
+    {
+     "at": "w:you",
+     "do": "shot",
+     "name": "g2_ledger_search",
+     "dur": 0.2
+    },
+    {
+     "at": "w:list+0.23",
+     "do": "shot",
+     "name": "g3_ledger_set",
+     "dur": 0.2
+    }
+   ]
+  },
+  {
+   "type": "step",
+   "text": "Step three. Review. Add the voucher number, and for party payments, the bill reference. Then mark the entry as accounting ready. Nothing goes to Tally until you approve it.",
+   "title": "Review and approve",
+   "shot": "g4_vouchers_filled",
+   "cam": {
+    "z": 1.22,
+    "to": [
+     820,
+     400
+    ]
+   },
+   "bullets": [
+    {
+     "text": "Add the voucher number",
+     "at": "w:add"
+    },
+    {
+     "text": "Party payment? Add the bill reference",
+     "at": "w:for"
+    },
+    {
+     "text": "Mark the entry as accounting ready",
+     "at": "w:then"
+    }
+   ],
+   "cues": [
+    {
+     "at": 1.6,
+     "do": "zoom",
+     "z": 1.5,
+     "to": [
+      840,
+      400
+     ],
+     "dur": 0.7
+    },
+    {
+     "at": "w:add+0.12",
+     "do": "hl",
+     "box": [
+      684,
+      212,
+      200,
+      515
+     ],
+     "until": "w:and+0.1",
+     "pad": 0,
+     "style": "soft"
+    },
+    {
+     "at": "w:for",
+     "do": "shot",
+     "name": "f6_detail",
+     "dur": 0.25
+    },
+    {
+     "at": "w:for",
+     "do": "zoom",
+     "z": 1.34,
+     "to": [
+      1200,
+      560
+     ],
+     "dur": 0.8
+    },
+    {
+     "at": "w:payments-0.08",
+     "do": "hl",
+     "box": [
+      1083,
+      352,
+      244,
+      42
+     ],
+     "until": "w:the#2-0.02",
+     "pad": 3
+    },
+    {
+     "at": "w:the#2",
+     "do": "hl",
+     "box": [
+      828,
+      658,
+      520,
+      72
+     ],
+     "until": "w:then-0.09",
+     "pad": 2,
+     "style": "soft"
+    },
+    {
+     "at": "w:then",
+     "do": "shot",
+     "name": "g5_hover_ready",
+     "dur": 0.25
+    },
+    {
+     "at": "w:then-0.04",
+     "do": "zoom",
+     "z": 1.9,
+     "to": [
+      1420,
+      400
+     ],
+     "dur": 0.8
+    },
+    {
+     "at": "w:mark+0.1",
+     "do": "cursor",
+     "xy": [
+      1380,
+      470
+     ]
+    },
+    {
+     "at": "w:the#3-0.13",
+     "do": "move",
+     "xy": [
+      1489,
+      408
+     ],
+     "dur": 0.55
+    },
+    {
+     "at": "w:the#3+0.02",
+     "do": "hl",
+     "box": [
+      1477,
+      392,
+      28,
+      28
+     ],
+     "until": "w:accounting+0.06",
+     "pad": 8,
+     "style": "round"
+    },
+    {
+     "at": "w:as+0.02",
+     "do": "click",
+     "xy": [
+      1491,
+      406
+     ]
+    },
+    {
+     "at": "w:accounting+0.06",
+     "do": "shot",
+     "name": "g6_toast",
+     "dur": 0.2
+    },
+    {
+     "at": "w:accounting+0.16",
+     "do": "cursor_off"
+    },
+    {
+     "at": "w:accounting+0.16",
+     "do": "zoom",
+     "z": 1.3,
+     "to": [
+      1250,
+      620
+     ],
+     "dur": 0.8
+    },
+    {
+     "at": "w:nothing-0.12",
+     "do": "callout",
+     "lines": [
+      "Nothing goes to Tally",
+      "until *you approve it.*"
+     ],
+     "underline_at": "w:you"
+    }
+   ]
+  },
+  {
+   "type": "step",
+   "text": "Step four. Open All Transactions, select the entries, and click Sync. They are posted to Tally as payment, receipt and contra vouchers, through the Tally connector on your computer. Your books stay in Tally.",
+   "title": "Sync to Tally",
+   "shot": "g8_all_tx",
+   "bullets": [
+    {
+     "text": "Open All Transactions",
+     "at": "w:open"
+    },
+    {
+     "text": "Select the entries and click Sync",
+     "at": "w:select"
+    },
+    {
+     "text": "Posted as Payment, Receipt and Contra vouchers",
+     "at": "w:they"
+    },
+    {
+     "text": "Through the Tally connector",
+     "at": "w:through"
+    }
+   ],
+   "cues": [
+    {
+     "at": "w:open+0.08",
+     "do": "hl",
+     "box": "all.tab",
+     "until": "w:select-0.12",
+     "pad": 7
+    },
+    {
+     "at": "w:select-0.22",
+     "do": "cursor",
+     "xy": [
+      520,
+      430
+     ]
+    },
+    {
+     "at": "w:select-0.12",
+     "do": "move",
+     "xy": [
+      236,
+      222
+     ],
+     "dur": 0.55
+    },
+    {
+     "at": "w:the+0.08",
+     "do": "click",
+     "xy": [
+      239,
+      225
+     ]
+    },
+    {
+     "at": "w:entries-0.14",
+     "do": "shot",
+     "name": "h4_all_selected",
+     "dur": 0.2
+    },
+    {
+     "at": "w:entries+0.06",
+     "do": "zoom",
+     "z": 1.5,
+     "to": [
+      800,
+      700
+     ],
+     "dur": 0.8
+    },
+    {
+     "at": "w:and-0.18",
+     "do": "move",
+     "xy": [
+      820,
+      842
+     ],
+     "dur": 0.7
+    },
+    {
+     "at": "w:sync-0.16",
+     "do": "hl",
+     "box": "all.syncBtn",
+     "until": "w:they",
+     "pad": 5
+    },
+    {
+     "at": "w:sync+0.29",
+     "do": "click",
+     "xy": [
+      815,
+      837
+     ]
+    },
+    {
+     "at": "w:they-0.05",
+     "do": "diagram",
+     "heading": "Approved entries are posted to Tally as vouchers",
+     "nodes": [
+      {
+       "k": "FROM",
+       "v": "AI Accountant",
+       "s": "Approved entries",
+       "logo": true
+      },
+      {
+       "k": "THROUGH",
+       "v": "Tally connector",
+       "s": "On your computer"
+      },
+      {
+       "k": "INTO",
+       "v": "Tally",
+       "s": "Your books"
+      }
+     ],
+     "tags": [
+      {
+       "text": "Payment",
+       "at": "w:payment"
+      },
+      {
+       "text": "Receipt",
+       "at": "w:receipt"
+      },
+      {
+       "text": "Contra",
+       "at": "w:contra"
+      }
+     ],
+     "focus": [
+      {
+       "node": 2,
+       "at": "w:through",
+       "until": "w:your#2-0.2"
+      },
+      {
+       "node": 3,
+       "at": "w:books-0.12"
+      }
+     ],
+     "closing": {
+      "text": "Your books stay in Tally.",
+      "at": "w:your#2"
+     }
+    }
+   ]
+  },
+  {
+   "type": "outro",
+   "text": "So that's it: upload, review, approve, sync. If your team still types bank entries into Tally, try it with one statement. Visit AI Accountant dot com.",
+   "recap": [
+    "Upload",
+    "Review",
+    "Approve",
+    "Sync"
+   ],
+   "recap_at": [
+    "w:upload",
+    "w:review",
+    "w:approve",
+    "w:sync"
+   ],
+   "question": {
+    "text": "Still typing bank entries into Tally?",
+    "at": "w:your-0.02"
+   },
+   "cta": {
+    "text": "Try it with one statement.",
+    "at": "w:try-0.06"
+   },
+   "url_at": "w:visit-0.02"
+  }
+ ],
+ "thumb": {
+  "lines": [
+   "Bank statement",
+   "to Tally,",
+   "*in minutes*"
+  ],
+  "shot": "pres/s1/0106.jpg"
+ },
+ "shorts": [
+  {
+   "key": "K043",
+   "from": 3,
+   "to": 6,
+   "headline": [
+    "Bank statement to Tally",
+    "in *four steps*"
+   ]
+  },
+  {
+   "key": "K110",
+   "from": 3,
+   "to": 4,
+   "headline": [
+    "PDF bank statement",
+    "*to Tally*"
+   ]
+  },
+  {
+   "key": "K111",
+   "from": 1,
+   "to": 2,
+   "headline": [
+    "Bank statement to Tally:",
+    "*three ways*"
+   ]
+  }
+ ]
+}

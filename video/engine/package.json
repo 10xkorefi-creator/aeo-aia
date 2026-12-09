@@ -1,0 +1,8 @@
+{
+  "name": "aia-video-engine",
+  "private": true,
+  "description": "Composition engine for AI Accountant videos (HTML + GSAP, rendered with Playwright).",
+  "dependencies": {
+    "gsap": "3.12.5"
+  }
+}

@@ -13,6 +13,8 @@ public in YouTube Studio, not from here.
 
 The treg token is read from ~/.treg/config.json and passed to curl through a
 temporary header file. It is never printed and never written anywhere else.
+Where that file does not exist, a placeholder token is sent and the environment's
+network proxy adds the real one (the same arrangement as scripts/recs/gsc_call.py).
 Exit code 3 means YouTube's daily upload allowance (shared across treg) is
 used up; it resets at 08:00 UTC.
 """
@@ -46,30 +48,38 @@ def parse_copy(path):
     return sec("Title", "Description"), sec("Description", "Tags"), [x.strip() for x in sec("Tags", "Upload notes").split(",")]
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--video", required=True)
-    ap.add_argument("--copy", required=True, help="markdown file with Title, Description, Tags sections")
-    ap.add_argument("--thumbnail")
-    ap.add_argument("--privacy", default="private", choices=["private", "unlisted", "public"])
-    ap.add_argument("--category", default="28")
-    a = ap.parse_args()
-
-    cfg = json.load(open(os.path.expanduser("~/.treg/config.json")))
-    tmp = tempfile.mkdtemp()
+def headers(tmp):
+    p = os.path.expanduser("~/.treg/config.json")
+    cfg = json.load(open(p)) if os.path.exists(p) else {"token": "dummy"}
     hdr = os.path.join(tmp, "h")
     fd = os.open(hdr, os.O_WRONLY | os.O_CREAT, 0o600)
     with os.fdopen(fd, "w") as f:
         f.write("X-Treg-Token: %s\n" % cfg["token"])
         if cfg.get("active_org"):
             f.write("X-Treg-Org: %s\n" % cfg["active_org"])
+    return hdr
+
+
+def clean(tmp):
+    for f in os.listdir(tmp):
+        os.remove(os.path.join(tmp, f))
+    os.rmdir(tmp)
+
+
+class DailyLimit(Exception):
+    pass
+
+
+def upload(video, title, desc, tags, thumbnail=None, privacy="private", category="28"):
+    """Upload one video. Returns its YouTube id. Raises DailyLimit when YouTube's daily allowance is used up."""
+    tmp = tempfile.mkdtemp()
+    hdr = headers(tmp)
     try:
-        video = fetch(a.video, os.path.join(tmp, "video.mp4"))
+        video = fetch(video, os.path.join(tmp, "video.mp4"))
         size = os.path.getsize(video)
-        title, desc, tags = parse_copy(a.copy)
-        status = {"privacyStatus": a.privacy, "selfDeclaredMadeForKids": False, "containsSyntheticMedia": True}
+        status = {"privacyStatus": privacy, "selfDeclaredMadeForKids": False, "containsSyntheticMedia": True}
         meta = os.path.join(tmp, "meta.json")
-        json.dump({"snippet": {"title": title, "description": desc, "tags": tags, "categoryId": a.category,
+        json.dump({"snippet": {"title": title, "description": desc, "tags": tags, "categoryId": category,
                                "defaultLanguage": "en", "defaultAudioLanguage": "en-IN"}, "status": status}, open(meta, "w"))
 
         # 1. start the session
@@ -82,11 +92,9 @@ def main():
         loc = re.search(r"(?im)^location:\s*(\S+)", heads)
         if not loc:
             body = open(bfile).read()
-            if "video_insert" in body or "Quota exceeded" in body:
-                print("blocked: daily upload allowance used up (resets 08:00 UTC)")
-                sys.exit(3)
-            print("no upload address returned:", re.findall(r"(?m)^HTTP/\S+ \d+", heads), body[:400])
-            sys.exit(1)
+            if "video_insert" in body or "Quota exceeded" in body or "uploadLimitExceeded" in body or re.search(r"(?m)^HTTP/\S+ 429", heads):
+                raise DailyLimit()
+            raise RuntimeError("no upload address returned: %s %s" % (re.findall(r"(?m)^HTTP/\S+ \d+", heads), body[:400]))
         session = loc.group(1)
 
         # 2. send the bytes: through treg first, then straight to the session address
@@ -97,23 +105,52 @@ def main():
             if '"id"' in out:
                 break
             print("upload attempt did not return a video:", (out or err)[:300])
-        vid = json.loads(out)["id"] if '"id"' in out else None
-        if not vid:
-            sys.exit(1)
-        print("uploaded as %s:" % a.privacy, vid)
+        if '"id"' not in out:
+            raise RuntimeError("upload did not return a video id")
+        vid = json.loads(out)["id"]
 
         # 3. thumbnail
-        if a.thumbnail:
-            th = fetch(a.thumbnail, os.path.join(tmp, "thumb.png"))
+        if thumbnail:
+            th = fetch(thumbnail, os.path.join(tmp, "thumb.png"))
             out, _ = curl(["-X", "POST", TREG + YT + "upload/youtube/v3/thumbnails/set?videoId=%s&uploadType=media" % vid,
                            "-H", "Content-Type: image/png", "--data-binary", "@" + th], hdr)
             print("thumbnail:", "set" if '"items"' in out else out[:300])
-
-        print("https://www.youtube.com/watch?v=" + vid)
+        return vid
     finally:
-        for f in os.listdir(tmp):
-            os.remove(os.path.join(tmp, f))
-        os.rmdir(tmp)
+        clean(tmp)
+
+
+def status(ids):
+    """privacyStatus and uploadStatus for a list of video ids."""
+    tmp = tempfile.mkdtemp()
+    hdr = headers(tmp)
+    try:
+        out, _ = curl([TREG + YT + "youtube/v3/videos?part=status,snippet&id=" + ",".join(ids)], hdr)
+        return {i["id"]: {"privacy": i["status"]["privacyStatus"], "upload": i["status"]["uploadStatus"], "title": i["snippet"]["title"]}
+                for i in json.loads(out).get("items", [])}
+    finally:
+        clean(tmp)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--video", required=True)
+    ap.add_argument("--copy", required=True, help="markdown file with Title, Description, Tags sections")
+    ap.add_argument("--thumbnail")
+    ap.add_argument("--privacy", default="private", choices=["private", "unlisted", "public"])
+    ap.add_argument("--category", default="28")
+    a = ap.parse_args()
+    title, desc, tags = parse_copy(a.copy)
+    try:
+        vid = upload(a.video, title, desc, tags, a.thumbnail, a.privacy, a.category)
+    except DailyLimit:
+        print("blocked: daily upload allowance used up (resets 08:00 UTC)")
+        sys.exit(3)
+    except RuntimeError as e:
+        print(e)
+        sys.exit(1)
+    print("uploaded as %s:" % a.privacy, vid)
+    print("https://www.youtube.com/watch?v=" + vid)
 
 
 if __name__ == "__main__":

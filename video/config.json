@@ -1,0 +1,55 @@
+{
+  "caps": {
+    "per_video_usd": 9,
+    "month_usd": 250,
+    "key_floor_usd": 10,
+    "max_narration_sec": 165
+  },
+  "length_sec": {
+    "long": [
+      75,
+      190
+    ],
+    "short": [
+      15,
+      90
+    ]
+  },
+  "shorts_per_video": 4,
+  "voice": {
+    "voice_id": "gWtQcILcL6LhSLaUvZWx",
+    "name": "Karan - Calm and Authoritative",
+    "model_id": "eleven_v4",
+    "usd_per_sec": 0.003
+  },
+  "presenter": {
+    "model": "heygen/avatar-iv",
+    "usd_per_sec": 0.05,
+    "aspect_ratio": "1:1",
+    "resolution": "1080p",
+    "image": "video/lib/presenter-1024.png",
+    "motion_prompt": "A calm, friendly presenter speaking to camera with subtle natural head movement, steady eye contact and a relaxed expression. Shoulders stay still. Camera locked off."
+  },
+  "music": [
+    "video/lib/music-01.mp3"
+  ],
+  "storage": {
+    "bucket": "blog-images",
+    "lib": "video/lib",
+    "tmp": "video/tmp"
+  },
+  "site": "https://www.aiaccountant.com",
+  "forbidden": [
+    "₹",
+    "rupee",
+    "(?<![a-z])rs\\.?\\s?[0-9]",
+    "\\binr\\b",
+    "korefi",
+    "\\buat\\b"
+  ],
+  "words_per_sec": 2.67,
+  "closing_scene": {
+    "lib": "closing-v1",
+    "text": "Your books stay in Tally, and nothing is posted until you approve it. Try it with your own data at AI Accountant dot com."
+  }
+}

@@ -9,7 +9,7 @@ def norm(u):
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from gsc_call import gsc
 tasks = json.loads(subprocess.run(['curl', '-s', BASE + '?select=task_key,status,page_url,live_at,drafted_at,updated_at,body->build->>url&is_active=eq.true&status=in.(Live,Done)'] + H, capture_output=True).stdout)
-tasks = [t for t in tasks if (t['page_url'] or t['url'] or '').startswith('http')]
+tasks = [t for t in tasks if (t['page_url'] or t['url'] or '').startswith('http') and 'aiaccountant.com' in (t['page_url'] or t['url'])]  # our own pages only; video tasks carry a YouTube link
 end = datetime.date.today() - datetime.timedelta(days=1); start = end - datetime.timedelta(days=27)
 win = {'startDate': str(start), 'endDate': str(end), 'dataState': 'all'}
 by = {}; off = 0   # page -> query -> [clicks, impressions, position weighted by impressions]; the site answers on www and non-www, so add them up

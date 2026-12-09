@@ -136,6 +136,13 @@ function Win({ results, mine }) {
 }
 
 // ---- what the agent did: section labels and bullets when the note is written that way, a plain paragraph otherwise
+// a line that ends in a web address shows the address as a link
+function Linked({ text }) {
+  const m = String(text).match(/^(.*?)(https:\/\/\S+)$/);
+  if (!m) return text;
+  return <>{m[1]}<a href={m[2]} target="_blank" rel="noopener noreferrer">{m[2].replace(/^https:\/\/(www\.)?/, '')} ↗</a></>;
+}
+
 function AgentNote({ text }) {
   const lines = String(text).split('\n').map((l) => l.trim()).filter(Boolean);
   if (!lines.some((l) => l.startsWith('- '))) return <p className="rd-agent-note"><b>What the agent did:</b> {text}</p>;
@@ -146,7 +153,7 @@ function AgentNote({ text }) {
   }
   return (
     <div className="rd-agent-note rd-agent-list"><b>What the agent did</b>
-      {groups.map((g, i) => <div key={i}>{g.label ? <h5>{g.label}</h5> : null}<ul>{g.items.map((it, j) => <li key={j}>{it}</li>)}</ul></div>)}
+      {groups.map((g, i) => <div key={i}>{g.label ? <h5>{g.label}</h5> : null}<ul>{g.items.map((it, j) => <li key={j}><Linked text={it} /></li>)}</ul></div>)}
     </div>
   );
 }
@@ -168,11 +175,12 @@ function TaskDetail({ t, body, failed, questions, openQ, assign, saving, canPubl
       </div>
       {t.state === 'draft' || t.state === 'live' ? (
         <div className={`rd-agent ${t.state}`}>
-          <p>{t.state === 'live' ? <><b>Live since {t.liveAt}.</b> Drafted by the {t.agent || 'Webflow agent'} on {t.draftedAt}.</>
+          <p>{t.state === 'live' && t.channel === 'YouTube' ? <><b>Live on YouTube since {t.liveAt}.</b> Made and published by the {t.agent || 'Video agent'}.</>
+            : t.state === 'live' ? <><b>Live since {t.liveAt}.</b> Drafted by the {t.agent || 'Webflow agent'} on {t.draftedAt}.</>
             : <><b>Drafted by the {t.agent || 'Webflow agent'} on {t.draftedAt}.</b> Saved in Webflow as a draft{t.assignee ? `, with ${t.assignee} to review` : ''}.</>}</p>
           <div className="rd-agent-act">
             {t.draftUrl ? <a href={t.draftUrl} target="_blank" rel="noopener noreferrer">Open in Webflow ↗</a> : null}
-            {t.state === 'live' && t.pageUrl ? <a href={t.pageUrl} target="_blank" rel="noopener noreferrer">Open the page ↗</a> : null}
+            {t.state === 'live' && t.pageUrl ? <a href={t.pageUrl} target="_blank" rel="noopener noreferrer">{t.channel === 'YouTube' ? 'Watch on YouTube ↗' : 'Open the page ↗'}</a> : null}
             {t.state === 'draft' && canPublish ? <button type="button" disabled={publishing === t.key} onClick={() => publish(t.key)}>{publishing === t.key ? 'Publishing…' : 'Publish'}</button> : null}
           </div>
           {pubError ? <p className="rd-agent-err" role="status">{pubError}</p> : null}
