@@ -1245,3 +1245,12 @@ Owner agreed to four changes; applied to the posts the Webflow agent created or 
 - A trial run of the runbook on the purchase-entry group is in progress; result to follow.
 - Test-app login for the video agent (owner, 9 Dec: "add it somewhere yourself, not a privacy issue"): stored in a private Supabase storage bucket, `agent-private`, readable only with the service-role key. It is not in the repository and not reachable by a public link (checked). `pick.py` and `app.js` read it themselves when the environment has no login set; a fresh login from it was tested and works.
 - Found while checking: scheduled sessions have no treg sign-in, so the YouTube upload would be refused there, and the 9 Dec "AEO recommendations refresh" run stopped for the same reason ("invalid token"). Fix is one setting only the owner can make: a network secret for `treg.to` with header `X-Treg-Token` on the Default environment. The secure form could not save it from this session. `scripts/recs/gsc_call.py` now takes the proxy route when the treg command is not signed in.
+
+## 9 Dec 2026: MQLs (deals with Deal Source = AiA-Organic), November and December to date
+
+- Owner's definition: an MQL is a deal whose Deal Source is organic. The HubSpot deal property is `deal_source` (the other one, `deal_source_aia_us`, is empty on every deal in the period).
+- Deals created 1 Nov to 9 Dec 2026 with Deal Source "AiA-Organic": 503. November 370, December (1 to 9) 133. By pipeline: AiA 461, AiA Enterprise 42. A further 13 deals carry "VA-Organic" and are not counted.
+- By week starting Monday: 26 Oct (1 Nov only) 6, 2 Nov 77, 9 Nov 97, 16 Nov 80, 23 Nov 96, 30 Nov 95, 7 Dec (three days) 52.
+- For scale, all deals in the period: 6,182, of which AiA-Meta Ads 5,255, AiA PLG Signup 98, AiA-GAds 73, no source 238.
+- HubSpot's own first-visit source on those 503 deals: Referrals 110, Organic Search 100, Offline 99, Direct 82, Organic Social 52, Paid Social 31, Other Campaigns 22, AI Referrals 6, Paid Search 1. So "AiA-Organic" as a deal source is wider than "came from Google search".
+- Dashboard: video tasks now show "Live on YouTube since" and a watch link; deployed and checked on the live site.
