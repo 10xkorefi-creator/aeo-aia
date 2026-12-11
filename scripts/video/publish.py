@@ -69,7 +69,7 @@ def finish(run, group, spec, items, get_file):
                 note = 'Long video:\n- %s: %s\nShort for this search:\n- %s: %s' % (items[0]['title'], done['long']['url'], it['title'], done[it['name']]['url'])
                 if vlib.rpc('aeo_video_task_live', {'task_key': k, 'url': done['long']['url'], 'note': note}) == 'live': marked.append(k)
     allup = all(it['name'] in done for it in items)
-    save('published' if allup else 'partial', None if allup else 'stopped at the daily YouTube upload limit; run publish.py --resume')
+    save('published' if allup else 'partial', 'all uploads confirmed public; tasks marked: %s' % (', '.join(marked) or 'none') if allup else 'stopped at the daily YouTube upload limit; run publish.py --resume')
     print('tasks marked Live:', ', '.join(marked) or 'none')
     return allup, limit, done
 
