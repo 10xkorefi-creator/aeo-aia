@@ -1284,3 +1284,14 @@ Owner agreed to four changes; applied to the posts the Webflow agent created or 
 - Video agent, checked after two scheduled days: the 10 Dec run uploaded both queued sets and made a new video. Live: bank statement (long plus 3 Shorts), purchase entry (long plus 3 Shorts), "How to Use AI in Tally Prime" (long plus 1 Short, $4.29). Total three long videos and seven Shorts.
 - Fault found and fixed: four video tasks (Y-K043, Y-K110, Y-K111, Y-K107) were still "To do" although their videos were public. The 10 Dec recommendations rebuild had switched them off five hours before the upload, and the marking function skipped switched-off tasks. The function `aeo_video_task_live` now marks the task and puts it back on the list; the four tasks are marked Live with their links. The run record's note is now rewritten when a run finishes (it still said "parked").
 - Seen, not changed: the same rebuild switched off other video tasks that were in planned groups (for example "tally ai", "ai tools for tally prime"), so the 10 Dec video covered one search instead of four.
+
+## 11 Dec 2026: results of the pages created from the dashboard
+
+- Owner asked for wins from the pages we created. 38 new blog posts are live from "New page" tasks, most since 30 Nov. Updated or re-ranked existing pages (94 tasks) are not part of this count.
+- Google's AI answers on the 29 buyer questions (tracked since 7 Dec; the posts for them went live 3 to 7 Dec): we are cited in 94 of 116 captures (81%) on 11 Dec, up from 62 of 116 (53%) on 7 Dec; named in 67%, up from 46%; cited on 25 of 29 questions. 21 of those questions cite one of the new posts, 16 of them in all four samples.
+- Two tracked keywords also cite a new post in all four samples: "tally ira pricing" and "credit card statement entry in tally prime".
+- The original 78 buyer keywords have not moved in AI answers: cited in 29% of captures on 11 Dec against 27% on 21 Nov (range 21% to 33%). Keywords where we rank in Google's top ten rose from 29 to 41.
+- Assistants, 11 Dec: answers citing one of the new posts were ChatGPT 65 of 191 answers that cite us, Gemini 80 of 180, Perplexity 63 of 174. None before 29 Nov.
+- Search Console, 13 Nov to 10 Dec, the 38 posts: about 117 clicks and 8,750 impressions; 27 posts already show on page one for at least one search. By week: 8 clicks (23 Nov), 69 (30 Nov), 48 in the first four days of 7 Dec. Strongest: vyapar-taxone-pricing 2,620 impressions at position 6.6; suvit-pricing 687 at 7.3; tally-docs-by-ira-free-or-paid 647 at 5.2; best-ai-accounting-software-for-startups 613 at 6.9 in four days; how-to-reconcile-gstr-2b-with-books 15 clicks at 5.1.
+- Leads since 23 Nov (counts only): 7 contacts read one of the new posts, 3 of them as their first page; 41 contacts read any blog post.
+- Weak spot: clicks. "vyapar taxone" showed 1,687 times at position 6.8 for 1 click.
