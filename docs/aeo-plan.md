@@ -1334,3 +1334,11 @@ AI answers (run R20261211-S1, 78 buyer keywords):
 - Errors about us in answers: invented prices, Zoho Books support, "3,000 businesses", "3-day trial", approval workflows.
 
 Reading: 1,000 clicks a month is not reachable for a single product page from buying searches at rank 3. Realistic for product pages as a set is 1,000 to 1,500 a month within about three months (from 75), with the bank statement page the one candidate for 1,000 alone if it carries the converter tool. Generic calculators bring clicks but not deals. No site change was made; proposals are with the owner.
+
+## 11 Dec 2026: "best ai tool for tally prime" on ChatGPT, owner's test against our captures
+
+- Owner asked ChatGPT this prompt 3 to 4 times in an incognito tab and was never shown AI Accountant, while the dashboard showed us named in 2 of 3 answers on 11 Dec.
+- Checked with 8 fresh captures of the exact prompt (same capture service, India, about $0.016): named in 2 of 8, at positions 3 and 4. Every answer puts Tally's Docs by Ira first, AutoTally.ai second (8 of 8) and KolossusAI in the list (8 of 8).
+- History for this prompt on ChatGPT: named in 22 of 26 answers from 17 Nov to 3 Dec; 4 of 14 since 7 Dec (0 of 3, 2 of 3, 2 of 8). AutoTally.ai first appeared on 7 Dec; KolossusAI on 29 Nov.
+- Sources in the 8 answers: tallysolutions.com 8, kolossusai.in 8, autotally.ai 7, taxone.vyapar.com 6, tallykipathshala.com 5, numbro.co 5 (a "Tally AI tools compared" post, which does name us), aiaccountant.com 4.
+- Reading: the owner's observation is right. Three samples a run is too few to show a prompt as won; the 11 Dec figure was a lucky draw. Both newcomers are cited by their home pages, whose titles are plainly about AI for Tally.
