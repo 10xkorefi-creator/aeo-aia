@@ -1342,3 +1342,10 @@ Reading: 1,000 clicks a month is not reachable for a single product page from bu
 - History for this prompt on ChatGPT: named in 22 of 26 answers from 17 Nov to 3 Dec; 4 of 14 since 7 Dec (0 of 3, 2 of 3, 2 of 8). AutoTally.ai first appeared on 7 Dec; KolossusAI on 29 Nov.
 - Sources in the 8 answers: tallysolutions.com 8, kolossusai.in 8, autotally.ai 7, taxone.vyapar.com 6, tallykipathshala.com 5, numbro.co 5 (a "Tally AI tools compared" post, which does name us), aiaccountant.com 4.
 - Reading: the owner's observation is right. Three samples a run is too few to show a prompt as won; the 11 Dec figure was a lucky draw. Both newcomers are cited by their home pages, whose titles are plainly about AI for Tally.
+
+## 11 Dec 2026: email to the-ai-future.com (task O-f892fdf4)
+
+- The author replied on LinkedIn asking to be emailed. Owner sent the email on 11 Dec to the site's address: asks for a place in "Best AI bookkeeper tools in 2026" and offers a link from our blog in return. No payment (owner's call: the site's domain rating is low; Ahrefs shows ours at 49 and theirs at 16).
+- Task note updated with the date and what was offered. Status left at To do. No automatic LinkedIn follow-up goes to him because he replied.
+- Reminder set for 16 Dec, 10:30 am IST, to check for a reply.
+- Open: which of our blog posts would carry the link to his site.
