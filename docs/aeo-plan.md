@@ -1295,3 +1295,42 @@ Owner agreed to four changes; applied to the posts the Webflow agent created or 
 - Search Console, 13 Nov to 10 Dec, the 38 posts: about 117 clicks and 8,750 impressions; 27 posts already show on page one for at least one search. By week: 8 clicks (23 Nov), 69 (30 Nov), 48 in the first four days of 7 Dec. Strongest: vyapar-taxone-pricing 2,620 impressions at position 6.6; suvit-pricing 687 at 7.3; tally-docs-by-ira-free-or-paid 647 at 5.2; best-ai-accounting-software-for-startups 613 at 6.9 in four days; how-to-reconcile-gstr-2b-with-books 15 clicks at 5.1.
 - Leads since 23 Nov (counts only): 7 contacts read one of the new posts, 3 of them as their first page; 41 contacts read any blog post.
 - Weak spot: clicks. "vyapar taxone" showed 1,687 times at position 6.8 for 1 click.
+
+## 11 Dec 2026: product page research (search demand, our pages, buyers, AI answers)
+
+Owner's goal: product pages above 1,000 clicks a page, first page in Google and in AI answers, leads up several fold. Research limit $4 on treg; spent $0.80 (Google India results for 57 searches). REA SEO not used, by instruction. Ahrefs keyword calls were refused (plan is Free), so volumes come from the Google Ads based figures in the paid results and from Search Console. WhatsApp chats were not read. Working files are in the session scratchpad under `pp/` and are not in the repository.
+
+Search demand, India, searches a month by job (upper bounds; the source overstates, for example "ai for accountants" shows 4,400 a month but Search Console recorded 144 impressions in 90 days):
+- Purchase bill or PDF invoice to Tally 7,460; Excel to Tally 6,940; invoice OCR and payables 6,210; GST reconciliation 5,520; Tally on mobile 5,380; bank statement to Tally 4,700; Tally automation and AI 3,410; vendor reconciliation 2,670; bank reconciliation 1,420; manufacturing 360; hotel 320.
+- Largest single buying search: "purchase entry in tally", 2,400.
+- Free-tool searches are far larger: invoice generator 150,180, bank statement converter 50,030, HSN finder 34,310, TDS calculator 24,540.
+- Rule-of-thumb click share (8% at rank 3, 25% at rank 1): no product job reaches 1,000 clicks a month for one page at rank 3; the range is about 270 to 600 for a whole job. Only free tools clear 1,000.
+- Top three results across the 57 searches: product or feature pages 54 spots, free tools 36, guides 35, videos 18, lists 14. Winning product pages are single-purpose and named after the job. Google showed an AI answer on all 57.
+- No product page of ours ranked for any of the 57. Our ranks come from blog posts and the home page.
+
+Our pages (Search Console 11 Sep to 9 Dec):
+- 90-day clicks: gst-reconciliation 91, bookkeeping-automation 74 (3 non-brand), vendor-bill-matching 9, mis-reporting 4, manufacturing 3, hospitality 0.
+- Top 40 buying searches: Google picks a blog post for 25, the home page for 14, a product page for none. On 159 of 215 buying searches where a product page shows, another of our pages ranks above it.
+- No product page exists for purchase bill to Tally under that name, bank statement to Tally, Excel to Tally, invoice OCR, payables or bank reconciliation.
+- `/gst-recon` (old page) wins GST searches: 262 clicks, rank 1 to 2 for "gst reconciliation ai tool"; five of our pages compete on GST.
+- No product page has a table or links to a blog post or another product page. The footer links to no product page. 21 of the top 60 blog posts (4,180 clicks) link to no product page. Anchor text uses internal names, not buyers' words.
+- All six are indexed; no crawler blocks. Empty and test pages are indexed or in the sitemap (`/product-hub`, `/automated-purchase-bill-processing`, `/ca-mcp-page`, `/testing-page`, `/gads/untitled`).
+- Fact mismatches with the facts file: "450+ clients" (file 500+); "Zoho Books or Tally" (file Tally only); manufacturing page says 98% accuracy, 2 to 3 days setup, 200+ bills (file about 95%, about 15 minutes, up to 100); `/gst-recon` shows a rupee price; hospitality promises a 14-day money-back guarantee; the bookkeeping page gives three accuracy figures.
+
+Free tools (checked in this session): 23 resource and tool pages, 5,634 clicks in 90 days (GST late fee calculator 2,089, GST return status 763, bank statement converter 232 at position 13.5). Contacts from tools since 1 Oct: 531, with 4 deals and no customers; all 4 deals came from the bank statement converter.
+
+Buyers (HubSpot, deals 1 Oct to 10 Dec, 9,153):
+- Team size answered on 45%: 1 to 3 = 2,238; 3 to 5 = 600; 5 to 10 = 354; 10+ = 350. Teams of 5+ are 704 deals (17% of answers; 21% in Organic).
+- Paid 39. Organic pays at 7 of 777 (0.9%), Meta at 24 of 7,501 (0.3%).
+- Of the 704 deals from teams of 5+: 229 "yet to reach out", 81 did not pick up, 8 reached discovery, 7 trial, 1 quotation.
+- What bigger teams ask for: 20 to 50+ purchase bills a day typed by hand; GSTR-2B matching in Excel; PO and GRN against invoice; bank entries and vendor statements; maker-checker and roles; branches and cost centres; director sign-off. Lost reasons (318): pricing 107, unresponsive 82, management did not agree 32.
+- Meta ads, 12 Oct to 10 Dec, Rs 43.5 lakh, 1,788 leads: best message "500+ businesses stopped making accountants type bills by hand; 15-minute demo on your Tally" (644 leads, Rs 1,929 each); generic "automate accounting" worst (Rs 4,320).
+- Only 36 deals saw a product page before the deal; none of the 22 Organic ones reached a demo. Page-view tracking covers 17% of deals.
+
+AI answers (run R20261211-S1, 78 buyer keywords):
+- Links cited by Google: vendor blog posts 27%, competitor product pages 18%, YouTube 16%. Our product pages: none. We are absent on 52 of 78; on 48 of those a competitor product, home or tool page is cited.
+- Assistants on 58 buying prompts name us in 26% (ChatGPT), 51% (Gemini), 52% (Perplexity). Sources they cite: list posts 808, competitor product pages 745, our blog 324, our product pages 29.
+- Answers compare on GST (83%), built into Tally or separate (72%), setup (71%), price (70%), posts to Tally (68%), who it suits (68%). Cited competitor product pages: median 1,705 words, plain answer at the top on 14 of 16, FAQ on all, steps on 11, a price or plan on 11. Ours: median 1,098 words, price or plan on 2 of 6, steps on 2.
+- Errors about us in answers: invented prices, Zoho Books support, "3,000 businesses", "3-day trial", approval workflows.
+
+Reading: 1,000 clicks a month is not reachable for a single product page from buying searches at rank 3. Realistic for product pages as a set is 1,000 to 1,500 a month within about three months (from 75), with the bank statement page the one candidate for 1,000 alone if it carries the converter tool. Generic calculators bring clicks but not deals. No site change was made; proposals are with the owner.
