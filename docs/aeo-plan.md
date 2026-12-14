@@ -1358,3 +1358,10 @@ Reading: 1,000 clicks a month is not reachable for a single product page from bu
 - Terms: paid placement, $60, agreed on LinkedIn from Wasif's account. Payment was pending when this was written. Not yet confirmed in writing: that the placement is permanent and stays at number 1. The message asking for that confirmation, approved on 11 Dec, was never sent; the owner handled the conversation.
 - Task O-01ff55c6 is now Live with LinkedIn stage "Listed", the page address, and a note with the points above.
 - Not checked by us: the entry's position on the page and the rest of the copy, because techstory.in refuses automated readers (HTTP 403). To watch: whether Perplexity starts naming us on the question that cites this list, from the next run onwards.
+
+## 14 Dec 2026: banner wording for live outreach tasks (task O-01ff55c6)
+
+- The owner pointed out that the live task read "Drafted by the Webflow agent on ." although the placement was won by Wasif's LinkedIn outreach, run by the outreach agent.
+- Database: the task's agent is now "Outreach agent" (was empty, so the page fell back to "Webflow agent").
+- Code: `dashboard/components/rec-board.js` now has its own wording for outreach tasks that are live: "Live since <date>. Won through LinkedIn outreach from Wasif's account, run by the Outreach agent." Committed and pushed (1d48b55).
+- Not live yet: the dashboard is not rebuilt by a push (GitHub shows no Vercel deployments on the repository), and this session has no access to the Vercel team, so it could not be deployed from here. Until it is deployed the page reads "Drafted by the Outreach agent on ." An access link for the Vercel team was sent to the owner.
