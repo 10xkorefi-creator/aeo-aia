@@ -1349,3 +1349,12 @@ Reading: 1,000 clicks a month is not reachable for a single product page from bu
 - Task note updated with the date and what was offered. Status left at To do. No automatic LinkedIn follow-up goes to him because he replied.
 - Reminder set for 16 Dec, 10:30 am IST, to check for a reply.
 - Open: which of our blog posts would carry the link to his site.
+
+## 14 Dec 2026: techstory.in placement live (task O-01ff55c6)
+
+- Rohan Mathawan (techstory.in, Domain Rating 72) added AI Accountant to "Top 10 AI Tools for Accountants" (`https://techstory.in/top-10-ai-tools-for-accountants/`), the list Perplexity cites in 3 of 3 answers on one tracked question.
+- We supplied the entry copy (heading "AI Accountant: AI Bookkeeping Automation for Tally", about 150 words, a "Best for" line, no price) and a 16:9 image (logo, four-step flow, four figures from the company facts file), both matched to the format of the other entries on the list.
+- Link check, from the owner's screenshot of the page code: anchor text "AI Accountant" to `https://www.aiaccountant.com/`, `rel="noopener"` only, so the link is followed and not marked sponsored.
+- Terms: paid placement, $60, agreed on LinkedIn from Wasif's account. Payment was pending when this was written. Not yet confirmed in writing: that the placement is permanent and stays at number 1. The message asking for that confirmation, approved on 11 Dec, was never sent; the owner handled the conversation.
+- Task O-01ff55c6 is now Live with LinkedIn stage "Listed", the page address, and a note with the points above.
+- Not checked by us: the entry's position on the page and the rest of the copy, because techstory.in refuses automated readers (HTTP 403). To watch: whether Perplexity starts naming us on the question that cites this list, from the next run onwards.
