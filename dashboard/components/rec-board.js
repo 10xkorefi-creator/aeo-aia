@@ -176,6 +176,7 @@ function TaskDetail({ t, body, failed, questions, openQ, assign, saving, canPubl
       {t.state === 'draft' || t.state === 'live' ? (
         <div className={`rd-agent ${t.state}`}>
           <p>{t.state === 'live' && t.channel === 'YouTube' ? <><b>Live on YouTube since {t.liveAt}.</b> Made and published by the {t.agent || 'Video agent'}.</>
+            : t.state === 'live' && t.channel === 'Outreach' ? <><b>Live since {t.liveAt}.</b> Won through LinkedIn outreach{body?.contact?.li_sender ? ` from ${body.contact.li_sender}'s account` : ''}, run by the {t.agent || 'Outreach agent'}.</>
             : t.state === 'live' ? <><b>Live since {t.liveAt}.</b> Drafted by the {t.agent || 'Webflow agent'} on {t.draftedAt}.</>
             : <><b>Drafted by the {t.agent || 'Webflow agent'} on {t.draftedAt}.</b> Saved in Webflow as a draft{t.assignee ? `, with ${t.assignee} to review` : ''}.</>}</p>
           <div className="rd-agent-act">
