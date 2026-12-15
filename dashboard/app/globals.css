@@ -952,3 +952,19 @@ tr.is-imp td { background: rgba(209, 36, 47, 0.06); }
 .rb-back b { font-weight: 600; white-space: nowrap; }
 .rb-back i { font-style: normal; color: var(--muted-foreground); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
 .rb-close:has(.rb-back) { margin-bottom: 14px; align-items: center; }
+
+/* Recommendations: the tasks view, with a card per channel and filters for channel and status */
+.rk-views { width: fit-content; }
+.rk-sum { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 8px; }
+.rk-card { display: flex; flex-direction: column; align-items: stretch; gap: 6px; height: auto; padding: 11px 13px 12px; border: 1px solid var(--border); border-radius: calc(var(--radius) + 2px); background: var(--card); color: var(--foreground); font: inherit; text-align: left; cursor: pointer; box-shadow: none; }
+.rk-card.on { border-color: var(--foreground); box-shadow: inset 0 0 0 1px var(--foreground); }
+.rk-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) { .rk-card:not(.on):hover { border-color: var(--ring); } }
+.rk-name { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 500; }
+.rk-num { font-size: 12.5px; color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
+.rk-num b { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; color: var(--foreground); margin-right: 3px; }
+.rk-bar { height: 4px; border-radius: 2px; background: var(--muted); overflow: hidden; }
+.rk-bar i { display: block; height: 100%; background: var(--up-ink); border-radius: 2px; }
+.rk-sub { font-size: 12px; color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
+table.rt.rk th:nth-child(4) { width: 118px; } table.rt.rk th:nth-child(5) { width: 100px; }
+@media (max-width: 560px) { .rk-sum { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

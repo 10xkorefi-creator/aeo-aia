@@ -44,18 +44,19 @@ export default async function Recommendations({ searchParams }) {
     <>
       <div className="pagehead">
         <div><h1>Recommendations</h1>
-          <p className="hint">What to do next, as tasks. For each question we track, the sources each assistant cited decide the task and where it goes. Click a row for the details.</p></div>
+          <p className="hint">What to do next, as tasks. For each question we track, the sources each assistant cited decide the task and where it goes. See the work by prompt, or by task with filters for channel and status.</p></div>
       </div>
       <RecBoard
         tasks={tasks.map((t) => ({ key: t.task_key, title: t.title, channel: t.channel, kind: t.kind, priority: t.priority || 'Low', assistants: t.assistants || [], assignee: t.assignee || null, done: t.status === 'Done',
           state: t.status === 'Draft' ? 'draft' : t.status === 'Live' ? 'live' : t.status === 'Done' ? 'done' : 'todo', agent: t.agent || null,
-          draftedAt: when(t.drafted_at), liveAt: when(t.live_at), draftUrl: t.draft_url || null, agentNote: t.agent_note || null, pageUrl: t.page_url || null,
+          draftedAt: when(t.drafted_at), liveAt: when(t.live_at), liveTs: t.live_at ? new Date(t.live_at).getTime() : null, draftUrl: t.draft_url || null, agentNote: t.agent_note || null, pageUrl: t.page_url || null,
           outreach: t.li_stage && t.li_stage !== 'Message drafted' ? t.li_stage : null, important: t.li_stage === 'Replied',
           start: t.start_here, targets: [...(t.prompt_keys || []), ...(t.keyword_ids || [])] }))}
         questions={questions.map((x) => ({ key: x.q_key, kind: x.kind, label: x.label, text: x.text, stage: x.stage, priority: x.priority, start: x.start_here,
           volume: x.volume === null ? null : Number(x.volume), rank: x.organic_rank === null ? null : Number(x.organic_rank), tasks: Number(x.tasks), cells: x.cells || {} }))}
         baseline={baseline} leads={leads} canPublish={hasWebflow()}
-        initial={typeof sp?.task === 'string' ? { task: sp.task } : typeof sp?.q === 'string' ? { q: sp.q } : null} />
+        initial={{ ...(typeof sp?.task === 'string' ? { task: sp.task } : typeof sp?.q === 'string' ? { q: sp.q } : {}),
+          view: sp?.view === 'tasks' ? 'tasks' : null, channel: typeof sp?.channel === 'string' ? sp.channel : null, status: typeof sp?.status === 'string' ? sp.status : null }} />
     </>
   );
 }

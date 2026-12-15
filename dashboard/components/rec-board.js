@@ -323,6 +323,31 @@ function Score({ c }) {
 // Has this task been acted on: published, drafted, done, or outreach under way
 const acted = (t) => !!(t.done || t.state === 'draft' || t.state === 'live' || (t.outreach && t.outreach !== 'Left out'));
 
+// The tasks view. One status per task: done (live, marked done, or a listing won), in progress (a draft to review,
+// or outreach under way), not started, or dropped (outreach that ended without a listing).
+const ENDED = ['Left out', 'No response', 'Declined'];
+const STATUS = [['done', 'Done'], ['progress', 'In progress'], ['todo', 'Not started'], ['dropped', 'Dropped']];
+const statusOf = (t) => (t.done || t.state === 'live' || t.outreach === 'Listed' ? 'done' : ENDED.includes(t.outreach) ? 'dropped' : t.state === 'draft' || t.outreach ? 'progress' : 'todo');
+const TaskStatus = ({ t }) => {
+  const s = statusOf(t);
+  if (s === 'done') return t.state === 'live' ? <span className="rt-state live">Live</span> : t.outreach === 'Listed' ? <span className="rt-state live">Listed</span> : <Done />;
+  if (s === 'progress') return t.state === 'draft' ? <span className="rt-state draft">Draft</span> : <span className={`rt-state li ${t.important ? 'replied' : ''}`}>{t.outreach}</span>;
+  return <span className="rt-plain">{s === 'dropped' ? t.outreach : 'Not started'}</span>;
+};
+const dayOf = (v) => (v ? v.split(',')[0] : null);
+
+// One card per channel: how much of its work is done. A click filters the table to that channel.
+function ChannelCard({ name, c, on, onClick }) {
+  return (
+    <button type="button" className={`rk-card${on ? ' on' : ''}`} aria-pressed={on} onClick={onClick}>
+      <span className="rk-name">{name === 'All' ? 'All channels' : <><ChannelIcon channel={name} />{name}</>}</span>
+      <span className="rk-num"><b>{c.done}</b> of {c.total} done</span>
+      <span className="rk-bar" aria-hidden="true"><i style={{ width: `${c.total ? Math.round((c.done / c.total) * 100) : 0}%` }} /></span>
+      <span className="rk-sub">{c.progress ? `${c.progress} in progress, ` : ''}{c.todo} not started</span>
+    </button>
+  );
+}
+
 // The work done for one prompt, in one glance: how many of its tasks are acted on, with drafts and replies called out
 function Work({ w }) {
   if (!w.total) return <span className="rb-na">–</span>;
@@ -344,6 +369,9 @@ export function RecBoard({ tasks: initialTasks, questions, baseline, leads, init
   const [prio, setPrio] = useState('');
   const [work, setWork] = useState('');
   const [qkind, setQkind] = useState('');
+  const [view, setView] = useState(initial?.view === 'tasks' ? 'tasks' : 'prompts');
+  const [chan, setChan] = useState(initial?.channel && initialTasks.some((t) => t.channel === initial.channel) ? initial.channel : '');
+  const [stat, setStat] = useState(STATUS.some(([k]) => k === initial?.status) ? initial.status : '');
   const [saving, setSaving] = useState(null);
   const [failed, setFailed] = useState(false);
   const [detail, setDetail] = useState({});
@@ -369,6 +397,15 @@ export function RecBoard({ tasks: initialTasks, questions, baseline, leads, init
     fetch(`/api/rec-item?${open.type}=${encodeURIComponent(open.key)}`).then((r) => (r.ok ? r.json() : Promise.reject())).then((j) => setDetail((d) => ({ ...d, [id]: j.body })))
       .catch(() => { asked.current.delete(id); setLoadFailed(true); });
   }, [id]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // the view and its filters live in the address, so a filtered list can be shared as a link
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    for (const [k, v] of [['view', view === 'tasks' ? 'tasks' : ''], ['channel', view === 'tasks' ? chan : ''], ['status', view === 'tasks' ? stat : '']]) {
+      if (v) url.searchParams.set(k, v); else url.searchParams.delete(k);
+    }
+    window.history.replaceState(null, '', url);
+  }, [view, chan, stat]);
 
   const [publishing, setPublishing] = useState(null);
   const [pubError, setPubError] = useState(null);
@@ -420,8 +457,60 @@ export function RecBoard({ tasks: initialTasks, questions, baseline, leads, init
   const back = () => setOpen({ type: 'q', key: open.from });
   const waiting = questions.reduce((a, x) => a + W(x).drafts, 0);
 
+  // tasks view: counts per channel, then the rows for the chosen channel and status
+  const tally = (list) => list.reduce((c, t) => { c.total += 1; c[statusOf(t)] += 1; return c; }, { total: 0, done: 0, progress: 0, todo: 0, dropped: 0 });
+  const channels = [...CHANNEL_ORDER.filter((c) => tasks.some((t) => t.channel === c)), ...[...new Set(tasks.map((t) => t.channel))].filter((c) => !CHANNEL_ORDER.includes(c))];
+  const inChan = tasks.filter((t) => !chan || t.channel === chan);
+  const chanTally = tally(inChan);
+  const trows = inChan.filter((t) => !stat || statusOf(t) === stat).map((t, i) => ({ t, i }))
+    .sort((a, b) => (stat === 'done' ? (b.t.liveTs || 0) - (a.t.liveTs || 0) : 0) || a.i - b.i).map((r) => r.t);
+
   return (
     <div className="rb">
+      <div className="rt-tabs rk-views" role="tablist" aria-label="View">
+        <button type="button" role="tab" aria-selected={view === 'prompts'} className={view === 'prompts' ? 'on' : ''} onClick={() => setView('prompts')}>By prompt<span>{questions.length}</span></button>
+        <button type="button" role="tab" aria-selected={view === 'tasks'} className={view === 'tasks' ? 'on' : ''} onClick={() => setView('tasks')}>By task<span>{tasks.length}</span></button>
+      </div>
+
+      {view === 'tasks' ? <>
+        <div className="rk-sum">
+          <ChannelCard name="All" c={tally(tasks)} on={!chan} onClick={() => setChan('')} />
+          {channels.map((c) => <ChannelCard key={c} name={c} c={tally(tasks.filter((t) => t.channel === c))} on={chan === c} onClick={() => setChan(chan === c ? '' : c)} />)}
+        </div>
+        <div className="rt-bar">
+          <span className="rt-count strong">{trows.length} of {tasks.length} tasks</span>
+          <div className="rt-tabs" role="group" aria-label="Status">
+            <button type="button" aria-pressed={!stat} className={!stat ? 'on' : ''} onClick={() => setStat('')}>All<span>{chanTally.total}</span></button>
+            {STATUS.filter(([k]) => k !== 'dropped' || chanTally.dropped).map(([k, label]) => (
+              <button key={k} type="button" aria-pressed={stat === k} className={stat === k ? 'on' : ''} onClick={() => setStat(stat === k ? '' : k)}>{label}<span>{chanTally[k]}</span></button>))}
+          </div>
+          <label>Channel
+            <select value={chan} onChange={(e) => setChan(e.target.value)}><option value="">All</option>{channels.map((c) => <option key={c} value={c}>{c}</option>)}</select>
+          </label>
+          {failed ? <span className="rt-fail" role="status">Could not save the assignee. Try again.</span> : null}
+        </div>
+        <div className="rt-wrap">
+          <table className="rt rk">
+            <thead><tr><th>Task</th><th>Channel</th><th>Type</th><th>Status</th><th>{stat === 'done' ? 'Live since' : 'Date'}</th><th>Assignee</th></tr></thead>
+            <tbody>
+              {trows.map((t) => (
+                <tr key={t.key} className={t.important ? 'is-imp' : undefined} onClick={() => openTask(t.key)}>
+                  <td><button type="button" className="rt-title" title={t.title} onClick={(e) => { e.stopPropagation(); openTask(t.key); }} aria-haspopup="dialog">{t.title}</button></td>
+                  <td><Channel channel={t.channel} /></td>
+                  <td><Pill kind={t.kind} /></td>
+                  <td><TaskStatus t={t} /></td>
+                  <td className="rt-plain">{dayOf(t.state === 'live' ? t.liveAt : t.state === 'draft' ? t.draftedAt : null) || '–'}</td>
+                  <td><Assignee value={t.assignee} onChange={(v) => assign(t.key, v)} saving={saving === t.key} /></td>
+                </tr>))}
+              {!trows.length ? <tr className="rt-empty"><td colSpan={6}>Nothing matches these filters.</td></tr> : null}
+            </tbody>
+          </table>
+        </div>
+        <p className="rt-note">
+          Done is a page or video that is live, or a listing won through outreach. In progress is a draft waiting for review, or outreach that has started. The date is when a task went live, or when its draft was made. Click a task to open it.{' '}
+          Built from the run of {baseline.runDate}.
+        </p>
+      </> : <>
       <div className="rt-bar">
         <span className="rt-count strong">{qrows.length} of {questions.length} prompts</span>
         <label>Show
@@ -469,6 +558,7 @@ export function RecBoard({ tasks: initialTasks, questions, baseline, leads, init
           <li>“Start here” marks six High questions where ChatGPT already links to us or names us, so the step to a full recommendation is smallest, and the four most-searched Google searches where we rank on page one and the AI Overview leaves us out. The customer questions from demo calls come right after them.</li>
         </ol>
       </details>
+      </>}
 
       <Dialog.Root open={!!(curTask || curQ)} onOpenChange={(o) => { if (!o) setOpen(null); }}>
         <Dialog.Portal>

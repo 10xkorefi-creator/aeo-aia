@@ -1365,3 +1365,13 @@ Reading: 1,000 clicks a month is not reachable for a single product page from bu
 - Database: the task's agent is now "Outreach agent" (was empty, so the page fell back to "Webflow agent").
 - Code: `dashboard/components/rec-board.js` now has its own wording for outreach tasks that are live: "Live since <date>. Won through LinkedIn outreach from Wasif's account, run by the Outreach agent." Committed and pushed (1d48b55).
 - Not live yet: the dashboard is not rebuilt by a push (GitHub shows no Vercel deployments on the repository), and this session has no access to the Vercel team, so it could not be deployed from here. Until it is deployed the page reads "Drafted by the Outreach agent on ." An access link for the Vercel team was sent to the owner.
+
+## 15 Dec 2026: Recommendations tab gets a "By task" view with filters
+
+- Asked for by the owner: a way to see the tasks done for website, YouTube or outreach, and done or pending.
+- The Recommendations tab now has two views: "By prompt" (as before) and "By task".
+- By task shows one card per channel (done out of total, in progress, not started; a click filters to that channel), status buttons (All, Done, In progress, Not started, Dropped) with counts, a channel dropdown, and a table of the tasks with channel, type, status, date and assignee. A click on a task opens it as before.
+- Status rules: Done is a page or video that is live, a task marked done, or a listing won through outreach. In progress is a draft waiting for review, or outreach from "Request sent" to "Replied". Dropped is outreach that ended as Left out, No response or Declined. Everything else is Not started.
+- With the Done filter the newest live task comes first. The view and filters are kept in the address, for example `/recommendations?view=tasks&channel=Website&status=done`, so a filtered list can be shared.
+- Files: `dashboard/components/rec-board.js`, `dashboard/app/recommendations/page.js`, `dashboard/app/globals.css`.
+- Checked: the app builds, and the view was tested in a browser with sample data at desktop and phone width (filters, counts, address, opening a task). Not checked against the live database, and not deployed: this session still has no access to the Vercel team, so the live dashboard does not show it yet (same for the banner wording fix of 14 Dec).
