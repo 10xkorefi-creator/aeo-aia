@@ -12,6 +12,7 @@ def rel(c):
     if any(k in role for k in ('founder','owner','ceo','chief executive','director')) and 'content' not in role and 'seo' not in role: return 'owner_author' if 'author' in role else 'owner'
     if 'marketing' in role or 'content' in role or 'seo' in role: return 'marketing_author' if 'author' in role else 'marketing'
     if "site's own profile" in conf: return 'site_profile'
+    if 'editor' in role: return 'editor'   # an editor found by role (not named as the page author) is not the author
     return 'author'
 out=collections.Counter()
 for x in d:

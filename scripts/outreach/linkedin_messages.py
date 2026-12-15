@@ -19,7 +19,7 @@ INTRO_OLD='I came across your "{title}" list while researching our space, and it
 import urllib.parse
 def intro(page,site,title,listy):
     path=urllib.parse.urlparse(page or '').path.rstrip('/')
-    name=re.sub(r'^www\.','',site or '').split('.')[0]
+    name=re.sub(r'^(www|tools|blog|blogs|resources)\.(?=[^.]+\.[^.]+)','',site or '').split('.')[0]   # tools.launchllama.co is named "launchllama", not "tools"
     if not path or not name: return INTRO_OLD.format(title=title)
     return INTRO.format(path=path,site=name,kind='roundups' if listy else 'pieces')
 SENT=('Message sent','Followed up','Replied','Listed','Declined','No response')
@@ -47,7 +47,7 @@ for url,ts in by.items():
     title=clean(ts[0]['body']['model'][0].get('title')) or 'best tools'
     listy=is_list(title,c.get('site') or '')
     msg=(FIRST if listy else FIRST_ART).format(name=name,intro=intro(ts[0]['body']['model'][0].get('url'),c.get('site'),title,listy)); fu=FOLLOW.format(name=name,title=title)
-    if c.get('li_stage') in SENT: out.append(('KEPT',name,title,c.get('site'))); continue   # already messaged: keep the record of what they received
+    if c.get('li_stage') in SENT+('Request sent','Connected'): out.append(('KEPT',name,title,c.get('site'))); continue   # sequence already started: keep the wording they got or are about to get (15 Dec 2026: a re-run had renamed the page for people waiting on a request)
     for t in ts:
         cc=t['contact']; cc.update(li_message=msg,li_followup=fu,li_group=len(ts)); cc.setdefault('li_stage','Message drafted')
         r=subprocess.run(['curl','-s','-o','/dev/null','-w','%{http_code}','-X','PATCH',f"{BASE}?task_key=eq.{t['task_key']}"]+H+['-H','Content-Type: application/json','-d',json.dumps({'contact':cc})],capture_output=True,text=True)
