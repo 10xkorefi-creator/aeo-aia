@@ -1375,3 +1375,12 @@ Reading: 1,000 clicks a month is not reachable for a single product page from bu
 - With the Done filter the newest live task comes first. The view and filters are kept in the address, for example `/recommendations?view=tasks&channel=Website&status=done`, so a filtered list can be shared.
 - Files: `dashboard/components/rec-board.js`, `dashboard/app/recommendations/page.js`, `dashboard/app/globals.css`.
 - Checked: the app builds, and the view was tested in a browser with sample data at desktop and phone width (filters, counts, address, opening a task). Not checked against the live database, and not deployed: this session still has no access to the Vercel team, so the live dashboard does not show it yet (same for the banner wording fix of 14 Dec).
+
+## 15 Dec 2026: techimply.com outreach tasks discarded
+
+- Owner's instruction: discard the tasks for the techimply.com contact. Two tasks, one LinkedIn conversation: O-b1365bac ("Best ai accounting software") and O-8965729e ("20 Best Accounting Software for Manufacturing"). Domain Rating 73; stage was Replied; our last message (7 Dec) asked for the site's metrics.
+- Both tasks are switched off, set to "Left out", and carry `contact.discarded` (date, by the owner, reason) and a note. Nothing was deleted; the earlier stage is kept in `contact.li_stage_before`.
+- `scripts/outreach/set_stage.py` now skips a discarded task, so the daily LinkedIn sync cannot move it back to Replied; `scripts/outreach/phantom_leads.py` leaves discarded people out of the lead sheet; the outreach agent's runbook says the same.
+- Known limit: if a later run still cites these pages, a recommendations rebuild switches the tasks on again, shown as "Left out" (the same as other left-out sites). The rebuild function was not changed.
+- Nothing was changed in PhantomBuster. The person had replied, so no automatic follow-up was queued for them.
+- Same day, owner's question on Domain Rating coverage: the 8 Dec check covered the 77 shortlisted sites only (those with a LinkedIn profile lookup). 55 active and 54 retired outreach sites were never shortlisted and have no rating.

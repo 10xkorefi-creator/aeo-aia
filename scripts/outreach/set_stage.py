@@ -13,7 +13,10 @@ d=json.loads(subprocess.run(['curl','-s',BASE+'?select=task_key,contact&kind=eq.
 hit=[t for t in d if norm(t['contact']['linkedin_url'])==norm(x.url) or t['task_key'] in (x.tasks or '').split()]
 if not hit: sys.exit('no task has this profile: '+x.url)
 for t in hit:
-    c=t['contact']; log=c.get('li_log') or {}; cur=c.get('li_stage') or 'Message drafted'
+    c=t['contact']
+    # a task the owner discarded stays as it is: a later sync must not bring it back as Replied
+    if c.get('discarded'): print(t['task_key'],'discarded by the owner, not updated'); continue
+    log=c.get('li_log') or {}; cur=c.get('li_stage') or 'Message drafted'
     if x.stage in KEY: log.setdefault(KEY[x.stage],at)
     # a later step implies the earlier ones happened; fill any that were never seen with the same date
     if x.stage in KEY:

@@ -14,7 +14,7 @@ for x in d:
 rows=[];skipped=[]
 for url,ts in by.items():
     c=ts[0]['contact']
-    if (c.get('linkedin_confidence') or '').startswith('Likely') or c.get('site') in SKIP_SITES or c.get('li_stage') in ('Left out','Replied','Listed','Declined'):
+    if (c.get('linkedin_confidence') or '').startswith('Likely') or c.get('site') in SKIP_SITES or c.get('li_stage') in ('Left out','Replied','Listed','Declined') or c.get('discarded'):
         skipped.append((c.get('site'),c.get('linkedin_confidence'))); continue
     if (c.get('li_stage') or 'Message drafted')=='Message drafted' and float(c.get('dr') or 0)<MIN_DR:
         skipped.append((c.get('site'),f"held: Domain Rating {c.get('dr')} is under {MIN_DR}")); continue
