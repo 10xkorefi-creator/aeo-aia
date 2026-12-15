@@ -1384,3 +1384,11 @@ Reading: 1,000 clicks a month is not reachable for a single product page from bu
 - Known limit: if a later run still cites these pages, a recommendations rebuild switches the tasks on again, shown as "Left out" (the same as other left-out sites). The rebuild function was not changed.
 - Nothing was changed in PhantomBuster. The person had replied, so no automatic follow-up was queued for them.
 - Same day, owner's question on Domain Rating coverage: the 8 Dec check covered the 77 shortlisted sites only (those with a LinkedIn profile lookup). 55 active and 54 retired outreach sites were never shortlisted and have no rating.
+
+## 15 Dec 2026: Domain Rating on every outreach site (the 108 that had none)
+
+- Owner asked for the Domain Rating of all outreach sites. The 8 Dec check had covered 77 sites; 108 sites (55 active, 53 retired) had none. All 108 were looked up in one free Ahrefs call (no units) and stored on 122 tasks as `contact.dr`, with `contact.dr_checked` 15/12/2026. The 77 earlier ratings are still the 8 Dec snapshot.
+- All 185 sites now: 41 at 50 or more, 28 at 30 to 49, 48 at 10 to 29, 68 below 10.
+- Active sites (116): 28 at 50 or more. 13 of them were already in outreach (techstory.in listed, outrightcrm.com replied, 4 followed up, 7 request sent). 15 are new and not contacted: aijourn.com 78, worldmetrics.org 78, financial-cents.com 76, tools.launchllama.co 75, lido.app 73, reducto.ai 69, spendflo.com 67, bestreviews.net 63, getswipe.in 63, hyperverge.co 63, buildlist.io 59, insidea.com 59, cellcog.ai 58, entri.app 53, volopay.com 50.
+- Retired sites at 50 or more (13): medium.com 94, pcmag.com 91, dev.to 91, techrepublic.com 89, webtel.in 77, techimply.com 73 (discarded), resources.rework.com 71, becker.com 70, profitbooks.net 63, zoneandco.com 60, linuxunplugged.com 57, hackceleration.com 57, ebool.com 50. medium.com and dev.to are open publishing platforms.
+- None of the 15 new active sites has a contact or a LinkedIn profile yet, so none is in the Phantom's queue. Site type (publisher, vendor blog, directory) is not recorded for them either.
