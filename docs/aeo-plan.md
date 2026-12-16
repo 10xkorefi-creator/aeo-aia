@@ -1418,3 +1418,20 @@ The owner's December goal is 300 MQLs and 10 links, tracked weekly. MQL here mea
 - Week 2 by pipeline: AiA 89, AiA Enterprise 14, Virtual Accounting 1.
 - Not counted: 118 deals created in week 2 have no Deal Source at all, and 50 are "AiA PLG Signup".
 - Day boundaries follow HubSpot's own date handling; the account time zone was not checked.
+
+## 16 Dec 2026: outreach plan for 15 placements a month at Domain Rating 50+ (planning only, nothing changed)
+
+The owner's new goal: 15 placements or backlinks in a month from Domain Rating 50+ sites that are cited under our prompts, with email as the first channel and LinkedIn as the second.
+
+**Where outreach stands (each person counted once):** 36 contacted on LinkedIn, 14 accepted, 7 replied, 1 listed (paid). At Domain Rating 50+: 13 contacted, 6 accepted, 2 replied, 1 listed.
+
+**What the tracked prompts produce (runs of 3, 7, 11 and 15 Dec):**
+- 242 items are tracked: 122 Google keywords and 120 assistant questions.
+- They cite 2,681 different domains. Only 202 became outreach sites, and only those 202 have a Domain Rating on record; 39 of them are 50+.
+- Assistant questions surface the sites: 187 of the outreach sites and all 35 of the Domain Rating 50+ ones seen in these runs. Google keywords surface 35 and 5.
+- New sites slow down as prompts are added: Domain Rating 50+ outreach sites grow roughly with the number of prompts to the power 0.41 (30 prompts find 12, 120 find 26, 242 find 35). Projected for the same kind of prompt: 500 find about 48, 1,000 about 63, 2,000 about 84.
+- A random sample of 350 of the 2,493 cited domains that are not outreach sites was rated (Ahrefs free tool): 36% are Domain Rating 50+, but most are vendors, competitors, platforms and government sites. About 4% to 7% look like sites that publish lists or take listings (directories, trade publishers), which suggests roughly 80 to 170 more candidates before their pages are checked.
+
+**Conclusion:** adding prompts alone cannot reach 15. Under today's rule 150 eligible sites would need about 6,500 prompts. The plan is to re-screen the domains already cited, then run a one-off discovery batch of about 500 more assistant questions (about 750 in total), which should give roughly 160 eligible Domain Rating 50+ sites. 15 placements from 160 sites needs about 1 in 10 to convert; our record so far is 1 in 13 at Domain Rating 50+, and that one was paid.
+
+**Also needed:** a sending mailbox and sequence for email, named email addresses (28 of the 41 Domain Rating 50+ sites have an address on record, 10 of them a named person), an offer (paid placement budget or a link exchange), a rule on whether paid and nofollow links count, and replies answered within a day.
