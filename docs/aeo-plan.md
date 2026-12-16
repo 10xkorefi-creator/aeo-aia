@@ -1403,3 +1403,18 @@ Reading: 1,000 clicks a month is not reachable for a single product page from bu
 - Nothing was changed in PhantomBuster and it was not launched. It reads the sheet at its next run (Wednesday 16 Dec, 10:18 IST) and sends at most 10 connection requests a day, so all 7 should go out that day.
 - Script changes: `linkedin_messages.py` names tools.launchllama.co as "launchllama" (it used the first label, "tools"), and now leaves people at "Request sent" or "Connected" untouched: this run had renamed the page in the stored message for people on five sites waiting on a request, because the task order had changed since 8 Dec. Those stored messages were put back exactly as before. `outreach_notes.py` now treats a person whose role is editor as an editor, not the author (softwareconnect.com). The notes script refreshed the "cited by" counts in 39 existing notes and wrote notes for 85 tasks that had none.
 - Open: the 8 sites without a person need Apollo's billing fixed (about 8 credits) or the search tool; expect a price from tools.launchllama.co (it sells featured listings) and possibly bestreviews.net.
+
+## 16 Dec 2026: weekly organic MQL goal, weeks 1 and 2
+
+The owner's December goal is 300 MQLs and 10 links, tracked weekly. MQL here means a HubSpot deal whose Deal Source is "AiA-Organic", counted by deal create date.
+
+| Week | Goal | Actual | Cumulative goal | Cumulative actual |
+|---|---|---|---|---|
+| 1 (30 Nov to 6 Dec) | 52 | 95 | 52 | 95 |
+| 2 (7 Dec to 13 Dec) | 66 | 104 | 118 | 199 |
+| 3 (14 Dec to 20 Dec), first two full days | 72 | 21 | 190 | 220 |
+
+- Week 2 by day, 7 to 13 Dec: 24, 19, 12, 17, 12, 13, 7 (14.9 a day against a goal of 9.4).
+- Week 2 by pipeline: AiA 89, AiA Enterprise 14, Virtual Accounting 1.
+- Not counted: 118 deals created in week 2 have no Deal Source at all, and 50 are "AiA PLG Signup".
+- Day boundaries follow HubSpot's own date handling; the account time zone was not checked.
