@@ -1435,3 +1435,16 @@ The owner's new goal: 15 placements or backlinks in a month from Domain Rating 5
 **Conclusion:** adding prompts alone cannot reach 15. Under today's rule 150 eligible sites would need about 6,500 prompts. The plan is to re-screen the domains already cited, then run a one-off discovery batch of about 500 more assistant questions (about 750 in total), which should give roughly 160 eligible Domain Rating 50+ sites. 15 placements from 160 sites needs about 1 in 10 to convert; our record so far is 1 in 13 at Domain Rating 50+, and that one was paid.
 
 **Also needed:** a sending mailbox and sequence for email, named email addresses (28 of the 41 Domain Rating 50+ sites have an address on record, 10 of them a named person), an offer (paid placement budget or a link exchange), a rule on whether paid and nofollow links count, and replies answered within a day.
+
+## 18 Dec 2026: two-week check on the 4 Dec title rewrites could not be run
+
+- **What was due:** compare Search Console impressions, clicks and position for `/blog/best-accounting-software-for-small-businesses-in-india` and `/blog/voucherit`, 5 to 17 Dec against the 14 days before 4 Dec, and apply the revert rule.
+- **Why it did not run:** no route to page-level Search Console data today.
+  - The Search Console connector has used all 35 free data pulls for December (second month at the cap). It resets on 1 Jan 2027, 00:00 UTC. The paid plan is EUR 4.99 a month.
+  - The treg command the project's own scripts use is not installed in this session.
+  - The Ahrefs plan does not include its Search Console reports.
+  - Supabase holds no page-level Search Console data.
+- **Decision:** nothing reverted and nothing published. The revert rule needs both a 20% impressions drop and a position loss of more than 1.5, and neither could be measured.
+- **Weak signals only (not a substitute):** the site's best rank on the tracked "accounting software" keywords did not fall between the runs of 3 Dec and 15 Dec ("best ai accounting software" 4 to 3, "ai accounting software" 2 to 1), and the owner's Search Console screenshot of 16 Dec shows site-wide clicks up 26% and impressions up 30% over 28 days. Neither is specific to the two pages.
+- **Next:** the four-week check is already scheduled for 1 Jan 2027, 05:00 UTC, five hours after the connector resets; it can cover both windows. Sooner needs either the paid plan or the owner reading the two pages' numbers from Search Console.
+- **Side effect to watch:** the Webflow agent uses the same Search Console connector, so any step of its run that reads Search Console is also blocked until 1 Jan.
