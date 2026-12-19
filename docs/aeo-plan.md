@@ -1448,3 +1448,11 @@ The owner's new goal: 15 placements or backlinks in a month from Domain Rating 5
 - **Weak signals only (not a substitute):** the site's best rank on the tracked "accounting software" keywords did not fall between the runs of 3 Dec and 15 Dec ("best ai accounting software" 4 to 3, "ai accounting software" 2 to 1), and the owner's Search Console screenshot of 16 Dec shows site-wide clicks up 26% and impressions up 30% over 28 days. Neither is specific to the two pages.
 - **Next:** the four-week check is already scheduled for 1 Jan 2027, 05:00 UTC, five hours after the connector resets; it can cover both windows. Sooner needs either the paid plan or the owner reading the two pages' numbers from Search Console.
 - **Side effect to watch:** the Webflow agent uses the same Search Console connector, so any step of its run that reads Search Console is also blocked until 1 Jan.
+
+## 19 Dec 2026: handover file added; the 1 Jan check moved to its own session
+
+- **Why:** the owner is closing the long working session and starting a new one, and wants nothing of the AEO setup to depend on the old chat.
+- **`CLAUDE.md` added at the top of the repository.** A new session reads it on its own. It holds the owner's standing rules (website, outreach, video, leads and personal data, secrets, deliberate limits), where everything lives, the scheduled tasks, and the open items on this date.
+- **Scheduled tasks checked.** The four recurring agents (recommendations refresh, Webflow, outreach, video) each start a fresh session per run and were not tied to the old chat. Nothing was changed on them.
+- **Title rewrite check of 1 Jan 2027.** It was the only task set to run inside the old chat. A replacement, "Title rewrite check, week 4 (own session)", was created for the same time (1 Jan 2027, 05:00 UTC) and starts its own session; the old one was switched off, not deleted. The replacement also covers the 18 Dec check that could not run.
+- **Not done, needs the owner:** the replacement was saved without connectors, because the session that created it could not grant any. Until the Search Console and Webflow connectors are added to that task, it will run, find no Search Console access, change nothing and report that.
