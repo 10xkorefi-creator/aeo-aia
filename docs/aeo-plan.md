@@ -1456,3 +1456,10 @@ The owner's new goal: 15 placements or backlinks in a month from Domain Rating 5
 - **Scheduled tasks checked.** The four recurring agents (recommendations refresh, Webflow, outreach, video) each start a fresh session per run and were not tied to the old chat. Nothing was changed on them.
 - **Title rewrite check of 1 Jan 2027.** It was the only task set to run inside the old chat. A replacement, "Title rewrite check, week 4 (own session)", was created for the same time (1 Jan 2027, 05:00 UTC) and starts its own session; the old one was switched off, not deleted. The replacement also covers the 18 Dec check that could not run.
 - **Not done, needs the owner:** the replacement was saved without connectors, because the session that created it could not grant any. Until the Search Console and Webflow connectors are added to that task, it will run, find no Search Console access, change nothing and report that.
+
+## 22 Dec 2026: outreach agent paused by the owner
+
+- **Owner's instruction:** "Stop the outreach agent ops for now."
+- **Done:** the scheduled task "AEO outreach agent" (weekdays 12:47 and 18:47 IST) is switched off, not deleted. Its last run was today at 18:51 IST. Turn it back on to resume; nothing else about it changed.
+- **Not changed:** the PhantomBuster outreach Phantom ("AEO outreach: get listed (Wasif)"). It still runs hourly on weekdays, 10:18 to 18:18 IST, with up to 10 connection requests a day and two automatic follow-ups. With the agent off, replies are no longer recorded on the tasks and repliers are no longer taken out of the lead sheet. Pausing the Phantom is waiting on the owner's go-ahead.
+- **Requests today (22 Dec):** none. The Phantom's result list shows 44 requests in total, the last 7 on 16 Dec; no request, first message or follow-up is dated today. Its latest run (18:18 IST) reports 44 sent, 18 accepted, 18 follow-ups (12 first, 6 second) and 10 replies.
