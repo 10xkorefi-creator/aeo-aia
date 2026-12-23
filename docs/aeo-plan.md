@@ -1493,3 +1493,23 @@ Owner asked for updates and wins. From `aeo_asst_run_metrics_v`, `aeo_aio_run_me
 - **ChatGPT wins (0 or 1 of 6 to 5 or 6 of 6):** best suvit alternatives, any AI tool for bank statement to tally entries, vyapar taxone alternatives, the team-of-5 vendor bills question (S007), Tally tools without the Tally password (D009). Lost: free AI tools for chartered accountants (5 to 0), CA firm bank statement conversion (S010, 3 to 0).
 - **Visits from assistants (GA4, human only):** week of 7 Dec 46, week of 14 Dec 59, 21 to 22 Dec 21. No key events from these visits.
 - **Timing again:** the 23 Dec run finished at 08:01 IST, after the 07:53 recommendations refresh, so tasks are still built on an older run.
+
+## 23 Dec 2026: why organic MQLs fell from 101 (week 2) to 64 (week 3)
+
+Owner asked whether it is the holidays. HubSpot deals with Deal Source "AiA-Organic", split by the deal's Original Traffic Source; counts only.
+
+| Original traffic source | Week 1 | Week 2 | Week 3 |
+|---|---|---|---|
+| Offline (created by an integration) | 27 | 30 | 14 |
+| Organic social | 10 | 17 | 4 |
+| Organic search | 25 | 14 | 18 |
+| Direct | 9 | 15 | 9 |
+| Referrals | 17 | 13 | 11 |
+| Paid social | 4 | 9 | 5 |
+| Other campaigns | 1 | 2 | 3 |
+| AI referrals | 2 | 1 | 0 |
+
+- **Not the holidays, as far as search shows:** Google search leads rose (14 to 18) and branded search clicks were flat (437 to 446 a week, `aeo_gsc_brand_daily`). Week 3 ended on 20 Dec, before Christmas week.
+- **Organic social, -13:** all Instagram (17 to 2). Week 2 was the outlier (9 in week 1), with 6 on 7 Dec alone.
+- **Offline, -16:** nearly all deals made by the "revhero - aia updated workflow" integration (27, 27, 12). A step down from about 13 Dec: roughly 4 a day in week 2, 2 a day in week 3. The same integration made only 14 and 24 deals in all on 13 and 14 Dec (the 14 Dec outage), about 85 a day otherwise. From 13 Dec, deals with no Deal Source also fell from 12 to 23 a day to about 3, which points to a change in how that workflow tags or routes leads around then (the 16 Dec routing change sends some offline leads to self-onboarding). Not verified.
+- **Direct, -6:** not explained.
