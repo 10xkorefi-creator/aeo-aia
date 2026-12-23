@@ -1481,3 +1481,15 @@ Same definition as 16 Dec: HubSpot deals with Deal Source "AiA-Organic", by deal
 - Week 2 now counts 101, not the 104 logged on 16 Dec: 10, 11 and 12 Dec each lost one deal since then (source changed or deal removed). Not checked which.
 - No goal for weeks 4 and 5 is in the log. 110 MQLs were left after week 3 (300 less 190); 18 more are needed from 23 Dec to reach 300.
 - Links: 1 of the 10 for December (techstory.in, 14 Dec, paid). 13 outreach tasks are at Replied, none listed. Outreach is paused since 22 Dec.
+
+## 23 Dec 2026: movements in runs R20261219-S1 and R20261223-S1
+
+Owner asked for updates and wins. From `aeo_asst_run_metrics_v`, `aeo_aio_run_metrics_v` and `aeo_asst_prompt_metrics_v`; the brand-name check for 23 Dec was not confirmed.
+
+- **Perplexity: best run so far.** Named 33.0% (28.0% on 3 Dec), cited 83.0% (63.8%); 88 of 106 questions cite us.
+- **ChatGPT: named at its highest**, 17.0% (9.1% on 3 Dec, 13.5% on 15 Dec), 27 questions. Its citation rate (20%, from 40%) is not comparable: since 19 Dec the captures carry about 3.8 sources per answer instead of about 13, in both runs, which points to a change at the capture service.
+- **Google AI Overviews: the 19 Dec drop was a one-off.** Cited 37.9% on 23 Dec (17.5% on 19 Dec, 42.9% on 15 Dec); named 39.6%, the highest so far (19.8% on 3 Dec). 58 keywords cite us, the most so far. Keywords where we rank in Google's top ten slipped: 71 (15 Dec), 63, 62.
+- **Gemini: the one real decline.** Named 41.8% on 15 Dec, then 28.9% and 27.7%; cited 55.0%, then 46.5% and 47.8%. Questions lost (named in 5 or 6 of 6 answers over 11 and 15 Dec, 0 or 1 over 19 and 23 Dec): best AI tool for GSTR 2B reconciliation, best GSTR 2B reconciliation software, how to automate purchase entry in tally prime, how to use AI in tally prime, best AI accounting software for startups. Gained: best AI accounting software in india, dashboard software for tally data, free AI tools for chartered accountants (2 of 6 to 6 of 6 each).
+- **ChatGPT wins (0 or 1 of 6 to 5 or 6 of 6):** best suvit alternatives, any AI tool for bank statement to tally entries, vyapar taxone alternatives, the team-of-5 vendor bills question (S007), Tally tools without the Tally password (D009). Lost: free AI tools for chartered accountants (5 to 0), CA firm bank statement conversion (S010, 3 to 0).
+- **Visits from assistants (GA4, human only):** week of 7 Dec 46, week of 14 Dec 59, 21 to 22 Dec 21. No key events from these visits.
+- **Timing again:** the 23 Dec run finished at 08:01 IST, after the 07:53 recommendations refresh, so tasks are still built on an older run.
