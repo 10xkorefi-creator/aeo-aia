@@ -1464,3 +1464,20 @@ The owner's new goal: 15 placements or backlinks in a month from Domain Rating 5
 - **Not changed:** the PhantomBuster outreach Phantom ("AEO outreach: get listed (Wasif)"). It still runs hourly on weekdays, 10:18 to 18:18 IST, with up to 10 connection requests a day and two automatic follow-ups. With the agent off, replies are no longer recorded on the tasks and repliers are no longer taken out of the lead sheet. Pausing the Phantom is waiting on the owner's go-ahead.
 - **Requests today (22 Dec):** none. The Phantom's result list shows 44 requests in total, the last 7 on 16 Dec; no request, first message or follow-up is dated today. Its latest run (18:18 IST) reports 44 sent, 18 accepted, 18 follow-ups (12 first, 6 second) and 10 replies.
 - **Later the same day, owner: "Yes, pause the Phantom too."** The outreach Phantom ("AEO outreach: get listed (Wasif)") is switched from scheduled to manual launch, so it no longer runs on its own. Only the launch type changed: its saved schedule (weekdays, hourly 10:18 to 18:18 IST), messages, daily limit of 10, sending account and lead sheet are as they were. No run was in progress. To resume, set it back to "repeatedly" in PhantomBuster and switch the outreach agent's task back on together, so replies are recorded again before any follow-up goes out. The other four Phantoms (Auto Connect, Connections Export, Message Sender, Inbox Scraper) were already on manual launch and were not touched.
+
+## 23 Dec 2026: weekly organic MQL goal, weeks 3 and 4
+
+Same definition as 16 Dec: HubSpot deals with Deal Source "AiA-Organic", by deal create date (HubSpot's own day boundaries). Pulled 23 Dec.
+
+| Week | Goal | Actual | Cumulative goal | Cumulative actual |
+|---|---|---|---|---|
+| 1 (30 Nov to 6 Dec) | 52 | 95 | 52 | 95 |
+| 2 (7 Dec to 13 Dec) | 66 | 101 | 118 | 196 |
+| 3 (14 Dec to 20 Dec) | 72 | 64 | 190 | 260 |
+| 4 (21 Dec to 27 Dec), first two days | not set | 22 | | 282 |
+
+- Week 3 by day: 10, 11, 12, 10, 6, 11, 4. First week below its goal (64 against 72), but the month stays well ahead.
+- Week 4 so far: 21 Dec 9, 22 Dec 13; 23 Dec shows 0 at the time of the pull.
+- Week 2 now counts 101, not the 104 logged on 16 Dec: 10, 11 and 12 Dec each lost one deal since then (source changed or deal removed). Not checked which.
+- No goal for weeks 4 and 5 is in the log. 110 MQLs were left after week 3 (300 less 190); 18 more are needed from 23 Dec to reach 300.
+- Links: 1 of the 10 for December (techstory.in, 14 Dec, paid). 13 outreach tasks are at Replied, none listed. Outreach is paused since 22 Dec.
