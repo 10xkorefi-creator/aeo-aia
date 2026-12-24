@@ -1529,3 +1529,10 @@ Owner asked whether it is the holidays. HubSpot deals with Deal Source "AiA-Orga
 - **`/blog/is-suvit-good-for-tally-automation`** (task W-C009, Webflow agent): created in Webflow 30 Nov 2026, 08:21 IST, first live 30 Nov, 18:48 IST; edited 3 Dec 12:44 IST (the date Google shows); last published 7 Dec 15:08 IST.
 - **`/vs/tally-ira`** ("TallyIra Alternative for Tally: AI Accountant Compared"): a static page made by the team before this programme, created 18 Aug 2026, last edited 28 Sep 2026. The programme's part: the Webflow agent added links to it from three blog posts on 16 Dec (task W-RANK-b97b6588: tally-on-mobile, how-do-i-automate-bank-statement-entries-in-tally-prime, tally-integration-with-ai-accountant).
 - **Side effect to fix:** the same AI Overview repeats "₹7,000/year plus GST (list ₹14,000)" for Vyapar TaxOne, citing AI Accountant. That is the figure from our posts that can no longer be confirmed (22 Dec entry). It appears in this post's body, table, FAQ and FAQ schema too.
+
+## 24 Dec 2026: listings the owner can do himself (no outreach needed)
+
+- **Review sites (8 "Listing" tasks):** Capterra (High), SoftwareSuggest (High), Technology Counter (High), G2, GetApp, SourceForge, Slashdot (Medium), Gartner Peer Insights (Low).
+- **Already listed (web search, 24 Dec):** AI Accountant has profiles on Capterra, GetApp and Software Advice, with a handful of reviews (counts differ by country page, 1 to 19). Their description says it integrates with "Tally and Zoho Books"; the facts file says Tally only, so the profile text needs correcting. No profile was found on G2, SoftwareSuggest, Technology Counter, SourceForge or Slashdot (not exhaustive).
+- **Directories with a submit form (outreach tasks):** comparebiztech.com (15, O-03742b89), 100xfounder.com (22, O-88ba9ed8), aiwizard.ai (no rating, O-a0e19373). Below the Domain Rating 50 rule; low value.
+- Not checked: whether any of these charge for a basic listing.
