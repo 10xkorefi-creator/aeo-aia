@@ -1513,3 +1513,12 @@ Owner asked whether it is the holidays. HubSpot deals with Deal Source "AiA-Orga
 - **Organic social, -13:** all Instagram (17 to 2). Week 2 was the outlier (9 in week 1), with 6 on 7 Dec alone.
 - **Offline, -16:** nearly all deals made by the "revhero - aia updated workflow" integration (27, 27, 12). A step down from about 13 Dec: roughly 4 a day in week 2, 2 a day in week 3. The same integration made only 14 and 24 deals in all on 13 and 14 Dec (the 14 Dec outage), about 85 a day otherwise. From 13 Dec, deals with no Deal Source also fell from 12 to 23 a day to about 3, which points to a change in how that workflow tags or routes leads around then (the 16 Dec routing change sends some offline leads to self-onboarding). Not verified.
 - **Direct, -6:** not explained.
+
+## 24 Dec 2026: outreach tasks the owner can close by hand (outreach automation paused)
+
+- Checked the three open Domain Rating 50+ replies against their live pages (no changes made):
+  - **tools.launchllama.co (75, task O-17fc0b03):** the page we asked to join, "The 6 Best AI Bookkeeping Software in 2026", no longer exists. It now redirects to the site's "Financial planning" category page, a community-upvoted list of unrelated consumer tools. Tom Otto's "Yes let's do it" (17 Dec) has had no answer from us. The site sells featured listings, so what he agreed to is likely a paid directory listing, not the cited article.
+  - **outrightcrm.com (60, O-f14ff2a1):** page live, still leaves us out. He asked on 30 Nov for an email to the sales address; no email is recorded as sent.
+  - **startupstash.com (66, O-d1d14093):** page live, still leaves us out. Reply of 17 Dec quotes $2,000 for review and inclusion.
+- techstory.in (72, O-01ff55c6) is listed; payment and the permanence confirmation are still not recorded.
+- Below the Domain Rating 50 rule and not proposed for today: thefuturismtoday.com (29, ₹8,500 for the #1 spot), finodeal.com (1.5, agreed to a link exchange), startupadvisory.in (2, "Sure"), the-ai-future.com (14, emailed 11 Dec, no reply). rankite.com stays with the owner.
