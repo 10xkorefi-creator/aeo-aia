@@ -1522,3 +1522,10 @@ Owner asked whether it is the holidays. HubSpot deals with Deal Source "AiA-Orga
   - **startupstash.com (66, O-d1d14093):** page live, still leaves us out. Reply of 17 Dec quotes $2,000 for review and inclusion.
 - techstory.in (72, O-01ff55c6) is listed; payment and the permanence confirmation are still not recorded.
 - Below the Domain Rating 50 rule and not proposed for today: thefuturismtoday.com (29, ₹8,500 for the #1 spot), finodeal.com (1.5, agreed to a link exchange), startupadvisory.in (2, "Sure"), the-ai-future.com (14, emailed 11 Dec, no reply). rankite.com stays with the owner.
+
+## 24 Dec 2026: "tally ira alternative" on Google, two of our pages shown (owner's screenshot)
+
+- Owner's Google screenshot for "tally ira alternative": the AI Overview cites `/blog/is-suvit-good-for-tally-automation` in its side panel, and `/vs/tally-ira` is the first organic result under it. Owner calls it a clear AEO win.
+- **`/blog/is-suvit-good-for-tally-automation`** (task W-C009, Webflow agent): created in Webflow 30 Nov 2026, 08:21 IST, first live 30 Nov, 18:48 IST; edited 3 Dec 12:44 IST (the date Google shows); last published 7 Dec 15:08 IST.
+- **`/vs/tally-ira`** ("TallyIra Alternative for Tally: AI Accountant Compared"): a static page made by the team before this programme, created 18 Aug 2026, last edited 28 Sep 2026. The programme's part: the Webflow agent added links to it from three blog posts on 16 Dec (task W-RANK-b97b6588: tally-on-mobile, how-do-i-automate-bank-statement-entries-in-tally-prime, tally-integration-with-ai-accountant).
+- **Side effect to fix:** the same AI Overview repeats "₹7,000/year plus GST (list ₹14,000)" for Vyapar TaxOne, citing AI Accountant. That is the figure from our posts that can no longer be confirmed (22 Dec entry). It appears in this post's body, table, FAQ and FAQ schema too.
