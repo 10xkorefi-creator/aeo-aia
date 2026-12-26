@@ -1536,3 +1536,11 @@ Owner asked whether it is the holidays. HubSpot deals with Deal Source "AiA-Orga
 - **Already listed (web search, 24 Dec):** AI Accountant has profiles on Capterra, GetApp and Software Advice, with a handful of reviews (counts differ by country page, 1 to 19). Their description says it integrates with "Tally and Zoho Books"; the facts file says Tally only, so the profile text needs correcting. No profile was found on G2, SoftwareSuggest, Technology Counter, SourceForge or Slashdot (not exhaustive).
 - **Directories with a submit form (outreach tasks):** comparebiztech.com (15, O-03742b89), 100xfounder.com (22, O-88ba9ed8), aiwizard.ai (no rating, O-a0e19373). Below the Domain Rating 50 rule; low value.
 - Not checked: whether any of these charge for a basic listing.
+
+## 26 Dec 2026: decision to build a standalone AEO snapshot app for other companies
+
+- **Owner's decision:** build a simple standalone app, separate from this repository and from any Claude session: enter a company's website, review drafted buyer questions, and get a report on where it stands in ChatGPT, Gemini, Perplexity and Google AI Overviews and which gaps to work on.
+- **Shape agreed:** Next.js on Vercel in its own private repository; a new Supabase project so client audits stay apart from AI Accountant's data; a once-a-minute scheduler in Supabase drives the capture queue (no n8n); one capture-service key and one AI model key, added by the owner in Vercel and Supabase settings; password-protected; a monthly spending cap in the app.
+- **Estimate:** about 3 to 4 days to build; under $1 per audit for captures, to be confirmed on the first test audit.
+- **Open:** this session has no access to the owner's Vercel team, so deployment needs the owner's one-time approval or an import of the repository into Vercel. Which capture service (the dashboard's, if it can have its own key, or the official APIs) is still to be settled.
+- Not to be stored in this public repository: client names, audit results, keys.
